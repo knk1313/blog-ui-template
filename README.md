@@ -13,7 +13,7 @@ npm install
 npm run dev
 ```
 
-表示されたURL（既定は`http://localhost:5173/`）を開くと、部品で組んだホーム画面が出る。記事カードを押すと、見本の記事ページ（`/n/<記事のID>`）に移る。部品の一覧は`http://localhost:5173/canvas`で開く。
+表示されたURL（既定は`http://localhost:5173/`）を開くと、部品で組んだホーム画面が出る。記事カードを押すと、見本の記事ページ（`/n/<記事のID>`）に移る。ホーム画面の「地域のイベント」や上部の「イベント」からは、見本のイベントの一覧（`/events`）と詳細（`/events/<イベントのID>`）に移る。一覧の絞り込み、並び替え、ページ送りは、URLのクエリで動く。部品の一覧は`http://localhost:5173/canvas`で開く。
 
 テストとビルドのコマンドは[AGENTS.md](AGENTS.md)の「Commands」にまとめてある。
 
@@ -128,12 +128,15 @@ setTheme("dark");
 ├── public/
 │   └── samples/          見本の画像（キャンバスとホーム画面で使う）
 └── src/
-    ├── main.tsx          URLに合わせて、ホーム画面、記事ページ、キャンバスのどれかを出す
+    ├── main.tsx          URLに合わせて、出す画面を選ぶ。現在時刻もここで一度だけ読む
     ├── routes.ts         URLと画面の対応
     ├── App.tsx           部品で組んだホーム画面
     ├── ArticlePage.tsx   部品で組んだ記事ページ
     ├── SiteHeader.tsx    ホーム画面と記事ページに共通の上部
     ├── sampleArticles.ts ホーム画面と記事ページで使う見本の記事
+    ├── EventsPage.tsx    部品で組んだイベントの一覧ページ
+    ├── EventPage.tsx     部品で組んだイベントの詳細ページ
+    ├── sampleEvents.ts   見本のイベントと、URLのクエリから一覧を作る処理
     ├── theme.ts          テーマの読み書き
     ├── styles/
     │   └── tokens.css    色、文字、角丸のCSS変数

@@ -1,9 +1,10 @@
-import { ArticleCard, Tabs, Tag } from "./components";
+import { ArticleCard, EventCard, Tabs, Tag } from "./components";
 import { sampleArticles } from "./sampleArticles";
+import { homeEvents } from "./sampleEvents";
 import { SiteHeader } from "./SiteHeader";
 import "./App.css";
 
-export function App() {
+export function App({ now }: { now: string }) {
   return (
     <div className="app">
       <SiteHeader />
@@ -26,6 +27,17 @@ export function App() {
             <ArticleCard key={article.id} article={article} />
           ))}
         </div>
+        <section className="app__section" aria-labelledby="home-events">
+          <div className="app__section-head">
+            <h2 id="home-events">地域のイベント</h2>
+            <a href="/events">すべて見る</a>
+          </div>
+          <div className="app__event-grid">
+            {homeEvents(now).map((event) => (
+              <EventCard key={event.id} event={event} now={now} />
+            ))}
+          </div>
+        </section>
         <p className="app__note">
           部品の一覧は <a href="/canvas">/canvas</a> で見られます。
         </p>

@@ -6,6 +6,9 @@ export function SiteHeader() {
       <a className="app__logo" href="/">
         Blog UI
       </a>
+      <a className="app__nav" href="/events">
+        イベント
+      </a>
       <SearchField size="sm" label="記事を検索" placeholder="キーワードで検索" />
       <Button size="sm" iconStart={<PenIcon size={16} />}>
         投稿
