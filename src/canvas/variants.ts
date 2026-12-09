@@ -12,6 +12,7 @@ import {
   DIALOG_SIZES,
   EVENT_CARD_LAYOUTS,
   FILTER_PANEL_LAYOUTS,
+  FORM_FIELD_TYPES,
   ICON_BUTTON_SIZES,
   ICON_BUTTON_VARIANTS,
   LIKE_BUTTON_SIZES,
@@ -50,6 +51,7 @@ export const VARIANTS: Record<string, Record<string, readonly string[]>> = {
   alert: { tone: ALERT_TONES },
   "admin-nav": { layout: ADMIN_NAV_LAYOUTS },
   "data-table": { layout: DATA_TABLE_LAYOUTS },
+  "form-field": { type: FORM_FIELD_TYPES },
 };
 
 export const OMITTED: ReadonlyArray<{ group: string; what: string; why: string }> = [

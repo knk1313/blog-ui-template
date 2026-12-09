@@ -43,6 +43,8 @@ import {
   EventCard,
   ExternalIcon,
   FILTER_PANEL_LAYOUTS,
+  FORM_FIELD_TYPES,
+  FormField,
   FilterPanel,
   FlagIcon,
   ICON_BUTTON_SIZES,
@@ -144,6 +146,18 @@ const placeColumns: DataTableColumn<AdminPlaceRow>[] = [
 ];
 const placeSortHref = (key: string, direction: "asc" | "desc") => `/settings/places?sort=${key}&dir=${direction}`;
 const placeRowHref = (row: AdminPlaceRow) => `/settings/places/${row.id}`;
+
+const fieldSamples = {
+  text: { label: "名称", defaultValue: "冬の星空観察会" },
+  textarea: { label: "概要", defaultValue: "ふたご座流星群を望遠鏡で観察します。" },
+  select: { label: "市町村", defaultValue: "minami" },
+  date: { label: "開催日", defaultValue: "2026-12-12" },
+  url: { label: "公式サイト", defaultValue: "https://example.com/events/star" },
+} as const;
+const cityOptions = [
+  { value: "minami", label: "みなみ市" },
+  { value: "kita", label: "きた町" },
+];
 
 const BUTTON_TEXT = "続ける";
 const TAG_TEXT = "デザイン";
@@ -1138,6 +1152,70 @@ export const GROUPS: readonly CanvasGroup[] = [
           },
         ],
         860,
+      ),
+    ],
+  },
+  {
+    id: "form-field",
+    title: "FormField",
+    comparisons: [
+      compare(
+        "type",
+        "入力欄の種類（type）",
+        "type",
+        FORM_FIELD_TYPES,
+        (type) => (
+          <div style={{ width: "100%" }}>
+            <FormField type={type} name={`sample-${type}`} options={cityOptions} {...fieldSamples[type]} />
+          </div>
+        ),
+        240,
+      ),
+      examples(
+        "state",
+        "状態（type=text）",
+        [
+          { label: "ふつう", render: () => <div style={{ width: "100%" }}><FormField type="text" name="s1" label="名称" defaultValue="冬の星空観察会" /></div> },
+          {
+            label: "必須と説明",
+            render: () => (
+              <div style={{ width: "100%" }}>
+                <FormField type="text" name="s2" label="名称" defaultValue="冬の星空観察会" required description="公式の表記どおりに入力します。" />
+              </div>
+            ),
+          },
+          {
+            label: "エラー",
+            render: () => <div style={{ width: "100%" }}><FormField type="text" name="s3" label="名称" required error="名称を入力してください" /></div>,
+          },
+        ],
+        240,
+      ),
+      examples(
+        "source",
+        "値の出どころ（type=text）",
+        [
+          { label: "source=ai", render: () => <div style={{ width: "100%" }}><FormField type="text" name="s4" label="名称" defaultValue="冬の星空観察会" source="ai" /></div> },
+          { label: "source=human", render: () => <div style={{ width: "100%" }}><FormField type="text" name="s5" label="名称" defaultValue="冬の星空観察会" source="human" /></div> },
+        ],
+        240,
+      ),
+      examples(
+        "form",
+        "POST のフォームで送る（送信先は左下に出る）",
+        [
+          {
+            label: "method=post",
+            render: () => (
+              <form method="post" action="/settings/events/ev-star" className="cv-admin-form">
+                <FormField type="text" name="title" label="名称" defaultValue="冬の星空観察会" required />
+                <FormField type="date" name="date" label="開催日" defaultValue="2026-12-12" />
+                <Button type="submit">保存する</Button>
+              </form>
+            ),
+          },
+        ],
+        400,
       ),
     ],
   },
