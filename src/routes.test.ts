@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { articlePath, eventPath, resolveRoute, withBase } from "./routes";
+import { adminPath, articlePath, eventPath, resolveRoute, withBase } from "./routes";
 
 describe("routes", () => {
   it("opens the component canvas at /canvas, with or without a trailing slash", () => {
@@ -27,8 +27,22 @@ describe("routes", () => {
     expect(resolveRoute("/events/%E8")).toEqual({ page: "event", id: "%E8" });
   });
 
+  it("opens the admin demo at /settings and its sub pages", () => {
+    expect(resolveRoute("/settings")).toEqual({ page: "admin", view: "review" });
+    expect(resolveRoute("/settings/review/rv-1")).toEqual({ page: "admin", view: "reviewItem", id: "rv-1" });
+    expect(resolveRoute("/settings/places")).toEqual({ page: "admin", view: "places" });
+    expect(resolveRoute("/settings/places/pl-1/")).toEqual({ page: "admin", view: "place", id: "pl-1" });
+    expect(resolveRoute("/settings/history")).toEqual({ page: "admin", view: "history" });
+  });
+
+  it("shows the admin not-found view for an unknown admin path, keeping the admin menu", () => {
+    for (const path of ["/settings/nope", "/settings/review", "/settings/places/a/b"]) {
+      expect(resolveRoute(path), path).toEqual({ page: "admin", view: "missing" });
+    }
+  });
+
   it("shows the home page for every other path", () => {
-    for (const path of ["/", "", "/n", "/n/", "/n/a1/extra", "/canvasx", "/about", "/events/a/b", "/eventsx"]) {
+    for (const path of ["/", "", "/n", "/n/", "/n/a1/extra", "/canvasx", "/about", "/events/a/b", "/eventsx", "/settingsx"]) {
       expect(resolveRoute(path), path).toEqual({ page: "home" });
     }
   });
@@ -69,6 +83,12 @@ describe("routes under a base path, as served from GitHub Pages at /<repo>/", ()
     for (const href of ["#", "#top", "https://example.com/", "//example.com/", "mailto:a@example.com", "", "samples/a.svg"]) {
       expect(withBase(href, base), href).toBe(href);
     }
+  });
+
+  it("reads the admin pages below the base path", () => {
+    expect(resolveRoute("/blog-ui-template/settings", base)).toEqual({ page: "admin", view: "review" });
+    expect(adminPath("/places/pl-1", base)).toBe("/blog-ui-template/settings/places/pl-1");
+    expect(adminPath("", base)).toBe("/blog-ui-template/settings");
   });
 
   it("reads the event list and event pages below the base path", () => {

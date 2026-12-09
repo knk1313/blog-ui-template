@@ -3,7 +3,9 @@ export type Route =
   | { page: "canvas" }
   | { page: "article"; id: string }
   | { page: "events" }
-  | { page: "event"; id: string };
+  | { page: "event"; id: string }
+  | { page: "admin"; view: "review" | "places" | "history" | "missing" }
+  | { page: "admin"; view: "reviewItem" | "place"; id: string };
 
 export function withBase(path: string, base: string = import.meta.env.BASE_URL): string {
   if (!path.startsWith("/") || path.startsWith("//")) return path;
@@ -18,6 +20,10 @@ export function eventPath(id: string, base: string = import.meta.env.BASE_URL): 
   return withBase(`/events/${encodeURIComponent(id)}`, base);
 }
 
+export function adminPath(sub: string, base: string = import.meta.env.BASE_URL): string {
+  return withBase(`/settings${sub}`, base);
+}
+
 export function resolveRoute(pathname: string, base: string = import.meta.env.BASE_URL): Route {
   const prefix = base.replace(/\/+$/, "").toLowerCase();
   const head = pathname.slice(0, prefix.length + 1).toLowerCase();
@@ -29,6 +35,7 @@ export function resolveRoute(pathname: string, base: string = import.meta.env.BA
   if (article) return { page: "article", id: decodeId(article[1]) };
   const event = /^\/events\/([^/]+)$/.exec(path);
   if (event) return { page: "event", id: decodeId(event[1]) };
+  if (path === "/settings" || path.startsWith("/settings/")) return adminRoute(path.slice("/settings".length));
   return { page: "home" };
 }
 
@@ -38,4 +45,13 @@ function decodeId(raw: string): string {
   } catch {
     return raw;
   }
+}
+
+function adminRoute(sub: string): Route {
+  if (sub === "") return { page: "admin", view: "review" };
+  if (sub === "/places") return { page: "admin", view: "places" };
+  if (sub === "/history") return { page: "admin", view: "history" };
+  const item = /^\/(review|places)\/([^/]+)$/.exec(sub);
+  if (item) return { page: "admin", view: item[1] === "review" ? "reviewItem" : "place", id: decodeId(item[2]) };
+  return { page: "admin", view: "missing" };
 }
