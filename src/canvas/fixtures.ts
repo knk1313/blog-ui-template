@@ -1,4 +1,3 @@
-/** Sample data for canvas previews. Local, fictional and read-only. */
 import type { Article, Author, MenuItem, TabItem } from "../components";
 
 export const authors = {
@@ -71,7 +70,6 @@ export const longDialogText = Array.from(
   (_, i) => `${i + 1}. 引用するときは出典を明記し、本文の主従関係が保たれる範囲にとどめてください。`,
 );
 
-/** Menu items without live side effects; the link stays on the canvas. */
 export function articleMenuItems(icons: {
   link: MenuItem["icon"];
   bookmark: MenuItem["icon"];

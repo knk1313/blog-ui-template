@@ -3,16 +3,15 @@ import { createPortal } from "react-dom";
 import { IconButton, type IconButtonSize } from "./Button";
 import { cx } from "./cx";
 import { MoreIcon } from "./icons";
+import { MENU_PLACEMENTS, menuPosition, type MenuPlacement } from "./menuPosition";
 import "./Menu.css";
 
-export const MENU_PLACEMENTS = ["bottom-start", "bottom-end", "top-start", "top-end"] as const;
-export type MenuPlacement = (typeof MENU_PLACEMENTS)[number];
+export { MENU_PLACEMENTS, type MenuPlacement };
 
 export interface MenuItem {
   id: string;
   label: string;
   icon?: ReactNode;
-  /** Renders the item as a link. */
   href?: string;
   danger?: boolean;
   disabled?: boolean;
@@ -20,30 +19,12 @@ export interface MenuItem {
 }
 
 export interface MenuProps {
-  /** Accessible name of the trigger button. */
   label: string;
   items: MenuItem[];
   placement?: MenuPlacement;
   triggerIcon?: ReactNode;
   triggerSize?: IconButtonSize;
-  /** Where the menu is portaled. Defaults to document.body. */
   container?: HTMLElement | null;
-}
-
-const GAP = 6;
-const EDGE = 8;
-
-function position(anchor: DOMRect, w: number, h: number, placement: MenuPlacement) {
-  const vw = window.innerWidth;
-  const vh = window.innerHeight;
-  const [side, align] = placement.split("-") as ["top" | "bottom", "start" | "end"];
-  let top = side === "bottom" ? anchor.bottom + GAP : anchor.top - GAP - h;
-  // Flip when the preferred side has no room and the other side does.
-  if (side === "bottom" && top + h > vh - EDGE && anchor.top - GAP - h >= EDGE) top = anchor.top - GAP - h;
-  if (side === "top" && top < EDGE && anchor.bottom + GAP + h <= vh - EDGE) top = anchor.bottom + GAP;
-  let left = align === "start" ? anchor.left : anchor.right - w;
-  left = Math.min(Math.max(left, EDGE), Math.max(EDGE, vw - w - EDGE));
-  return { top: Math.round(top), left: Math.round(left) };
 }
 
 export function Menu({
@@ -73,8 +54,6 @@ export function Menu({
     setOpen(true);
   };
 
-  // Follow the trigger every frame while open, so the menu stays attached
-  // when an ancestor scrolls, resizes or is transformed.
   useLayoutEffect(() => {
     if (!open) return;
     let frame = 0;
@@ -83,7 +62,12 @@ export function Menu({
       const trigger = triggerRef.current;
       const menu = menuRef.current;
       if (trigger && menu) {
-        const { top, left } = position(trigger.getBoundingClientRect(), menu.offsetWidth, menu.offsetHeight, placement);
+        const { top, left } = menuPosition(
+          trigger.getBoundingClientRect(),
+          { w: menu.offsetWidth, h: menu.offsetHeight },
+          placement,
+          { w: window.innerWidth, h: window.innerHeight },
+        );
         const key = `${top},${left}`;
         if (key !== last) {
           last = key;

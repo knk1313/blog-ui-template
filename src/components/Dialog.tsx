@@ -16,7 +16,6 @@ export interface DialogProps {
   children?: ReactNode;
   footer?: ReactNode;
   size?: DialogSize;
-  /** Where the dialog is portaled. Defaults to document.body. */
   container?: HTMLElement | null;
 }
 
@@ -30,8 +29,6 @@ export function Dialog({ open, onClose, title, description, children, footer, si
   const titleId = useId();
   const descriptionId = useId();
 
-  // Modal behaviour: make the rest of the page inert, lock page scroll,
-  // move focus in, and give it back on close.
   useEffect(() => {
     const overlay = overlayRef.current;
     if (!open || !overlay) return;

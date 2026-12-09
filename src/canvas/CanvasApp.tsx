@@ -1,13 +1,15 @@
-import { memo, useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState } from "react";
 import { getTheme, setTheme, type Theme } from "../theme";
 import { CanvasController } from "./controller";
 import { GROUPS } from "./groups";
-import { COLUMNS, GROUP_HASH_PREFIX, GROUP_WIDTH, groupElementId } from "./layout";
-import type { CanvasGroup } from "./types";
+import { GroupView, surface } from "./GroupView";
+import { COLUMNS, groupElementId } from "./layout";
+import { linkAction } from "./links";
 import "./canvas.css";
 
 const STATUS_MS = 4000;
 const groupsById = new Map(GROUPS.map((g) => [g.id, g]));
+const groupIds = new Set(groupsById.keys());
 
 export function CanvasApp() {
   const viewportRef = useRef<HTMLDivElement>(null);
@@ -30,8 +32,6 @@ export function CanvasApp() {
     };
   }, []);
 
-  // Link policy for previews and their portals: group links move the camera;
-  // every other link stays on the canvas and is announced instead.
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       if (e.defaultPrevented || (e.type === "auxclick" && e.button !== 1)) return;
@@ -39,10 +39,10 @@ export function CanvasApp() {
       if (!anchor || anchor.closest(".cv-controls")) return;
       e.preventDefault();
       const href = anchor.getAttribute("href") ?? "";
-      if (href.startsWith(GROUP_HASH_PREFIX)) {
-        const id = href.slice(GROUP_HASH_PREFIX.length);
-        const el = document.getElementById(groupElementId(id));
-        const group = groupsById.get(id);
+      const action = linkAction(href, groupIds);
+      if (action.kind === "group") {
+        const el = document.getElementById(groupElementId(action.groupId));
+        const group = groupsById.get(action.groupId);
         if (el && group) {
           controllerRef.current?.showElement(el);
           setStatus({ text: `「${group.title}」へ移動しました`, id: Date.now() });
@@ -81,11 +81,11 @@ export function CanvasApp() {
         aria-roledescription="キャンバス"
         aria-label="コンポーネントキャンバス"
         aria-describedby="cv-help"
-        data-canvas-surface=""
+        {...surface}
       >
-        <div ref={worldRef} className="cv-world" data-canvas-surface="">
+        <div ref={worldRef} className="cv-world" {...surface}>
           {COLUMNS.map((column, i) => (
-            <div key={i} className="cv-column" data-canvas-surface="">
+            <div key={i} className="cv-column" {...surface}>
               {column.map((id) => {
                 const group = groupsById.get(id);
                 return group ? <GroupView key={id} group={group} /> : null;
@@ -181,41 +181,3 @@ const iconProps = {
   "aria-hidden": true,
   focusable: false,
 };
-
-const GroupView = memo(function GroupView({ group }: { group: CanvasGroup }) {
-  const titleId = `${groupElementId(group.id)}-title`;
-  return (
-    <section
-      id={groupElementId(group.id)}
-      className="cv-group"
-      style={{ width: GROUP_WIDTH }}
-      aria-labelledby={titleId}
-      data-canvas-surface=""
-    >
-      <h2 id={titleId} className="cv-group__title">
-        {group.title}
-      </h2>
-      <div className="cv-group__frame" data-canvas-surface="">
-        {group.comparisons.map((cmp) => (
-          <div key={cmp.id} className="cv-cmp" data-canvas-surface="">
-            <h3 className="cv-cmp__title">{cmp.title}</h3>
-            <div
-              className="cv-slots"
-              style={{ "--cv-slot-min": `${cmp.minSlotWidth ?? 160}px` } as CSSProperties}
-              data-canvas-surface=""
-            >
-              {cmp.slots.map((slot) => (
-                <div key={slot.label} className="cv-slot" data-canvas-surface="">
-                  <span className="cv-slot__label">{slot.label}</span>
-                  <div className="cv-slot__preview" data-canvas-surface="">
-                    {slot.render()}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-});

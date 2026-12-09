@@ -1,4 +1,3 @@
-/** Canvas groups: which examples appear and with which sample data. */
 import type { ReactNode } from "react";
 import {
   ARTICLE_CARD_LAYOUTS,
@@ -47,7 +46,6 @@ import {
 } from "./fixtures";
 import type { CanvasComparison, CanvasGroup, CanvasSlot } from "./types";
 
-/** A row that changes only `prop` across `values`. Labels are the values. */
 function compare<T extends string>(
   id: string,
   title: string,
@@ -65,7 +63,6 @@ function compare<T extends string>(
   };
 }
 
-/** A row of hand-picked states or content examples. */
 function examples(id: string, title: string, slots: CanvasSlot[], minSlotWidth?: number): CanvasComparison {
   return { id, title, slots, minSlotWidth };
 }

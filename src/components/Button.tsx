@@ -11,7 +11,6 @@ export type ButtonSize = (typeof BUTTON_SIZES)[number];
 export interface ButtonProps extends ComponentPropsWithRef<"button"> {
   variant?: ButtonVariant;
   size?: ButtonSize;
-  /** Shows a spinner, disables the button and sets aria-busy. */
   loading?: boolean;
   iconStart?: ReactNode;
   iconEnd?: ReactNode;
@@ -51,7 +50,6 @@ export const ICON_BUTTON_SIZES = ["sm", "md"] as const;
 export type IconButtonSize = (typeof ICON_BUTTON_SIZES)[number];
 
 export interface IconButtonProps extends Omit<ComponentPropsWithRef<"button">, "children"> {
-  /** Accessible name; also shown as a tooltip. */
   label: string;
   icon: ReactNode;
   variant?: IconButtonVariant;

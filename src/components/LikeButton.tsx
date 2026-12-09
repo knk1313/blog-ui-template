@@ -7,9 +7,7 @@ export const LIKE_BUTTON_SIZES = ["sm", "md"] as const;
 export type LikeButtonSize = (typeof LIKE_BUTTON_SIZES)[number];
 
 export interface LikeButtonProps {
-  /** Likes from other readers. The viewer's own like is added on top. */
   count: number;
-  /** Controlled state. Leave undefined to let the button manage it. */
   liked?: boolean;
   defaultLiked?: boolean;
   onLikedChange?: (liked: boolean) => void;

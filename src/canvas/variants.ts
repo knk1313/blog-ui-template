@@ -1,7 +1,3 @@
-/**
- * Variant list: every named variant the components export, by canvas group
- * and prop. variants.test.ts checks that the canvas shows each of them.
- */
 import {
   ARTICLE_CARD_LAYOUTS,
   AVATAR_SIZES,
@@ -33,7 +29,6 @@ export const VARIANTS: Record<string, Record<string, readonly string[]>> = {
   dialog: { size: DIALOG_SIZES },
 };
 
-/** Left out on purpose, with the reason. */
 export const OMITTED: ReadonlyArray<{ group: string; what: string; why: string }> = [
   {
     group: "*",

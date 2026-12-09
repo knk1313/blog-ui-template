@@ -15,10 +15,8 @@ export interface Author {
 
 export interface AuthorBylineProps {
   author: Author;
-  /** ISO 8601 date of publication. */
   date?: string;
   size?: BylineSize;
-  /** Optional trailing control, such as a follow button. */
   action?: ReactNode;
   className?: string;
 }

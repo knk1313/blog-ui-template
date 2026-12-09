@@ -6,7 +6,6 @@ export const AVATAR_SIZES = ["xs", "sm", "md", "lg"] as const;
 export type AvatarSize = (typeof AVATAR_SIZES)[number];
 
 export interface AvatarProps {
-  /** Used as alt text and for the initial when there is no image. */
   name: string;
   src?: string;
   size?: AvatarSize;

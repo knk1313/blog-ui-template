@@ -1,10 +1,6 @@
-/** Camera math for the component canvas. Pure functions, no DOM access. */
-
 export interface Camera {
-  /** Screen-space offset of the world origin, in CSS pixels. */
   x: number;
   y: number;
-  /** Scale factor. */
   z: number;
 }
 
@@ -22,9 +18,7 @@ export interface Rect {
 
 export const MIN_ZOOM = 0.1;
 export const MAX_ZOOM = 3;
-/** Largest |x| or |y| accepted from any source. */
 export const MAX_OFFSET = 1_000_000;
-/** How much of the world must stay on screen, in screen pixels. */
 export const KEEP_VISIBLE = 80;
 
 export const DEFAULT_CAMERA: Camera = { x: 48, y: 64, z: 1 };
@@ -55,10 +49,6 @@ function clamp(value: number, min: number, max: number): number {
   return min > max ? (min + max) / 2 : Math.min(max, Math.max(min, value));
 }
 
-/**
- * Returns a valid camera that keeps at least KEEP_VISIBLE pixels of the world
- * on screen. When a size is unknown (0), the offset is only range-checked.
- */
 export function clampCamera(camera: Camera, viewport: Size, world: Size): Camera {
   const z = clampZoom(camera.z);
   let x = Number.isFinite(camera.x) ? camera.x : DEFAULT_CAMERA.x;
@@ -76,14 +66,12 @@ export function clampCamera(camera: Camera, viewport: Size, world: Size): Camera
   return { x, y, z };
 }
 
-/** Zooms by `factor` keeping the screen point (px, py) fixed. */
 export function zoomAt(camera: Camera, factor: number, px: number, py: number): Camera {
   const z = clampZoom(camera.z * factor);
   const ratio = z / camera.z;
   return { x: px - (px - camera.x) * ratio, y: py - (py - camera.y) * ratio, z };
 }
 
-/** Camera that shows the whole world-space `bounds`, never zooming past 1. */
 export function fitBounds(bounds: Rect, viewport: Size, padding = 48): Camera {
   if (bounds.w <= 0 || bounds.h <= 0 || viewport.w <= 0 || viewport.h <= 0) {
     return DEFAULT_CAMERA;
@@ -98,7 +86,6 @@ export function fitBounds(bounds: Rect, viewport: Size, padding = 48): Camera {
   };
 }
 
-/** Camera that puts the top of world-space `bounds` near the top of the view. */
 export function focusBounds(camera: Camera, bounds: Rect, viewport: Size, padding = 48): Camera {
   const fitZ = Math.min(
     (viewport.w - padding * 2) / bounds.w,
@@ -112,10 +99,6 @@ export function focusBounds(camera: Camera, bounds: Rect, viewport: Size, paddin
   };
 }
 
-/**
- * Pans the least distance that brings the screen-space `rect` inside the
- * viewport with `margin`. A rect larger than the view aligns to its top-left.
- */
 export function revealRect(camera: Camera, rect: Rect, viewport: Size, margin = 32): Camera {
   let dx = 0;
   let dy = 0;

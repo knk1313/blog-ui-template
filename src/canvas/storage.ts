@@ -1,9 +1,7 @@
-/** Camera persistence. Only the camera is stored; nothing else. */
 import { isValidCamera, type Camera } from "./camera";
 
 export const STORAGE_KEY = "blog-ui-template:component-canvas:camera";
 export const STORAGE_VERSION = 1;
-/** Stored values larger than this are treated as corrupt. */
 export const MAX_STORED_LENGTH = 1024;
 
 interface StoredCameraV1 {
@@ -14,13 +12,8 @@ interface StoredCameraV1 {
 export type ParseResult =
   | { kind: "ok"; camera: Camera }
   | { kind: "empty" }
-  /** Malformed, oversized or unknown: discard and use defaults. */
   | { kind: "discard" };
 
-/**
- * Parses a stored value. Version 1 is the first and only format, so there is
- * no older format to migrate; anything else is discarded.
- */
 export function parseStoredCamera(raw: string | null): ParseResult {
   if (raw === null || raw === "") return { kind: "empty" };
   if (raw.length > MAX_STORED_LENGTH) return { kind: "discard" };
@@ -52,7 +45,6 @@ function round(n: number, digits = 1): number {
   return Math.round(n * f) / f;
 }
 
-/** Storage access throws in some privacy modes; treat that as unavailable. */
 function getStorage(): Storage | null {
   try {
     return typeof window === "undefined" ? null : window.localStorage;
@@ -75,13 +67,12 @@ export function loadCamera(storage: Storage | null = getStorage()): Camera | nul
     try {
       storage.removeItem(STORAGE_KEY);
     } catch {
-      // Nothing more to do: defaults apply either way.
+      return null;
     }
   }
   return null;
 }
 
-/** Returns false when storage is unavailable or full. */
 export function saveCamera(camera: Camera, storage: Storage | null = getStorage()): boolean {
   if (!storage || !isValidCamera(camera)) return false;
   try {

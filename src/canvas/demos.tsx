@@ -1,4 +1,3 @@
-/** Small stateful wrappers that let controlled components respond to input. */
 import { useState, type ReactNode } from "react";
 import { Button, Dialog, ShareIcon, Tag, type DialogSize, type TagSize, type TagVariant } from "../components";
 
@@ -17,7 +16,6 @@ export function TagToggleDemo({
   return <Tag label={label} variant={variant} size={size} selected={selected} onClick={() => setSelected((s) => !s)} />;
 }
 
-/** Every dialog example opens from this same trigger. */
 export function DialogDemo({
   size,
   title,

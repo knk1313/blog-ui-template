@@ -9,13 +9,11 @@ export interface TabItem {
   id: string;
   label: string;
   count?: number;
-  /** Panel content. Without it, Tabs renders only the tab list. */
   content?: ReactNode;
 }
 
 export interface TabsProps {
   items: TabItem[];
-  /** Accessible name of the tab list. */
   label: string;
   value?: string;
   defaultValue?: string;

@@ -8,15 +8,11 @@ export const TAG_SIZES = ["sm", "md"] as const;
 export type TagSize = (typeof TAG_SIZES)[number];
 
 export interface TagProps {
-  /** Tag text without the leading "#". */
   label: string;
   variant?: TagVariant;
   size?: TagSize;
-  /** Renders a link to the tag page. */
   href?: string;
-  /** Renders a toggle button (for filters) when there is no href. */
   onClick?: () => void;
-  /** Pressed state of the toggle button. */
   selected?: boolean;
   className?: string;
 }

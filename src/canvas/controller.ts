@@ -1,8 +1,3 @@
-/**
- * Camera controller: pan, zoom, pinch, keyboard navigation, focus reveal and
- * persistence. It touches only the canvas shell (viewport and world elements)
- * and never the previews inside them.
- */
 import {
   DEFAULT_CAMERA,
   clampCamera,
@@ -13,36 +8,63 @@ import {
   type Camera,
   type Size,
 } from "./camera";
+import {
+  canScrollToward,
+  isNavigationKey,
+  keyCommand,
+  normalizeWheel,
+  pinchCamera,
+  touchEndIntent,
+  touchStartIntent,
+  wheelZoomFactor,
+  type PinchPoint,
+} from "./gestures";
 import { loadCamera, saveCamera } from "./storage";
 
-const SURFACE_ATTR = "data-canvas-surface";
-const KEY_PAN_STEP = 80;
-const KEY_ZOOM_STEP = 1.2;
+export const SURFACE_ATTR = "data-canvas-surface";
 const SAVE_DELAY_MS = 300;
 const SETTLE_FRAMES = 3;
 const SETTLE_MAX_FRAMES = 90;
 
-/** Empty canvas space: elements marked as surface, not preview content. */
 function isSurface(target: EventTarget | null): boolean {
   return target instanceof Element && target.hasAttribute(SURFACE_ATTR);
 }
 
-/** True when an element between target and stop can scroll in this direction. */
 function canScrollNatively(target: EventTarget | null, stop: Element, dx: number, dy: number): boolean {
   let el = target instanceof Element ? target : null;
   while (el && el !== stop) {
     if (el instanceof HTMLElement) {
       const style = getComputedStyle(el);
-      if (dy !== 0 && /(auto|scroll)/.test(style.overflowY) && el.scrollHeight > el.clientHeight) {
-        if (dy > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 1 : el.scrollTop > 0) return true;
-      }
-      if (dx !== 0 && /(auto|scroll)/.test(style.overflowX) && el.scrollWidth > el.clientWidth) {
-        if (dx > 0 ? el.scrollLeft + el.clientWidth < el.scrollWidth - 1 : el.scrollLeft > 0) return true;
-      }
+      const metrics = {
+        overflowX: style.overflowX,
+        overflowY: style.overflowY,
+        scrollLeft: el.scrollLeft,
+        scrollTop: el.scrollTop,
+        scrollWidth: el.scrollWidth,
+        scrollHeight: el.scrollHeight,
+        clientWidth: el.clientWidth,
+        clientHeight: el.clientHeight,
+      };
+      if (canScrollToward(metrics, dx, dy)) return true;
     }
     el = el.parentElement;
   }
   return false;
+}
+
+function pinchPoint(a: Touch, b: Touch): PinchPoint {
+  return {
+    midX: (a.clientX + b.clientX) / 2,
+    midY: (a.clientY + b.clientY) / 2,
+    dist: Math.max(1, Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY)),
+  };
+}
+
+function findTouch(list: TouchList, id: number): Touch | null {
+  for (let i = 0; i < list.length; i += 1) {
+    if (list[i].identifier === id) return list[i];
+  }
+  return null;
 }
 
 interface MouseDrag {
@@ -54,14 +76,7 @@ interface MouseDrag {
 
 type TouchGesture =
   | { mode: "pan"; id: number; startX: number; startY: number; camera: Camera }
-  | {
-      mode: "pinch";
-      ids: [number, number];
-      midX: number;
-      midY: number;
-      dist: number;
-      camera: Camera;
-    };
+  | { mode: "pinch"; ids: [number, number]; from: PinchPoint; camera: Camera };
 
 export class CanvasController {
   private camera: Camera = DEFAULT_CAMERA;
@@ -111,7 +126,6 @@ export class CanvasController {
         if (el === this.viewport) this.viewportSize = size;
         else this.worldSize = size;
       }
-      // Re-clamp only; never rearranges groups.
       this.setCamera(this.camera, false);
     });
     observer.observe(this.viewport);
@@ -136,8 +150,6 @@ export class CanvasController {
     for (const cleanup of this.cleanups.splice(0)) cleanup();
   }
 
-  // ---- Public actions -------------------------------------------------------
-
   fitAll(): void {
     this.interacted = true;
     this.setCamera(fitBounds({ x: 0, y: 0, ...this.worldSize }, this.viewportSize));
@@ -154,7 +166,6 @@ export class CanvasController {
     this.setCamera(zoomAt(this.camera, factor, w / 2, h / 2));
   }
 
-  /** Moves the camera so a group (or any element in the world) is in view. */
   showElement(el: Element): void {
     this.interacted = true;
     const r = el.getBoundingClientRect();
@@ -164,8 +175,6 @@ export class CanvasController {
     this.setCamera(focusBounds(this.camera, bounds, this.viewportSize));
   }
 
-  // ---- Camera state ---------------------------------------------------------
-
   private setCamera(next: Camera, persist = true): void {
     if (this.destroyed) return;
     this.camera = clampCamera(next, this.viewportSize, this.worldSize);
@@ -173,7 +182,6 @@ export class CanvasController {
     if (persist) this.scheduleSave();
   }
 
-  /** Writes the transform at most once per frame. */
   private readonly apply = (): void => {
     this.frame = 0;
     const { x, y, z } = this.camera;
@@ -195,7 +203,6 @@ export class CanvasController {
     saveCamera(this.camera);
   };
 
-  /** Fits once fonts are loaded and the world size has stopped changing. */
   private fitWhenSettled(): void {
     const fonts = (document as Document & { fonts?: FontFaceSet }).fonts;
     const ready = fonts ? fonts.ready : Promise.resolve();
@@ -221,13 +228,10 @@ export class CanvasController {
     });
   }
 
-  // ---- Mouse and pen --------------------------------------------------------
-
   private readonly onPointerDown = (e: PointerEvent): void => {
     if (e.pointerType === "touch") return;
     if (e.button !== 0 && e.button !== 1) return;
     if (!isSurface(e.target)) return;
-    // Empty space only: stops text selection and middle-click autoscroll there.
     e.preventDefault();
     this.viewport.focus({ preventScroll: true });
     this.endDrag();
@@ -261,40 +265,27 @@ export class CanvasController {
     this.viewport.classList.remove("is-panning");
   }
 
-  // ---- Wheel and trackpad ---------------------------------------------------
-
   private readonly onWheel = (e: WheelEvent): void => {
-    const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? this.viewportSize.h : 1;
-    let dx = e.deltaX * unit;
-    let dy = e.deltaY * unit;
+    const { dx, dy } = normalizeWheel(e, this.viewportSize.h);
     if (e.ctrlKey || e.metaKey) {
-      // Trackpad pinch arrives as ctrl+wheel. Zoom around the cursor.
       e.preventDefault();
       this.interacted = true;
-      const step = Math.max(-50, Math.min(50, dy));
       const r = this.viewport.getBoundingClientRect();
-      this.setCamera(zoomAt(this.camera, Math.exp(-step * 0.01), e.clientX - r.left, e.clientY - r.top));
+      this.setCamera(zoomAt(this.camera, wheelZoomFactor(dy), e.clientX - r.left, e.clientY - r.top));
       return;
     }
-    if (e.shiftKey && dx === 0) {
-      dx = dy;
-      dy = 0;
-    }
-    // Leave the wheel to scrollable preview content that can still scroll.
     if (canScrollNatively(e.target, this.viewport, dx, dy)) return;
     e.preventDefault();
     this.interacted = true;
     this.setCamera({ ...this.camera, x: this.camera.x - dx, y: this.camera.y - dy });
   };
 
-  // ---- Touch ----------------------------------------------------------------
-
   private readonly onTouchStart = (e: TouchEvent): void => {
-    if (e.touches.length >= 2) {
-      // Two fingers anywhere on the canvas pinch the canvas, not the page.
+    const intent = touchStartIntent(e.touches.length, isSurface(e.target));
+    if (intent === "pinch") {
       this.startPinch(e.touches[0], e.touches[1]);
       if (e.cancelable) e.preventDefault();
-    } else if (e.touches.length === 1 && isSurface(e.target)) {
+    } else if (intent === "pan") {
       this.startTouchPan(e.touches[0]);
     }
   };
@@ -312,26 +303,14 @@ export class CanvasController {
     const a = findTouch(e.touches, g.ids[0]);
     const b = findTouch(e.touches, g.ids[1]);
     if (!a || !b) return;
-    const dist = Math.max(1, Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY));
-    const midX = (a.clientX + b.clientX) / 2;
-    const midY = (a.clientY + b.clientY) / 2;
-    const start = g.camera;
-    const z = start.z * (dist / g.dist);
-    const clamped = clampCamera({ ...start, z }, this.viewportSize, this.worldSize).z;
-    const anchorX = (g.midX - start.x) / start.z;
-    const anchorY = (g.midY - start.y) / start.z;
-    this.setCamera({ x: midX - anchorX * clamped, y: midY - anchorY * clamped, z: clamped });
+    this.setCamera(pinchCamera(g.camera, g.from, pinchPoint(a, b)));
   };
 
   private readonly onTouchEnd = (e: TouchEvent): void => {
-    const g = this.touch;
-    if (!g) return;
-    if (e.type === "touchcancel" || e.touches.length === 0) {
-      this.touch = null;
-      return;
-    }
-    // Pointer count changed: rebase the gesture on the touches that remain.
-    if (e.touches.length === 1) this.startTouchPan(e.touches[0]);
+    if (!this.touch) return;
+    const intent = touchEndIntent(e.type, e.touches.length);
+    if (intent === "end") this.touch = null;
+    else if (intent === "pan") this.startTouchPan(e.touches[0]);
     else this.startPinch(e.touches[0], e.touches[1]);
   };
 
@@ -343,67 +322,30 @@ export class CanvasController {
   private startPinch(a: Touch, b: Touch): void {
     this.interacted = true;
     this.endDrag();
-    this.touch = {
-      mode: "pinch",
-      ids: [a.identifier, b.identifier],
-      midX: (a.clientX + b.clientX) / 2,
-      midY: (a.clientY + b.clientY) / 2,
-      dist: Math.max(1, Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY)),
-      camera: this.camera,
-    };
+    this.touch = { mode: "pinch", ids: [a.identifier, b.identifier], from: pinchPoint(a, b), camera: this.camera };
   }
 
-  // ---- Keyboard and focus ---------------------------------------------------
-
-  /** Canvas shortcuts apply only while the canvas shell itself has focus. */
   private readonly onKeyDown = (e: KeyboardEvent): void => {
-    if (e.target !== this.viewport || e.ctrlKey || e.metaKey || e.altKey) return;
-    const step = e.shiftKey ? KEY_PAN_STEP * 4 : KEY_PAN_STEP;
+    if (e.target !== this.viewport) return;
+    const command = keyCommand(e);
+    if (!command) return;
+    e.preventDefault();
+    this.interacted = true;
     const c = this.camera;
-    let handled = true;
-    switch (e.key) {
-      case "ArrowLeft":
-        this.setCamera({ ...c, x: c.x + step });
-        break;
-      case "ArrowRight":
-        this.setCamera({ ...c, x: c.x - step });
-        break;
-      case "ArrowUp":
-        this.setCamera({ ...c, y: c.y + step });
-        break;
-      case "ArrowDown":
-        this.setCamera({ ...c, y: c.y - step });
-        break;
-      case "+":
-      case "=":
-        this.zoomBy(KEY_ZOOM_STEP);
-        break;
-      case "-":
-      case "_":
-        this.zoomBy(1 / KEY_ZOOM_STEP);
-        break;
-      default:
-        if (e.shiftKey && e.code === "Digit1") this.fitAll();
-        else if (e.shiftKey && e.code === "Digit0") this.reset();
-        else handled = false;
-    }
-    if (handled) {
-      this.interacted = true;
-      e.preventDefault();
-    }
+    if (command.type === "pan") this.setCamera({ ...c, x: c.x + command.dx, y: c.y + command.dy });
+    else if (command.type === "zoom") this.zoomBy(command.factor);
+    else if (command.type === "fit") this.fitAll();
+    else this.reset();
   };
 
   private readonly onAnyKeyDown = (e: KeyboardEvent): void => {
-    if (e.key === "Tab" || e.key.startsWith("Arrow") || e.key === "Home" || e.key === "End") {
-      this.keyboardModality = true;
-    }
+    if (isNavigationKey(e.key)) this.keyboardModality = true;
   };
 
   private readonly onAnyPointerDown = (): void => {
     this.keyboardModality = false;
   };
 
-  /** Brings keyboard focus that lands off screen into view. */
   private readonly onFocusIn = (e: FocusEvent): void => {
     if (!this.keyboardModality || !(e.target instanceof Element) || e.target === this.viewport) return;
     const r = e.target.getBoundingClientRect();
@@ -412,8 +354,6 @@ export class CanvasController {
     const next = revealRect(this.camera, rect, this.viewportSize);
     if (next !== this.camera) this.setCamera(next);
   };
-
-  // ---- Lifecycle ------------------------------------------------------------
 
   private readonly onVisibilityChange = (): void => {
     if (document.visibilityState === "hidden") {
@@ -437,11 +377,4 @@ export class CanvasController {
     target.addEventListener(type, fn, options);
     this.cleanups.push(() => target.removeEventListener(type, fn, options));
   }
-}
-
-function findTouch(list: TouchList, id: number): Touch | null {
-  for (let i = 0; i < list.length; i += 1) {
-    if (list[i].identifier === id) return list[i];
-  }
-  return null;
 }

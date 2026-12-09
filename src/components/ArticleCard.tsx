@@ -12,13 +12,10 @@ export interface Article {
   title: string;
   excerpt?: string;
   href: string;
-  /** 16:9 cover image. Not shown in the compact layout. */
   thumbnail?: string;
   author: Author;
-  /** ISO 8601 date of publication. */
   publishedAt: string;
   likes: number;
-  /** Price in yen for paid articles. */
   price?: number;
 }
 
@@ -28,7 +25,6 @@ export interface ArticleCardProps {
   liked?: boolean;
   defaultLiked?: boolean;
   onLikedChange?: (liked: boolean) => void;
-  /** Extra controls in the footer, such as a Menu. */
   actions?: ReactNode;
   headingLevel?: 2 | 3 | 4;
   className?: string;

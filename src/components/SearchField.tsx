@@ -7,11 +7,9 @@ export const SEARCH_FIELD_SIZES = ["sm", "md"] as const;
 export type SearchFieldSize = (typeof SEARCH_FIELD_SIZES)[number];
 
 export interface SearchFieldProps {
-  /** Accessible name of the input. */
   label: string;
   placeholder?: string;
   defaultValue?: string;
-  /** Called with the trimmed query when the user submits. */
   onSearch?: (query: string) => void;
   size?: SearchFieldSize;
   disabled?: boolean;
