@@ -120,6 +120,10 @@ describe("SourceAttribution inline", () => {
     expect(inline()).not.toContain("<a ");
   });
 
+  it("shows the freshness as words alone, without a dot in front", () => {
+    expect(inline()).toContain('<span class="bu-source__fresh is-fresh">確認済み</span>');
+  });
+
   it("marks stale and unknown with their own words, not color alone", () => {
     expect(inline({ checkedAt: "2026-01-01T00:00:00+09:00" })).toMatch(/is-stale[^>]*>.*古い可能性あり/);
     expect(inline({ checkedAt: null })).toMatch(/is-unknown[^>]*>.*鮮度不明/);

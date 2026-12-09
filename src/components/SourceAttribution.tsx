@@ -81,7 +81,6 @@ export function SourceAttribution({
     return (
       <p className={cx("bu-source", "bu-source--inline", className)}>
         <span className={cx("bu-source__fresh", `is-${freshness}`)}>
-          <span className="bu-source__dot" aria-hidden="true"></span>
           {badge.label}
         </span>
         <span>

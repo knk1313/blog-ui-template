@@ -1,7 +1,6 @@
 .bu-status {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
   height: 22px;
   padding: 0 8px;
   border: 1px solid transparent;
@@ -12,22 +11,11 @@
   line-height: 1;
   white-space: nowrap;
 }
-.bu-status__dot {
-  flex: none;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: currentColor;
-}
 .bu-status--neutral {
   background: var(--color-surface-muted);
   color: var(--color-text);
 }
-.bu-status--neutral .bu-status__dot {
-  background: transparent;
-  box-shadow: inset 0 0 0 1.5px currentColor;
-}
-.bu-status--muted {
+.bu-status--neutral .bu-status--muted {
   background: transparent;
   border-color: var(--color-border);
   color: var(--color-text-muted);
@@ -53,7 +41,4 @@
   border-color: currentColor;
   font-weight: 700;
 }
-.bu-status.is-emphasized .bu-status__dot {
-  border-radius: 1px;
-  transform: rotate(45deg);
-}
+.bu-status.is-emphasized

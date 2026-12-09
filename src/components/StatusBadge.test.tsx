@@ -19,8 +19,8 @@ describe("StatusBadge", () => {
     expect(emphasized).toEqual(["warning", "danger"]);
   });
 
-  it("hides the decorative dot from assistive technology", () => {
-    expect(html(<StatusBadge label="開催中" tone="success" />)).toContain('<span class="bu-status__dot" aria-hidden="true"></span>');
+  it("shows only the label, without a dot or any other mark in front of it", () => {
+    expect(html(<StatusBadge label="開催中" tone="success" />)).toBe('<span class="bu-status bu-status--success">開催中</span>');
   });
 
   it("has a light and a dark color token for every tone that brings its own color", () => {

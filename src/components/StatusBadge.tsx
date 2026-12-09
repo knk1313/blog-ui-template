@@ -15,7 +15,6 @@ const EMPHASIZED: ReadonlySet<StatusBadgeTone> = new Set(["warning", "danger"]);
 export function StatusBadge({ label, tone = "neutral", className }: StatusBadgeProps) {
   return (
     <span className={cx("bu-status", `bu-status--${tone}`, EMPHASIZED.has(tone) && "is-emphasized", className)}>
-      <span className="bu-status__dot" aria-hidden="true"></span>
       {label}
     </span>
   );
