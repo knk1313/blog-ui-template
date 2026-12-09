@@ -1,8 +1,8 @@
 import type { Article, Author } from "./components";
-import { articlePath } from "./routes";
+import { articlePath, withBase } from "./routes";
 
-const kotori: Author = { name: "山田 ことり", avatar: "/samples/avatar-1.svg" };
-const minato: Author = { name: "佐藤 みなと", avatar: "/samples/avatar-2.svg" };
+const kotori: Author = { name: "山田 ことり", avatar: withBase("/samples/avatar-1.svg") };
+const minato: Author = { name: "佐藤 みなと", avatar: withBase("/samples/avatar-2.svg") };
 
 export const authorBios: Record<string, string> = {
   [kotori.name]: "週末の家庭菜園と、朝の文章習慣について書いています。ベランダは北向き、鉢は12個。",
@@ -14,7 +14,7 @@ const articles: Omit<Article, "href">[] = [
     id: "a1",
     title: "朝の30分で文章を書く習慣を続けるためにやめた3つのこと",
     excerpt: "毎朝書くと決めてから半年。続けるために足したことより、やめたことのほうが効いていました。",
-    thumbnail: "/samples/cover-1.svg",
+    thumbnail: withBase("/samples/cover-1.svg"),
     author: kotori,
     publishedAt: "2026-11-28T09:00:00+09:00",
     likes: 128,
@@ -23,7 +23,7 @@ const articles: Omit<Article, "href">[] = [
     id: "a2",
     title: "山あいの町で過ごした一週間の記録",
     excerpt: "朝は霧、昼は畑、夜は図書館。小さな町の時間の流れ方について。",
-    thumbnail: "/samples/cover-2.svg",
+    thumbnail: withBase("/samples/cover-2.svg"),
     author: minato,
     publishedAt: "2026-11-20T09:00:00+09:00",
     likes: 64,
@@ -33,7 +33,7 @@ const articles: Omit<Article, "href">[] = [
     id: "a3",
     title: "ベランダ菜園、冬越しの準備",
     excerpt: "寒くなる前にやっておくと春が楽になる、土と鉢の手入れ。",
-    thumbnail: "/samples/cover-3.svg",
+    thumbnail: withBase("/samples/cover-3.svg"),
     author: kotori,
     publishedAt: "2026-11-12T09:00:00+09:00",
     likes: 42,

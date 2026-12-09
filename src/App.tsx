@@ -1,4 +1,5 @@
 import { ArticleCard, Tabs, Tag } from "./components";
+import { withBase } from "./routes";
 import { sampleArticles } from "./sampleArticles";
 import { SiteHeader } from "./SiteHeader";
 import "./App.css";
@@ -27,7 +28,7 @@ export function App() {
           ))}
         </div>
         <p className="app__note">
-          部品の一覧は <a href="/canvas">/canvas</a> で見られます。
+          部品の一覧は <a href={withBase("/canvas")}>/canvas</a> で見られます。
         </p>
       </main>
     </div>

@@ -1,11 +1,18 @@
 export type Route = { page: "home" } | { page: "canvas" } | { page: "article"; id: string };
 
-export function articlePath(id: string): string {
-  return `/n/${encodeURIComponent(id)}`;
+export function withBase(path: string, base: string = import.meta.env.BASE_URL): string {
+  if (!path.startsWith("/") || path.startsWith("//")) return path;
+  return base.replace(/\/+$/, "") + path;
 }
 
-export function resolveRoute(pathname: string): Route {
-  const path = pathname.replace(/\/+$/, "");
+export function articlePath(id: string, base: string = import.meta.env.BASE_URL): string {
+  return withBase(`/n/${encodeURIComponent(id)}`, base);
+}
+
+export function resolveRoute(pathname: string, base: string = import.meta.env.BASE_URL): Route {
+  const prefix = base.replace(/\/+$/, "");
+  if (prefix && pathname !== prefix && !pathname.startsWith(`${prefix}/`)) return { page: "home" };
+  const path = pathname.slice(prefix.length).replace(/\/+$/, "");
   if (path === "/canvas") return { page: "canvas" };
   const match = /^\/n\/([^/]+)$/.exec(path);
   if (match) {
