@@ -31,13 +31,13 @@ function rule(css: string, selector: string): string {
 const sheet = (name: string) => all[`../components/${name}.css`] ?? "";
 
 describe("typography follows the rules of note.com", () => {
-  it("sets every text, Latin included, in Yu Gothic where Windows or macOS has it, falling back to Hiragino Sans and Noto Sans JP elsewhere", () => {
+  it("sets every text, Latin included, in Yu Gothic on Windows and in Chrome on macOS, falling back to Hiragino Sans and Noto Sans JP elsewhere", () => {
     expect(rootValue("--font-sans")).toBe(
       '"BU Yu Gothic", YuGothic, "Yu Gothic", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo, sans-serif',
     );
   });
 
-  it("also names Yu Gothic by its family names after the local() alias, since macOS keeps it as a downloadable font that a browser may find by family name but not by local()", () => {
+  it("also names Yu Gothic by its family names after the local() alias, since macOS keeps it as a downloadable font that Chrome finds by family name but not by local(), while Safari and every iOS browser refuse downloadable fonts and show Hiragino Sans, accepted instead of paying for a Yu Gothic web font", () => {
     const stack = rootValue("--font-sans").split(", ");
     expect(stack.slice(0, 3)).toEqual(['"BU Yu Gothic"', "YuGothic", '"Yu Gothic"']);
   });
