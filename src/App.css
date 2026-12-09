@@ -1,0 +1,42 @@
+.app__header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 16px 24px;
+}
+.app__header .bu-search {
+  margin-left: auto;
+}
+.app__logo {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-text);
+  text-decoration: none;
+}
+.app__main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 8px 24px 64px;
+}
+.app__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0;
+}
+.app__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+.app__note {
+  margin-top: 48px;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+.app__note a {
+  color: var(--color-accent);
+}
