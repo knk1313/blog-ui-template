@@ -164,6 +164,15 @@ describe("the article body reads like a note.com article", () => {
     }
   });
 
+  it("balances the lines of the article title and prose headings, so a long heading never leaves a few characters alone on its last line", () => {
+    expect(rule(sheet("ArticleHeader"), ".bu-article-header__title")).toContain("text-wrap: balance");
+    expect(rule(prose(), ".bu-prose h2,\n.bu-prose h3")).toContain("text-wrap: balance");
+  });
+
+  it("wraps body paragraphs with pretty, so a paragraph never ends on a line of a single character, leaving lists, quotes and tables to the browser default", () => {
+    expect(rule(prose(), ".bu-prose p")).toContain("text-wrap: pretty");
+  });
+
   it("marks bold text in the body by weight alone, dropping the colored highlighter band note.com does not draw", () => {
     const strong = rule(prose(), ".bu-prose strong");
     expect(strong).toContain("font-weight: var(--font-weight-bold)");
