@@ -1,6 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { PLACE_AMENITIES, PlaceCard, amenityLabel, type PlaceSummary } from ".";
+import css from "./PlaceCard.css?raw";
 
 const html = (node: React.ReactElement) => renderToStaticMarkup(node);
 
@@ -104,5 +105,46 @@ describe("PlaceCard", () => {
 
   it("renders a footer slot for a small source line", () => {
     expect(html(<PlaceCard place={place} footer={<p>出典</p>} />)).toContain('<div class="bu-place__footer"><p>出典</p></div>');
+  });
+});
+
+describe("PlaceCard keeps the same size whatever the content", () => {
+  const rule = (selector: string) => {
+    const start = css.indexOf(`${selector} {`);
+    return start < 0 ? "" : css.slice(start, css.indexOf("}", start));
+  };
+  const sparse: PlaceSummary = { id: "p", name: "名称", href: "/p" };
+
+  it("renders the same rows for a sparse place as for a full one in each layout", () => {
+    const rows = (markup: string) => markup.match(/class="bu-place__(top|title|meta|row|amenity-slot|footer)"/g);
+    for (const layout of ["list", "compact"] as const) {
+      expect(rows(html(<PlaceCard place={sparse} layout={layout} />)), layout).toEqual(rows(html(<PlaceCard place={place} layout={layout} />)));
+    }
+  });
+
+  it("reserves the category row and the amenity row even when they are empty", () => {
+    const markup = html(<PlaceCard place={sparse} />);
+    expect(markup).toContain('<div class="bu-place__top"></div>');
+    expect(markup).toContain('<div class="bu-place__amenity-slot"></div>');
+    expect(rule(".bu-place__top")).toContain("min-height: 18px");
+    expect(rule(".bu-place__amenity-slot")).toContain("height: 26px");
+    expect(rule(".bu-place__amenities")).toContain("flex-wrap: nowrap");
+  });
+
+  it("reserves two lines for the name and clamps longer names to two", () => {
+    expect(rule(".bu-place__title")).toContain("min-height: calc(1.5em * 2)");
+    expect(rule(".bu-place__title")).toContain("-webkit-line-clamp: 2");
+  });
+
+  it("keeps each meta line to one line and cuts the rest with an ellipsis, leaving the full text in the markup", () => {
+    const dd = rule(".bu-place__row dd");
+    expect(dd).toContain("white-space: nowrap");
+    expect(dd).toContain("text-overflow: ellipsis");
+    expect(html(<PlaceCard place={{ ...place, address: "長い住所".repeat(10) }} />)).toContain("長い住所".repeat(10));
+  });
+
+  it("stretches to the height of its grid row and pins the footer to the bottom, so cards side by side line up", () => {
+    expect(rule(".bu-place")).toContain("height: 100%");
+    expect(rule(".bu-place__footer")).toContain("margin-top: auto");
   });
 });
