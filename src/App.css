@@ -174,3 +174,18 @@
     padding: 8px 16px 48px;
   }
 }
+.app__article-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+.app__edit {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+.app__edit:hover {
+  color: var(--color-text);
+}

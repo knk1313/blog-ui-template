@@ -13,7 +13,7 @@ import {
   type MenuItem,
   type TocItem,
 } from "./components";
-import { withBase } from "./routes";
+import { adminPath, withBase } from "./routes";
 import { authorBios, findArticle } from "./sampleArticles";
 import { SiteHeader } from "./SiteHeader";
 import "./App.css";
@@ -126,7 +126,12 @@ export function ArticlePage({ id }: { id: string }) {
     <div className="app">
       <SiteHeader />
       <main className="app__main app__article">
-        <Breadcrumb items={[{ label: "ホーム", href: withBase("/") }, { label: article.title }]} />
+        <div className="app__article-bar">
+          <Breadcrumb items={[{ label: "ホーム", href: withBase("/") }, { label: article.title }]} />
+          <a className="app__edit" href={adminPath(`/articles/${encodeURIComponent(article.id)}`)}>
+            管理画面で編集する
+          </a>
+        </div>
         <ArticleHeader
           title={article.title}
           author={article.author}

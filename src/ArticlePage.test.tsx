@@ -56,10 +56,15 @@ describe("article page", () => {
     expect(markup).toContain(`aria-label="いいね ${first.likes}件"`);
   });
 
+  it("links to this article's edit page in the blog admin demo", () => {
+    expect(markup).toContain(`<a class="app__edit" href="/settings/articles/${first.id}">管理画面で編集する</a>`);
+  });
+
   it("shows a not-found message with a way home for an unknown id", () => {
     const missing = renderToStaticMarkup(<ArticlePage id="missing" />);
     expect(missing).toContain("記事が見つかりません");
     expect(missing).toContain('href="/"');
     expect(missing).not.toContain("bu-article-header");
+    expect(missing).not.toContain("app__edit");
   });
 });
