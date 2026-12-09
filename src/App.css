@@ -33,14 +33,6 @@
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 24px;
 }
-.app__note {
-  margin-top: 48px;
-  font-size: var(--text-sm);
-  color: var(--color-text-muted);
-}
-.app__note a {
-  color: var(--color-accent);
-}
 .app__article {
   display: flex;
   flex-direction: column;

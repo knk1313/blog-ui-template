@@ -1,5 +1,5 @@
 import { ArticleCard, EventCard, Tabs, Tag } from "./components";
-import { adminPath, withBase } from "./routes";
+import { withBase } from "./routes";
 import { sampleArticles } from "./sampleArticles";
 import { homeEvents } from "./sampleEvents";
 import { SiteHeader } from "./SiteHeader";
@@ -39,9 +39,6 @@ export function App({ now }: { now: string }) {
             ))}
           </div>
         </section>
-        <p className="app__note">
-          部品の一覧は <a href={withBase("/canvas")}>/canvas</a>、ブログの管理画面のデモは <a href={adminPath("")}>/settings</a> で見られます。
-        </p>
       </main>
     </div>
   );

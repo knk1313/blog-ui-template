@@ -20,10 +20,11 @@ describe("home page", () => {
     for (const article of sampleArticles) expect(markup).toContain(`<a href="/n/${article.id}">`);
   });
 
-  it("links to the blog admin demo from the page body, not only from the header", () => {
+  it("ends with the cards and events, without a note pointing to the canvas and admin demo, leaving the admin demo to the header menu and the canvas to the README", () => {
     const markup = renderToStaticMarkup(<App now="2026-12-09T12:00:00+09:00" />);
-    const note = markup.match(/<p class="app__note">.*?<\/p>/)![0];
-    expect(note).toContain('<a href="/settings">/settings</a>');
+    expect(markup).not.toContain("app__note");
+    expect(markup).not.toContain('href="/canvas"');
+    expect(markup).toContain('<a class="bu-navmenu__link" href="/settings">管理画面</a>');
   });
 });
 
