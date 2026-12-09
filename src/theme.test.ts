@@ -27,10 +27,10 @@ describe("theme", () => {
     expect(getTheme()).toBe("dark");
   });
 
-  it("follows the system preference when no theme is set yet", () => {
+  it("starts every page in light even when the system prefers dark, so the home, events and admin pages look as white as the article page, leaving dark to setTheme", () => {
     const dataset = stubPage(undefined, true);
     initTheme();
-    expect(dataset.theme).toBe("dark");
+    expect(dataset.theme).toBe("light");
   });
 
   it("keeps a theme that is already set", () => {

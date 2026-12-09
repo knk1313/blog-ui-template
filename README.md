@@ -85,7 +85,7 @@ import { ArticleCard } from "./components";
 
 ### テーマ
 
-色は`src/styles/tokens.css`のCSS変数で決まる。`<html>`の`data-theme`属性が`dark`ならダークテーマになり、それ以外ならライトテーマになる。`src/theme.ts`の`setTheme`が、この属性を書き換える。
+色は`src/styles/tokens.css`のCSS変数で決まる。`<html>`の`data-theme`属性が`dark`ならダークテーマになり、それ以外ならライトテーマになる。ページはOSの設定にかかわらずライトテーマで開く。`src/theme.ts`の`setTheme`が、この属性を書き換える。
 
 ```ts
 import { setTheme } from "./theme";
