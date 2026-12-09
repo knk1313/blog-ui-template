@@ -50,6 +50,7 @@ import { ArticleCard } from "./components";
 | `LikeButton` | いいねのボタンと件数 |
 | `SearchField` | キーワード検索の入力欄 |
 | `ArticleCard` | 記事のカード。縦長、横長、一覧向けの3つのレイアウトがある |
+| `NavMenu` | サイトの上部のメニュー。広い画面ではリンクを横に並べ、狭い画面（既定は640px以下）ではハンバーガーメニューにまとめる。`<details>`で作るので、JavaScriptなしでも開閉できる |
 | `Tabs` | 「おすすめ」「新着」のような記事の並びを切り替えるタブ |
 | `Menu` | 記事の操作のメニュー。`document.body`に表示する |
 | `Dialog` | モーダルのダイアログ。`document.body`に表示する。画面の中央か、下から出るシートかを選べる |
@@ -78,7 +79,7 @@ import { ArticleCard } from "./components";
 | `ReviewComparison` | 確認待ちの比較。項目ごとに今の値と取り込んだ値、出どころ、根拠の文、元のページを並べ、変わった項目や根拠のない項目を目立たせる |
 | `RevisionTimeline` | 変更の履歴を新しい順に縦に並べる。変えた主体（AI、自動、オープンデータ、人、システム）ごとに色とラベルを変える |
 
-部品は1つにつき1つのファイル（例：`src/components/Tag.tsx`）にあり、`IconButton`だけは`Button.tsx`に同居している。各ファイルは、スタイルとサイズの種類を`TAG_SIZES`のような配列で書き出している。キャンバスとテストは、この配列を使って種類の載せ漏れを見つける。
+部品は1つにつき1つのファイル（例：`src/components/Tag.tsx`）にあり、`IconButton`だけは`Button.tsx`に同居している。`NavMenu`のハンバーガーメニューの開閉は、書き出していない`NavDisclosure.tsx`にある。各ファイルは、スタイルとサイズの種類を`TAG_SIZES`のような配列で書き出している。キャンバスとテストは、この配列を使って種類の載せ漏れを見つける。
 
 各部品のファイルは、自分のCSSを読み込む。色のCSS変数を決める`src/styles/tokens.css`だけは、`src/main.tsx`が1回読み込む。別の入口から部品を使うときも、`tokens.css`を1回読み込む。
 

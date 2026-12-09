@@ -1,4 +1,5 @@
 import type {
+  NavMenuItem,
   AdminNavItem,
   AmenityAvailability,
   Article,
@@ -385,6 +386,12 @@ export const sortOptions = [
   { value: "date", label: "開催日が近い順" },
   { value: "new", label: "新着順" },
   { value: "popular", label: "人気順" },
+];
+
+export const navMenuItems: NavMenuItem[] = [
+  { label: "記事", href: withBase("/") },
+  { label: "イベント", href: withBase("/events") },
+  { label: "管理画面", href: adminPath("") },
 ];
 
 export const adminNavItems: AdminNavItem[] = [

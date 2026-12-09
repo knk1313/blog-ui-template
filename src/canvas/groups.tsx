@@ -58,6 +58,8 @@ import {
   LinkIcon,
   MENU_PLACEMENTS,
   Menu,
+  NAV_MENU_LAYOUTS,
+  NavMenu,
   PenIcon,
   SEARCH_FIELD_SIZES,
   STATUS_BADGE_TONES,
@@ -79,7 +81,7 @@ import {
 import { ADMIN_AUTHORS, ARTICLE_SETTING_FIELDS } from "../sampleAdmin";
 import { adminPath } from "../routes";
 import { formatDate } from "../components/format";
-import { ArticlePageDemo, DialogDemo, LocalDetailPageDemo, LocalListPageDemo, TagToggleDemo } from "./demos";
+import { ArticlePageDemo, DialogDemo, LocalDetailPageDemo, LocalListPageDemo, OpenedDisclosure, TagToggleDemo } from "./demos";
 import {
   PUBLISHED_AT,
   articleHeading,
@@ -95,6 +97,7 @@ import {
   feedTabs,
   LOCAL_NOW,
   adminNavItems,
+  navMenuItems,
   adminArticleRows,
   reviewSamples,
   revisionSamples,
@@ -315,6 +318,64 @@ export const GROUPS: readonly CanvasGroup[] = [
           },
         ],
         240,
+      ),
+    ],
+  },
+  {
+    id: "nav-menu",
+    title: "NavMenu",
+    comparisons: [
+      compare(
+        "layout",
+        "レイアウト（layout、current=イベント）",
+        "layout",
+        NAV_MENU_LAYOUTS,
+        (layout) => (
+          <div className="cv-header-bar">
+            <strong>Blog UI</strong>
+            <NavMenu layout={layout} items={navMenuItems} current={navMenuItems[1].href} />
+          </div>
+        ),
+        280,
+      ),
+      examples(
+        "current",
+        "今のページ（layout=inline）",
+        [
+          {
+            label: "current=イベント",
+            render: () => (
+              <div className="cv-header-bar">
+                <NavMenu layout="inline" items={navMenuItems} current={navMenuItems[1].href} />
+              </div>
+            ),
+          },
+          {
+            label: "current なし",
+            render: () => (
+              <div className="cv-header-bar">
+                <NavMenu layout="inline" items={navMenuItems} />
+              </div>
+            ),
+          },
+        ],
+        280,
+      ),
+      examples(
+        "open",
+        "開いたパネル（layout=collapsed）",
+        [
+          {
+            label: "current=イベント",
+            render: () => (
+              <OpenedDisclosure height={240}>
+                <strong>Blog UI</strong>
+                <NavMenu layout="collapsed" items={navMenuItems} current={navMenuItems[1].href} />
+              </OpenedDisclosure>
+            ),
+          },
+        ],
+        280,
       ),
     ],
   },
