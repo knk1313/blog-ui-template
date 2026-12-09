@@ -3,9 +3,7 @@
   color: var(--color-text);
 }
 .bu-source a {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
+  display: inline;
   color: inherit;
   text-decoration: underline;
   text-decoration-color: var(--color-border);
@@ -20,7 +18,9 @@
   border-radius: 2px;
 }
 .bu-source a svg {
-  flex: none;
+  display: inline;
+  margin-left: 3px;
+  vertical-align: -2px;
   color: var(--color-text-muted);
 }
 

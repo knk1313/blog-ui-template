@@ -1,6 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { FRESHNESS_STATES, SourceAttribution, getFreshness, type Source } from ".";
+import css from "./SourceAttribution.css?raw";
 
 const html = (node: React.ReactElement) => renderToStaticMarkup(node);
 
@@ -132,5 +133,18 @@ describe("SourceAttribution inline", () => {
 
   it("leaves out the source part when there are no sources", () => {
     expect(inline({ sources: [] })).not.toContain("出典");
+  });
+});
+
+describe("SourceAttribution on narrow screens", () => {
+  const rule = (selector: string) => {
+    const start = css.indexOf(`${selector} {`);
+    return start < 0 ? "" : css.slice(start, css.indexOf("}", start));
+  };
+
+  it("flows a long link like text, so the external mark follows the last character instead of sitting apart", () => {
+    expect(rule(".bu-source a")).toContain("display: inline;");
+    expect(rule(".bu-source a svg")).toContain("display: inline");
+    expect(rule(".bu-source a svg")).toContain("vertical-align");
   });
 });
