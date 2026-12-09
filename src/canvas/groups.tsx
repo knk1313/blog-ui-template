@@ -48,6 +48,7 @@ import {
   STATUS_BADGE_TONES,
   SearchField,
   SOURCE_ATTRIBUTION_VARIANTS,
+  SortSelect,
   ShareIcon,
   SourceAttribution,
   FRESHNESS_STATES,
@@ -80,6 +81,7 @@ import {
   filterValues,
   entityHeaders,
   places,
+  sortOptions,
   eventByStatus,
   events,
   feedTabsWithCounts,
@@ -901,6 +903,42 @@ export const GROUPS: readonly CanvasGroup[] = [
           {
             label: "4つ",
             render: () => <FilterPanel layout="inline" groups={filterGroups} values={filterValues} clearHref="/events" />,
+          },
+        ],
+        260,
+      ),
+    ],
+  },
+  {
+    id: "sort-select",
+    title: "SortSelect",
+    comparisons: [
+      {
+        id: "value",
+        title: "選んでいる値（value）",
+        minSlotWidth: 260,
+        slots: sortOptions.map((option) => ({
+          label: option.value,
+          render: () => <SortSelect options={sortOptions} value={option.value} />,
+        })),
+      },
+      examples(
+        "hidden",
+        "ほかのクエリパラメーター（value=date）",
+        [
+          { label: "なし", render: () => <SortSelect options={sortOptions} value="date" /> },
+          {
+            label: "category と q を保つ",
+            render: () => (
+              <SortSelect
+                options={sortOptions}
+                value="date"
+                hiddenFields={[
+                  { name: "category", value: "nature" },
+                  { name: "q", value: "星" },
+                ]}
+              />
+            ),
           },
         ],
         260,

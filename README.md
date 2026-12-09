@@ -63,6 +63,7 @@ import { ArticleCard } from "./components";
 | `EntityHeader` | イベントや施設の詳細ページの冒頭。パンくず、名称、状態、概要と、新しいタブで開く公式サイトと申込のボタン |
 | `SourceAttribution` | 情報の出典、ライセンス、最終確認日時と鮮度。詳細ページ向けの欄と、カードに添える1行の2通り |
 | `FilterPanel` | 一覧の絞り込み。`method="get"`のフォームなので、JavaScriptなしでも送信すると条件がURLのクエリになる。スマートフォンでは下から出るシートにする |
+| `SortSelect` | 一覧の並び替え。`method="get"`のフォームで、ほかのクエリパラメーターは隠しフィールドで保つ |
 
 部品は1つにつき1つのファイル（例：`src/components/Tag.tsx`）にあり、`IconButton`だけは`Button.tsx`に同居している。各ファイルは、スタイルとサイズの種類を`TAG_SIZES`のような配列で書き出している。キャンバスとテストは、この配列を使って種類の載せ漏れを見つける。
 

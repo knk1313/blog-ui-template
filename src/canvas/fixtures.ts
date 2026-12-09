@@ -374,3 +374,9 @@ export const filterGroups: FilterGroup[] = [
 ];
 
 export const filterValues = { date: "weekend", category: ["nature", "food"], fee: "free" };
+
+export const sortOptions = [
+  { value: "date", label: "開催日が近い順" },
+  { value: "new", label: "新着順" },
+  { value: "popular", label: "人気順" },
+];

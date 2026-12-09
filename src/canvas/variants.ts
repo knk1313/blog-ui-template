@@ -111,6 +111,11 @@ export const OMITTED: ReadonlyArray<{ group: string; what: string; why: string }
     why: "キャンバスは JavaScript で動くため。サーバーの出力ではシートのボタンを隠し、条件をその場に並べることをテストで約束している。",
   },
   {
+    group: "sort-select",
+    what: "隠しフィールドの見た目",
+    why: "隠しフィールドは画面に出ないため。「category と q を保つ」の例で送信すると、送信先の URL が左下に出て、値が保たれることを確かめられる。",
+  },
+  {
     group: "article-page",
     what: "スクロールに追従する操作バー、マガジンへの収録、関連記事、コメント",
     why: "今回の追加の範囲外で、部品として作っていないため。",
