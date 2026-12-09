@@ -33,8 +33,13 @@ const sheet = (name: string) => all[`../components/${name}.css`] ?? "";
 describe("typography follows the rules of note.com", () => {
   it("sets every text, Latin included, in Yu Gothic where Windows or macOS has it, falling back to Hiragino Sans and Noto Sans JP elsewhere", () => {
     expect(rootValue("--font-sans")).toBe(
-      '"BU Yu Gothic", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo, sans-serif',
+      '"BU Yu Gothic", YuGothic, "Yu Gothic", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo, sans-serif',
     );
+  });
+
+  it("also names Yu Gothic by its family names after the local() alias, since macOS keeps it as a downloadable font that a browser may find by family name but not by local()", () => {
+    const stack = rootValue("--font-sans").split(", ");
+    expect(stack.slice(0, 3)).toEqual(['"BU Yu Gothic"', "YuGothic", '"Yu Gothic"']);
   });
 
   it("maps the normal weight to Yu Gothic Medium and the bold weight to Yu Gothic Bold, so Windows never shows its thin Regular face", () => {
