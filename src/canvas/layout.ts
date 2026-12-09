@@ -6,7 +6,7 @@ export const COLUMNS: readonly (readonly string[])[] = [
   ["article-header", "breadcrumb", "table-of-contents", "prose"],
   ["code-block", "link-card", "article-actions", "author-profile"],
   ["article-page"],
-  ["status-badge", "event-card", "place-card"],
+  ["status-badge", "event-card", "place-card", "entity-header"],
 ];
 
 export const GROUP_HASH_PREFIX = "#group-";

@@ -27,6 +27,8 @@ import {
   DIALOG_SIZES,
   EVENT_CARD_LAYOUTS,
   EVENT_STATUSES,
+  EVENT_STATUS_BADGES,
+  EntityHeader,
   EventCard,
   ExternalIcon,
   FlagIcon,
@@ -67,6 +69,7 @@ import {
   feedTabs,
   LOCAL_NOW,
   allAmenities,
+  entityHeaders,
   places,
   eventByStatus,
   events,
@@ -740,6 +743,40 @@ export const GROUPS: readonly CanvasGroup[] = [
         "中身（layout=list）",
         [{ label: "項目が欠けている", render: () => <PlaceCard place={places.sparse} /> }],
         260,
+      ),
+    ],
+  },
+  {
+    id: "entity-header",
+    title: "EntityHeader",
+    comparisons: [
+      examples(
+        "content",
+        "中身",
+        [
+          {
+            label: "イベント（ボタン2つ）",
+            render: () => <EntityHeader {...entityHeaders.event} status={EVENT_STATUS_BADGES.upcoming} />,
+          },
+          {
+            label: "施設（申込の URL なし）",
+            render: () => <EntityHeader {...entityHeaders.place} status={{ label: "営業中", tone: "success" }} />,
+          },
+          {
+            label: "項目が欠けている（ボタンなし）",
+            render: () => <EntityHeader title="名称だけが分かっている場所" breadcrumbs={[{ label: "ホーム", href: "/" }, { label: "名称だけが分かっている場所" }]} />,
+          },
+        ],
+        400,
+      ),
+      examples(
+        "status",
+        "状態のバッジ（イベント）",
+        [
+          { label: "中止", render: () => <EntityHeader {...entityHeaders.event} status={EVENT_STATUS_BADGES.cancelled} /> },
+          { label: "日程変更", render: () => <EntityHeader {...entityHeaders.event} status={EVENT_STATUS_BADGES.rescheduled} /> },
+        ],
+        400,
       ),
     ],
   },

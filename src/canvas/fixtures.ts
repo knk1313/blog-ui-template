@@ -281,3 +281,33 @@ export const places = {
     amenities: [{ key: "wifi", value: null }],
   },
 } satisfies Record<string, PlaceSummary>;
+
+export const entityHeaders = {
+  event: {
+    breadcrumbs: [
+      { label: "ホーム", href: "/" },
+      { label: "イベント", href: "/events" },
+      { label: "浜松市", href: "/events?city=hamamatsu" },
+      { label: baseEvent.title },
+    ],
+    category: baseEvent.category,
+    title: baseEvent.title,
+    municipality: baseEvent.municipality,
+    summary: "ふたご座流星群が見ごろを迎える夜に、天文台の望遠鏡で冬の星座と流星を観察します。雨天・曇天時は館内でプラネタリウムの解説を行います。",
+    officialUrl: "https://example.com/events/star",
+    reservationUrl: "https://example.com/events/star/apply",
+  },
+  place: {
+    breadcrumbs: [
+      { label: "ホーム", href: "/" },
+      { label: "作業場所", href: "/places?category=workspace" },
+      { label: workspace.name },
+    ],
+    category: workspace.category,
+    title: workspace.name,
+    municipality: workspace.municipality,
+    summary: "駅から徒歩5分のコワーキングスペース。一時利用は予約なしで使えます。",
+    officialUrl: "https://example.com/itoma",
+    reservationUrl: null,
+  },
+};
