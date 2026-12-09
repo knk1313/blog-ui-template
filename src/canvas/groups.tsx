@@ -34,8 +34,10 @@ import {
   Menu,
   PenIcon,
   SEARCH_FIELD_SIZES,
+  STATUS_BADGE_TONES,
   SearchField,
   ShareIcon,
+  StatusBadge,
   TABS_VARIANTS,
   TAG_SIZES,
   TAG_VARIANTS,
@@ -609,6 +611,22 @@ export const GROUPS: readonly CanvasGroup[] = [
           { label: "following=true", render: () => <AuthorProfileCard author={profile.author} defaultFollowing /> },
         ],
         400,
+      ),
+    ],
+  },
+  {
+    id: "status-badge",
+    title: "StatusBadge",
+    comparisons: [
+      compare("tone", "色合い（tone）", "tone", STATUS_BADGE_TONES, (tone) => <StatusBadge tone={tone} label="開催中" />, 120),
+      examples(
+        "label",
+        "長さの違う文字（tone=neutral）",
+        [
+          { label: "短い", render: () => <StatusBadge label="不明" /> },
+          { label: "長い", render: () => <StatusBadge label="古い可能性あり" /> },
+        ],
+        160,
       ),
     ],
   },

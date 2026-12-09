@@ -12,6 +12,7 @@ import {
   MENU_PLACEMENTS,
   PROSE_SIZES,
   SEARCH_FIELD_SIZES,
+  STATUS_BADGE_TONES,
   TABS_VARIANTS,
   TAG_SIZES,
   TAG_VARIANTS,
@@ -31,6 +32,7 @@ export const VARIANTS: Record<string, Record<string, readonly string[]>> = {
   dialog: { size: DIALOG_SIZES },
   prose: { size: PROSE_SIZES },
   "article-actions": { variant: ARTICLE_ACTIONS_VARIANTS },
+  "status-badge": { tone: STATUS_BADGE_TONES },
 };
 
 export const OMITTED: ReadonlyArray<{ group: string; what: string; why: string }> = [

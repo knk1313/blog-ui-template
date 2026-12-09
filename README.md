@@ -57,6 +57,7 @@ import { ArticleCard } from "./components";
 | `LinkCard` | 外部ページへのリンクのカード。新しいタブで開く |
 | `ArticleActions` | 記事のいいね、シェア、保存、メニューを並べた操作の列 |
 | `AuthorProfileCard` | 書き手のプロフィールとフォローボタン |
+| `StatusBadge` | 開催状況や情報の鮮度を示す小さなバッジ。中止のような注意の色は枠線で目立たせる |
 
 部品は1つにつき1つのファイル（例：`src/components/Tag.tsx`）にあり、`IconButton`だけは`Button.tsx`に同居している。各ファイルは、スタイルとサイズの種類を`TAG_SIZES`のような配列で書き出している。キャンバスとテストは、この配列を使って種類の載せ漏れを見つける。
 

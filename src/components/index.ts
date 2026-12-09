@@ -14,6 +14,7 @@ export * from "./LinkCard";
 export * from "./Menu";
 export * from "./Prose";
 export * from "./SearchField";
+export * from "./StatusBadge";
 export * from "./TableOfContents";
 export * from "./Tabs";
 export * from "./Tag";
