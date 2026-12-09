@@ -44,7 +44,10 @@ import {
   SEARCH_FIELD_SIZES,
   STATUS_BADGE_TONES,
   SearchField,
+  SOURCE_ATTRIBUTION_VARIANTS,
   ShareIcon,
+  SourceAttribution,
+  FRESHNESS_STATES,
   StatusBadge,
   TABS_VARIANTS,
   TAG_SIZES,
@@ -69,6 +72,7 @@ import {
   feedTabs,
   LOCAL_NOW,
   allAmenities,
+  attribution,
   entityHeaders,
   places,
   eventByStatus,
@@ -775,6 +779,74 @@ export const GROUPS: readonly CanvasGroup[] = [
         [
           { label: "中止", render: () => <EntityHeader {...entityHeaders.event} status={EVENT_STATUS_BADGES.cancelled} /> },
           { label: "日程変更", render: () => <EntityHeader {...entityHeaders.event} status={EVENT_STATUS_BADGES.rescheduled} /> },
+        ],
+        400,
+      ),
+    ],
+  },
+  {
+    id: "source-attribution",
+    title: "SourceAttribution",
+    comparisons: [
+      compare(
+        "variant",
+        "表示の形（variant）",
+        "variant",
+        SOURCE_ATTRIBUTION_VARIANTS,
+        (variant) => (
+          <SourceAttribution variant={variant} sources={attribution.sources} checkedAt={attribution.checkedAt.fresh} now={LOCAL_NOW} />
+        ),
+        400,
+      ),
+      {
+        id: "freshness",
+        title: `鮮度（variant=full、now=${LOCAL_NOW}、staleAfterDays=90）`,
+        minSlotWidth: 260,
+        slots: FRESHNESS_STATES.map((freshness) => ({
+          label: freshness,
+          render: () => (
+            <SourceAttribution sources={attribution.sources.slice(0, 1)} checkedAt={attribution.checkedAt[freshness]} now={LOCAL_NOW} />
+          ),
+        })),
+      },
+      {
+        id: "freshness-inline",
+        title: "鮮度（variant=inline）",
+        minSlotWidth: 260,
+        slots: FRESHNESS_STATES.map((freshness) => ({
+          label: freshness,
+          render: () => (
+            <SourceAttribution
+              variant="inline"
+              sources={attribution.sources}
+              checkedAt={attribution.checkedAt[freshness]}
+              now={LOCAL_NOW}
+            />
+          ),
+        })),
+      },
+      examples(
+        "content",
+        "中身（variant=full）",
+        [
+          { label: "出典なし", render: () => <SourceAttribution sources={[]} checkedAt={attribution.checkedAt.fresh} now={LOCAL_NOW} /> },
+          {
+            label: "カードの下に inline",
+            render: () => (
+              <EventCard
+                event={events.base}
+                now={LOCAL_NOW}
+                footer={
+                  <SourceAttribution
+                    variant="inline"
+                    sources={attribution.sources}
+                    checkedAt={attribution.checkedAt.fresh}
+                    now={LOCAL_NOW}
+                  />
+                }
+              />
+            ),
+          },
         ],
         400,
       ),

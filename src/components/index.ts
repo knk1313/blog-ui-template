@@ -17,6 +17,7 @@ export * from "./PlaceCard";
 export * from "./Menu";
 export * from "./Prose";
 export * from "./SearchField";
+export * from "./SourceAttribution";
 export * from "./StatusBadge";
 export * from "./TableOfContents";
 export * from "./Tabs";

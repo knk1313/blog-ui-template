@@ -6,6 +6,7 @@ import type {
   EventSummary,
   MenuItem,
   PlaceSummary,
+  Source,
   TabItem,
   TocItem,
 } from "../components";
@@ -309,5 +310,30 @@ export const entityHeaders = {
     summary: "駅から徒歩5分のコワーキングスペース。一時利用は予約なしで使えます。",
     officialUrl: "https://example.com/itoma",
     reservationUrl: null,
+  },
+};
+
+export const attribution = {
+  sources: [
+    {
+      name: "浜松市オープンデータ（イベント情報）",
+      url: "https://example.com/opendata/events.csv",
+      retrievedAt: "2026-12-01T03:00:00+09:00",
+      license: "CC BY 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/4.0/deed.ja",
+    },
+    {
+      name: "OpenStreetMap",
+      url: "https://www.openstreetmap.org/",
+      retrievedAt: "2026-11-20T03:00:00+09:00",
+      license: "© OpenStreetMap contributors",
+      licenseUrl: "https://www.openstreetmap.org/copyright",
+    },
+    { name: "主催者への電話での確認", url: null, retrievedAt: null, license: null },
+  ] satisfies Source[],
+  checkedAt: {
+    fresh: "2026-12-01T10:00:00+09:00",
+    stale: "2026-06-01T10:00:00+09:00",
+    unknown: null,
   },
 };

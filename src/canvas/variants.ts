@@ -14,6 +14,7 @@ import {
   PLACE_CARD_LAYOUTS,
   PROSE_SIZES,
   SEARCH_FIELD_SIZES,
+  SOURCE_ATTRIBUTION_VARIANTS,
   STATUS_BADGE_TONES,
   TABS_VARIANTS,
   TAG_SIZES,
@@ -37,6 +38,7 @@ export const VARIANTS: Record<string, Record<string, readonly string[]>> = {
   "status-badge": { tone: STATUS_BADGE_TONES },
   "event-card": { layout: EVENT_CARD_LAYOUTS },
   "place-card": { layout: PLACE_CARD_LAYOUTS },
+  "source-attribution": { variant: SOURCE_ATTRIBUTION_VARIANTS },
 };
 
 export const OMITTED: ReadonlyArray<{ group: string; what: string; why: string }> = [
@@ -89,6 +91,11 @@ export const OMITTED: ReadonlyArray<{ group: string; what: string; why: string }
     group: "place-card",
     what: "設備ごとの「ある」「ない」「不明」の組み合わせ",
     why: "設備の数（6）と状態の数（3）の組み合わせは見た目の情報が増えないため。状態ごとに6つの設備をそろえた行で読み取れる。",
+  },
+  {
+    group: "source-attribution",
+    what: "staleAfterDays のいろいろな値",
+    why: "古いと見なす日数が変わるだけで、見た目は「stale」の例と同じため。既定の 90 日だけを載せる。",
   },
   {
     group: "article-page",

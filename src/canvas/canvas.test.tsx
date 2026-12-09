@@ -2,8 +2,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { SURFACE_ATTR } from "./controller";
 import { DialogDemo } from "./demos";
-import { getEventStatus } from "../components";
-import { LOCAL_NOW, articleMenuItems, articles, authors, eventByStatus } from "./fixtures";
+import { getEventStatus, getFreshness } from "../components";
+import { LOCAL_NOW, articleMenuItems, articles, attribution, authors, eventByStatus } from "./fixtures";
 import { GroupView } from "./GroupView";
 import { GROUP_WIDTH } from "./layout";
 import { OMITTED } from "./variants";
@@ -67,6 +67,12 @@ describe("sample data and demos", () => {
 
   it("shows each event status with sample data that really has that status at the fixed time", () => {
     for (const [status, event] of Object.entries(eventByStatus)) expect(getEventStatus(event, LOCAL_NOW), status).toBe(status);
+  });
+
+  it("shows each freshness with a check time that really has that freshness at the fixed time", () => {
+    for (const [freshness, checkedAt] of Object.entries(attribution.checkedAt)) {
+      expect(getFreshness(checkedAt, LOCAL_NOW, 90), freshness).toBe(freshness);
+    }
   });
 
   it("explains every omitted variant", () => {
