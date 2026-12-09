@@ -32,7 +32,7 @@
   cursor: not-allowed;
 }
 .bu-like[aria-pressed="true"] {
-  color: var(--color-accent);
+  color: var(--color-like);
 }
 .bu-like[aria-pressed="true"] .bu-like__icon {
   animation: bu-like-pop 0.25s ease-out;

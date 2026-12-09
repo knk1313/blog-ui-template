@@ -164,6 +164,12 @@ describe("the article body reads like a note.com article", () => {
     }
   });
 
+  it("marks bold text in the body by weight alone, dropping the colored highlighter band note.com does not draw", () => {
+    const strong = rule(prose(), ".bu-prose strong");
+    expect(strong).toContain("font-weight: var(--font-weight-bold)");
+    expect(strong).not.toContain("background");
+  });
+
   it("scales the article title from 20px on a phone to 32px on a desktop, the two sizes note.com uses", () => {
     expect(rule(sheet("ArticleHeader"), ".bu-article-header__title")).toContain(
       "font-size: clamp(var(--text-xl), 5vw, var(--text-title))",

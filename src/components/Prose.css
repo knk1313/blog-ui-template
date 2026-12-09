@@ -59,7 +59,6 @@
 }
 .bu-prose strong {
   font-weight: var(--font-weight-bold);
-  background: linear-gradient(transparent 62%, color-mix(in srgb, var(--color-accent) 22%, transparent) 62%);
 }
 .bu-prose ul,
 .bu-prose ol {
