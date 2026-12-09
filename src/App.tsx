@@ -31,7 +31,7 @@ export function App({ now }: { now: string }) {
         <section className="app__section" aria-labelledby="home-events">
           <div className="app__section-head">
             <h2 id="home-events">地域のイベント</h2>
-            <a href="/events">すべて見る</a>
+            <a href={withBase("/events")}>すべて見る</a>
           </div>
           <div className="app__event-grid">
             {homeEvents(now).map((event) => (

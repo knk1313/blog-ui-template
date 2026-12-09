@@ -7,7 +7,7 @@ export function SiteHeader() {
       <a className="app__logo" href={withBase("/")}>
         Blog UI
       </a>
-      <a className="app__nav" href="/events">
+      <a className="app__nav" href={withBase("/events")}>
         イベント
       </a>
       <SearchField size="sm" label="記事を検索" placeholder="キーワードで検索" />

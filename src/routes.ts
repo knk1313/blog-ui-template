@@ -14,6 +14,10 @@ export function articlePath(id: string, base: string = import.meta.env.BASE_URL)
   return withBase(`/n/${encodeURIComponent(id)}`, base);
 }
 
+export function eventPath(id: string, base: string = import.meta.env.BASE_URL): string {
+  return withBase(`/events/${encodeURIComponent(id)}`, base);
+}
+
 export function resolveRoute(pathname: string, base: string = import.meta.env.BASE_URL): Route {
   const prefix = base.replace(/\/+$/, "").toLowerCase();
   const head = pathname.slice(0, prefix.length + 1).toLowerCase();

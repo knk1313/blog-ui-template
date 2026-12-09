@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { articlePath, resolveRoute, withBase } from "./routes";
+import { articlePath, eventPath, resolveRoute, withBase } from "./routes";
 
 describe("routes", () => {
   it("opens the component canvas at /canvas, with or without a trailing slash", () => {
@@ -69,6 +69,17 @@ describe("routes under a base path, as served from GitHub Pages at /<repo>/", ()
     for (const href of ["#", "#top", "https://example.com/", "//example.com/", "mailto:a@example.com", "", "samples/a.svg"]) {
       expect(withBase(href, base), href).toBe(href);
     }
+  });
+
+  it("reads the event list and event pages below the base path", () => {
+    expect(resolveRoute("/blog-ui-template/events", base)).toEqual({ page: "events" });
+    expect(resolveRoute("/blog-ui-template/events/ev-star/", base)).toEqual({ page: "event", id: "ev-star" });
+  });
+
+  it("builds the event path with the base path so resolveRoute reads it back", () => {
+    expect(eventPath("ev-star", base)).toBe("/blog-ui-template/events/ev-star");
+    expect(resolveRoute(eventPath("催し/1", base), base)).toEqual({ page: "event", id: "催し/1" });
+    expect(eventPath("ev-star")).toBe("/events/ev-star");
   });
 
   it("builds the article path with the base path so resolveRoute reads it back", () => {
