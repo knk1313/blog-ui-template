@@ -1,0 +1,15 @@
+import { Button, PenIcon, SearchField } from "./components";
+
+export function SiteHeader() {
+  return (
+    <header className="app__header">
+      <a className="app__logo" href="/">
+        Blog UI
+      </a>
+      <SearchField size="sm" label="記事を検索" placeholder="キーワードで検索" />
+      <Button size="sm" iconStart={<PenIcon size={16} />}>
+        投稿
+      </Button>
+    </header>
+  );
+}

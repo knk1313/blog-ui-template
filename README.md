@@ -13,7 +13,7 @@ npm install
 npm run dev
 ```
 
-表示されたURL（既定は`http://localhost:5173/`）を開くと、部品で組んだホーム画面が出る。部品の一覧は`http://localhost:5173/canvas`で開く。
+表示されたURL（既定は`http://localhost:5173/`）を開くと、部品で組んだホーム画面が出る。記事カードを押すと、見本の記事ページ（`/n/<記事のID>`）に移る。部品の一覧は`http://localhost:5173/canvas`で開く。
 
 テストとビルドのコマンドは[AGENTS.md](AGENTS.md)の「Commands」にまとめてある。
 
@@ -120,8 +120,12 @@ setTheme("dark");
 ├── public/
 │   └── samples/          見本の画像（キャンバスとホーム画面で使う）
 └── src/
-    ├── main.tsx          URLが /canvas ならキャンバス、それ以外ならホーム画面を出す
+    ├── main.tsx          URLに合わせて、ホーム画面、記事ページ、キャンバスのどれかを出す
+    ├── routes.ts         URLと画面の対応
     ├── App.tsx           部品で組んだホーム画面
+    ├── ArticlePage.tsx   部品で組んだ記事ページ
+    ├── SiteHeader.tsx    ホーム画面と記事ページに共通の上部
+    ├── sampleArticles.ts ホーム画面と記事ページで使う見本の記事
     ├── theme.ts          テーマの読み書き
     ├── styles/
     │   └── tokens.css    色、文字、角丸のCSS変数
