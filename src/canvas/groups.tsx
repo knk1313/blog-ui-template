@@ -1144,6 +1144,29 @@ export const GROUPS: readonly CanvasGroup[] = [
         260,
       ),
       examples(
+        "open",
+        "開いたパネル（layout=collapsed）",
+        [
+          {
+            label: "current=review",
+            render: () => (
+              <OpenedDisclosure height={220}>
+                <AdminNav layout="collapsed" items={adminNavItems} current="review" />
+              </OpenedDisclosure>
+            ),
+          },
+          {
+            label: "件数なし",
+            render: () => (
+              <OpenedDisclosure height={220}>
+                <AdminNav layout="collapsed" items={adminNavItems.map(({ count: _count, ...item }) => item)} current="history" />
+              </OpenedDisclosure>
+            ),
+          },
+        ],
+        260,
+      ),
+      examples(
         "current",
         "今のページ（layout=vertical）",
         [
