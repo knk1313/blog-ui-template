@@ -138,6 +138,11 @@ export const OMITTED: ReadonlyArray<{ group: string; what: string; why: string }
     why: "auto はブラウザの画面の幅（640px 以下）で切り替わり、キャンバスの拡大や縮小では変わらないため。同じ見た目は、AdminNav は layout=horizontal、DataTable は layout=cards の例で見られる。",
   },
   {
+    group: "review-comparison",
+    what: "目立たせる理由の組み合わせ（変更あり＋根拠が見つからない など）",
+    why: "タグが並んで増えるだけで、新しい見た目はないため。「まとめて並べる」の例に、2つの理由が重なる項目がある。",
+  },
+  {
     group: "local-pages",
     what: "地図、検索の入力欄、詳細ページの本文",
     why: "今回の追加の範囲外で、部品として作っていないため。",

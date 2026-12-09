@@ -18,6 +18,7 @@ import {
   PROSE_SIZES,
   PROVENANCES,
   ProvenanceBadge,
+  ReviewComparison,
   Pagination,
   AMENITY_AVAILABILITIES,
   PLACE_CARD_LAYOUTS,
@@ -90,6 +91,7 @@ import {
   LOCAL_NOW,
   adminNavItems,
   adminPlaceRows,
+  reviewSamples,
   type AdminPlaceRow,
   allAmenities,
   attribution,
@@ -1236,6 +1238,32 @@ export const GROUPS: readonly CanvasGroup[] = [
           { label: "source=ai", render: () => <TriStateField name="wifi-ai" label="Wi-Fi" value="yes" source="ai" description="公式サイトの「館内設備」の記載から" /> },
         ],
         260,
+      ),
+    ],
+  },
+  {
+    id: "review-comparison",
+    title: "ReviewComparison",
+    comparisons: [
+      examples(
+        "flag",
+        "目立たせる理由（項目1つ）",
+        [
+          { label: "なし", render: () => <ReviewComparison items={[reviewSamples.same]} /> },
+          { label: "changed", render: () => <ReviewComparison items={[reviewSamples.changed]} /> },
+          { label: "evidenceMissing", render: () => <ReviewComparison items={[reviewSamples.evidenceMissing]} /> },
+          { label: "requiredEmpty", render: () => <ReviewComparison items={[reviewSamples.requiredEmpty]} /> },
+        ],
+        400,
+      ),
+      examples(
+        "content",
+        "中身",
+        [
+          { label: "長い根拠（折りたたみ）", render: () => <ReviewComparison items={[reviewSamples.longEvidence]} /> },
+          { label: "まとめて並べる", render: () => <ReviewComparison items={Object.values(reviewSamples)} /> },
+        ],
+        400,
       ),
     ],
   },

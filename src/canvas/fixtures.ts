@@ -8,6 +8,7 @@ import type {
   FilterGroup,
   MenuItem,
   PlaceSummary,
+  ReviewItem,
   Source,
   TabItem,
   TocItem,
@@ -406,3 +407,31 @@ export const adminPlaceRows: AdminPlaceRow[] = [
   { id: "pl-2", name: "南部生涯学習センター", category: "公共施設", municipality: "浜松市", status: "確認待ち", updatedAt: "2026/12/7" },
   { id: "pl-3", name: "中田島砂丘", category: "公園・スポット", municipality: "浜松市", status: "公開中", updatedAt: "2026/11/30" },
 ];
+
+const reviewBase: ReviewItem = {
+  key: "title",
+  label: "名称",
+  current: "冬の星空観察会",
+  incoming: "冬の星空観察会",
+  source: "opendata",
+  evidence: "冬の星空観察会を開催します。",
+  evidenceUrl: "https://example.com/events/star",
+  evidenceFound: true,
+};
+
+export const reviewSamples = {
+  same: reviewBase,
+  changed: { ...reviewBase, key: "date", label: "開催日", current: "2026/12/12(土) 18:00〜20:00", incoming: "2026/12/13(日) 18:00〜20:00", source: "ai", evidence: "観察会は12月13日（日）の18時から20時まで行います。" },
+  evidenceMissing: { ...reviewBase, key: "fee", label: "料金", current: "有料 ￥500", incoming: "無料", source: "ai", evidence: "参加費は無料です。", evidenceFound: false },
+  requiredEmpty: { ...reviewBase, key: "venue", label: "会場", current: "みなみ市民天文台", incoming: null, source: "auto", required: true, evidence: null },
+  longEvidence: {
+    ...reviewBase,
+    key: "summary",
+    label: "概要",
+    current: "ふたご座流星群を望遠鏡で観察します。",
+    incoming: "ふたご座流星群が見ごろを迎える夜に、天文台の望遠鏡で冬の星座と流星を観察します。",
+    source: "ai",
+    evidence:
+      "12月のふたご座流星群にあわせて、冬の星空観察会を開きます。天文台の口径60cmの望遠鏡で冬の星座を案内したあと、屋上で流星を観察します。雨天・曇天のときは館内でプラネタリウムの解説を行います。防寒具をお持ちください。",
+  },
+} satisfies Record<string, ReviewItem>;

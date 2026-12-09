@@ -21,6 +21,7 @@ export * from "./LinkCard";
 export * from "./Pagination";
 export * from "./PlaceCard";
 export * from "./ProvenanceBadge";
+export * from "./ReviewComparison";
 export * from "./Menu";
 export * from "./Prose";
 export * from "./SearchField";
