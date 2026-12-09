@@ -64,10 +64,10 @@ export function ShareIcon(props: IconProps) {
   );
 }
 
-export function BookmarkIcon(props: IconProps) {
+export function BookmarkIcon({ filled = false, ...props }: IconProps & { filled?: boolean }) {
   return (
     <Icon {...props}>
-      <path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1Z" />
+      <path fill={filled ? "currentColor" : "none"} d="M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1Z" />
     </Icon>
   );
 }
@@ -123,6 +123,16 @@ export function ExternalIcon(props: IconProps) {
       <path d="M14 5h5v5" />
       <path d="M19 5l-8 8" />
       <path d="M18 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4" />
+    </Icon>
+  );
+}
+
+export function RssIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M5 5a14 14 0 0 1 14 14" />
+      <path d="M5 11a8 8 0 0 1 8 8" />
+      <circle cx="6" cy="18" r="1.2" fill="currentColor" stroke="none" />
     </Icon>
   );
 }
