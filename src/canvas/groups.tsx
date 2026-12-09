@@ -19,6 +19,7 @@ import {
   PROVENANCES,
   ProvenanceBadge,
   ReviewComparison,
+  RevisionTimeline,
   Pagination,
   AMENITY_AVAILABILITIES,
   PLACE_CARD_LAYOUTS,
@@ -92,6 +93,7 @@ import {
   adminNavItems,
   adminPlaceRows,
   reviewSamples,
+  revisionSamples,
   type AdminPlaceRow,
   allAmenities,
   attribution,
@@ -1262,6 +1264,30 @@ export const GROUPS: readonly CanvasGroup[] = [
         [
           { label: "長い根拠（折りたたみ）", render: () => <ReviewComparison items={[reviewSamples.longEvidence]} /> },
           { label: "まとめて並べる", render: () => <ReviewComparison items={Object.values(reviewSamples)} /> },
+        ],
+        400,
+      ),
+    ],
+  },
+  {
+    id: "revision-timeline",
+    title: "RevisionTimeline",
+    comparisons: [
+      {
+        id: "actor",
+        title: "変えた主体（履歴1件）",
+        minSlotWidth: 260,
+        slots: revisionSamples.map((revision) => ({
+          label: revision.actor,
+          render: () => <RevisionTimeline revisions={[revision]} />,
+        })),
+      },
+      examples(
+        "content",
+        "中身",
+        [
+          { label: "新しい順に並べる", render: () => <RevisionTimeline revisions={revisionSamples} /> },
+          { label: "履歴がない", render: () => <RevisionTimeline revisions={[]} /> },
         ],
         400,
       ),

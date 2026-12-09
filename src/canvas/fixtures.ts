@@ -9,6 +9,7 @@ import type {
   MenuItem,
   PlaceSummary,
   ReviewItem,
+  Revision,
   Source,
   TabItem,
   TocItem,
@@ -435,3 +436,45 @@ export const reviewSamples = {
       "12月のふたご座流星群にあわせて、冬の星空観察会を開きます。天文台の口径60cmの望遠鏡で冬の星座を案内したあと、屋上で流星を観察します。雨天・曇天のときは館内でプラネタリウムの解説を行います。防寒具をお持ちください。",
   },
 } satisfies Record<string, ReviewItem>;
+
+export const revisionSamples: Revision[] = [
+  {
+    id: "rv-1",
+    at: "2026-11-20T03:00:00+09:00",
+    actor: "opendata",
+    reason: "みなみ市オープンデータの定期取り込み",
+    changes: [
+      { field: "名称", before: null, after: "冬の星空観察会" },
+      { field: "開催日", before: null, after: "2026/12/12" },
+    ],
+  },
+  {
+    id: "rv-2",
+    at: "2026-12-05T03:00:00+09:00",
+    actor: "ai",
+    reason: "公式サイトの告知文から抽出",
+    changes: [{ field: "料金", before: "有料 ￥500", after: "無料" }],
+  },
+  {
+    id: "rv-3",
+    at: "2026-12-05T03:01:00+09:00",
+    actor: "auto",
+    reason: "住所から市町村を補完",
+    changes: [{ field: "市町村", before: null, after: "みなみ市" }],
+  },
+  {
+    id: "rv-4",
+    at: "2026-12-08T15:30:00+09:00",
+    actor: "human",
+    actorName: "佐藤",
+    reason: "公式サイトで確認し、料金をもとに戻して確定",
+    changes: [{ field: "料金", before: "無料", after: "有料 ￥500" }],
+  },
+  {
+    id: "rv-5",
+    at: "2026-12-08T15:31:00+09:00",
+    actor: "system",
+    reason: "公開",
+    changes: [],
+  },
+];
