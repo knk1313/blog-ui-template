@@ -30,6 +30,8 @@
   --color-accent-soft: #eef1f3;
   --color-on-accent: #ffffff;
   --color-like: #d13e5c;
+  --color-link: #3657bf;
+  --color-link-visited: #602a9f;
   --color-danger: #b22323;
   --color-danger-soft: #fdf3f3;
   --color-warning: #916626;
@@ -63,6 +65,8 @@
   --color-accent-soft: #363f42;
   --color-on-accent: #202a30;
   --color-like: #f0718a;
+  --color-link: #a1c4ef;
+  --color-link-visited: #d3b9f9;
   --color-danger: #f27777;
   --color-danger-soft: #420d0d;
   --color-warning: #ffb94f;

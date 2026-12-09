@@ -63,7 +63,10 @@
 }
 .app__section-head a {
   font-size: var(--text-sm);
-  color: var(--color-accent);
+  color: var(--color-link);
+}
+.app__section-head a:visited {
+  color: var(--color-link-visited);
 }
 .app__event-grid {
   display: grid;
@@ -105,7 +108,10 @@
   color: var(--color-text-muted);
 }
 .app__empty a {
-  color: var(--color-accent);
+  color: var(--color-link);
+}
+.app__empty a:visited {
+  color: var(--color-link-visited);
 }
 .app__detail {
   display: flex;
