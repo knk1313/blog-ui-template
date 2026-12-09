@@ -1,5 +1,6 @@
 import { StrictMode, Suspense, lazy } from "react";
 import { createRoot } from "react-dom/client";
+import { AdminPage } from "./AdminPage";
 import { App } from "./App";
 import { ArticlePage } from "./ArticlePage";
 import { EventPage } from "./EventPage";
@@ -25,6 +26,8 @@ createRoot(document.getElementById("root")!).render(
       <ArticlePage id={route.id} />
     ) : route.page === "events" ? (
       <EventsPage search={window.location.search} now={now} />
+    ) : route.page === "admin" ? (
+      <AdminPage route={route} search={window.location.search} />
     ) : route.page === "event" ? (
       <EventPage id={route.id} now={now} />
     ) : (
