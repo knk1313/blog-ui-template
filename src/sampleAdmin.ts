@@ -1,163 +1,232 @@
 import {
-  PLACE_AMENITIES,
   isHttpUrl,
   reviewFlags,
   type AmenityAvailability,
-  type PlaceAmenityKey,
+  type Article,
   type Provenance,
   type ReviewItem,
   type Revision,
   type SortDirection,
 } from "./components";
+import { sampleArticles } from "./sampleArticles";
+
+export const ADMIN_AUTHORS = [
+  { value: "kotori", label: "山田 ことり" },
+  { value: "minato", label: "佐藤 みなと" },
+];
+
+export function authorValue(article: Article): string {
+  return ADMIN_AUTHORS.find((a) => a.label === article.author.name)?.value ?? "";
+}
+
+export type ArticleSetting = "comments" | "recommend";
+
+export const ARTICLE_SETTING_FIELDS: ReadonlyArray<{
+  key: ArticleSetting;
+  label: string;
+  labels: Record<AmenityAvailability, string>;
+  description: string;
+}> = [
+  {
+    key: "comments",
+    label: "コメント",
+    labels: { yes: "受け付ける", no: "受け付けない", unknown: "サイトの既定に従う" },
+    description: "サイトの既定は「受け付ける」です。",
+  },
+  {
+    key: "recommend",
+    label: "おすすめに載せる",
+    labels: { yes: "載せる", no: "載せない", unknown: "編集部に任せる" },
+    description: "ホーム画面の「おすすめ」のタブに載せるかどうかです。",
+  },
+];
+
+export interface ArticleAdmin {
+  id: string;
+  tags: string;
+  canonicalUrl: string | null;
+  sources: Partial<Record<"title" | "excerpt" | "tags" | "canonicalUrl", Provenance>>;
+  settings: Record<ArticleSetting, AmenityAvailability | null>;
+}
+
+export const articleAdmin: Record<string, ArticleAdmin> = {
+  a1: {
+    id: "a1",
+    tags: "エッセイ、習慣、文章",
+    canonicalUrl: null,
+    sources: { title: "human", excerpt: "human", tags: "human" },
+    settings: { comments: "yes", recommend: "yes" },
+  },
+  a2: {
+    id: "a2",
+    tags: "旅行、地方",
+    canonicalUrl: "https://example.com/minato/week-in-the-hills",
+    sources: { title: "human", excerpt: "ai", tags: "ai", canonicalUrl: "human" },
+    settings: { comments: "no", recommend: "unknown" },
+  },
+  a3: {
+    id: "a3",
+    tags: "家庭菜園",
+    canonicalUrl: null,
+    sources: { title: "human", excerpt: "ai", tags: "auto" },
+    settings: { comments: null, recommend: null },
+  },
+};
 
 export interface ReviewEntry {
   id: string;
-  title: string;
-  kind: "イベント" | "施設";
+  articleId: string;
+  kind: string;
   source: Provenance;
   importedAt: string;
   items: ReviewItem[];
-  revisions: Revision[];
 }
-
-const starItems: ReviewItem[] = [
-  {
-    key: "title",
-    label: "名称",
-    current: "冬の星空観察会",
-    incoming: "冬の星空観察会 〜ふたご座流星群を見よう〜",
-    source: "ai",
-    evidence: "冬の星空観察会 〜ふたご座流星群を見よう〜 を開催します。",
-    evidenceUrl: "https://example.com/events/star",
-    evidenceFound: true,
-    required: true,
-  },
-  {
-    key: "date",
-    label: "開催日時",
-    current: "2026/12/12(土) 18:00〜20:00",
-    incoming: "2026/12/12(土) 18:00〜20:00",
-    source: "opendata",
-    evidence: "開催日：2026年12月12日（土）18時〜20時",
-    evidenceUrl: "https://example.com/opendata/events.csv",
-    evidenceFound: true,
-    required: true,
-  },
-  {
-    key: "fee",
-    label: "料金",
-    current: "有料 ￥500（中学生以下無料）",
-    incoming: "無料",
-    source: "ai",
-    evidence: "参加費は無料です。",
-    evidenceUrl: "https://example.com/events/star",
-    evidenceFound: false,
-  },
-  {
-    key: "summary",
-    label: "概要",
-    current: "ふたご座流星群を望遠鏡で観察します。",
-    incoming: "ふたご座流星群が見ごろを迎える夜に、天文台の望遠鏡で冬の星座と流星を観察します。",
-    source: "ai",
-    evidence:
-      "12月のふたご座流星群にあわせて、冬の星空観察会を開きます。天文台の口径60cmの望遠鏡で冬の星座を案内したあと、屋上で流星を観察します。雨天・曇天のときは館内でプラネタリウムの解説を行います。防寒具をお持ちください。",
-    evidenceUrl: "https://example.com/events/star",
-    evidenceFound: true,
-  },
-];
-
-const starRevisions: Revision[] = [
-  {
-    id: "star-1",
-    at: "2026-11-20T03:00:00+09:00",
-    actor: "opendata",
-    reason: "みなみ市オープンデータの定期取り込み",
-    changes: [
-      { field: "名称", before: null, after: "冬の星空観察会" },
-      { field: "開催日時", before: null, after: "2026/12/12(土) 18:00〜20:00" },
-    ],
-  },
-  {
-    id: "star-2",
-    at: "2026-11-21T10:15:00+09:00",
-    actor: "human",
-    actorName: "佐藤",
-    reason: "公式サイトで料金を確認して確定",
-    changes: [{ field: "料金", before: null, after: "有料 ￥500（中学生以下無料）" }],
-  },
-  {
-    id: "star-3",
-    at: "2026-12-08T03:00:00+09:00",
-    actor: "ai",
-    reason: "公式サイトの告知文から抽出（確認待ち）",
-    changes: [
-      { field: "名称", before: "冬の星空観察会", after: "冬の星空観察会 〜ふたご座流星群を見よう〜" },
-      { field: "料金", before: "有料 ￥500（中学生以下無料）", after: "無料" },
-    ],
-  },
-];
 
 export const reviewEntries: ReviewEntry[] = [
   {
-    id: "rv-star",
-    title: "冬の星空観察会",
-    kind: "イベント",
+    id: "rv-a1",
+    articleId: "a1",
+    kind: "AIの校正の提案",
     source: "ai",
-    importedAt: "2026-12-08T03:00:00+09:00",
-    items: starItems,
-    revisions: starRevisions,
-  },
-  {
-    id: "rv-marche",
-    title: "冬のまちなかマルシェ",
-    kind: "イベント",
-    source: "opendata",
-    importedAt: "2026-12-07T03:00:00+09:00",
+    importedAt: "2026-12-08T22:10:00+09:00",
     items: [
-      { key: "title", label: "名称", current: null, incoming: "冬のまちなかマルシェ", source: "opendata", evidence: "冬のまちなかマルシェ", evidenceUrl: "https://example.com/opendata/events.csv", evidenceFound: true, required: true },
-      { key: "venue", label: "会場", current: null, incoming: null, source: "opendata", evidence: null, required: true },
-    ],
-    revisions: [
-      { id: "m-1", at: "2026-12-07T03:00:00+09:00", actor: "opendata", reason: "新しいイベントとして取り込み", changes: [{ field: "名称", before: null, after: "冬のまちなかマルシェ" }] },
+      {
+        key: "title",
+        label: "タイトル",
+        current: "朝の30分で文章を書く習慣を続けるためにやめた3つのこと",
+        incoming: "朝の30分で文章を書く習慣を続けるために、やめた3つのこと",
+        source: "ai",
+        evidence: "長い題を読点で区切ると、どこで切れるかが分かりやすくなります。",
+        evidenceFound: null,
+        required: true,
+      },
+      {
+        key: "excerpt",
+        label: "抜粋",
+        current: "毎朝書くと決めてから半年。続けるために足したことより、やめたことのほうが効いていました。",
+        incoming: "毎朝書くと決めてから半年。続けるために足したことより、やめたことのほうが効いていました。",
+        source: "human",
+        evidenceFound: null,
+      },
+      {
+        key: "tags",
+        label: "タグ",
+        current: "エッセイ、習慣、文章",
+        incoming: "エッセイ、習慣、文章、朝活",
+        source: "ai",
+        evidence: "目覚ましの6:30から30分を書く時間にしました。",
+        evidenceFound: true,
+      },
     ],
   },
   {
-    id: "rv-library",
-    title: "みなみ市立図書館",
-    kind: "施設",
+    id: "rv-a2",
+    articleId: "a2",
+    kind: "AIが書いた抜粋",
+    source: "ai",
+    importedAt: "2026-12-07T09:30:00+09:00",
+    items: [
+      {
+        key: "excerpt",
+        label: "抜粋",
+        current: "朝は霧、昼は畑、夜は図書館。小さな町の時間の流れ方について。",
+        incoming: "朝は霧、昼は畑、夜は温泉。山あいの小さな町で一週間を過ごし、時間の流れ方の違いを書きとめた記録。",
+        source: "ai",
+        evidence: "夜は温泉で体を温めてから眠りました。",
+        evidenceFound: false,
+        required: true,
+      },
+    ],
+  },
+  {
+    id: "rv-a2-link",
+    articleId: "a2",
+    kind: "リンクカードの自動取得",
     source: "auto",
     importedAt: "2026-12-06T03:00:00+09:00",
     items: [
-      { key: "hours", label: "開館時間", current: "9:30〜19:00（月曜休館）", incoming: "9:30〜19:00（月曜休館）", source: "auto", evidence: "開館時間 9:30〜19:00 休館日 月曜日", evidenceUrl: "https://example.com/library", evidenceFound: true },
-      { key: "wifi", label: "Wi-Fi", current: "不明", incoming: "ある", source: "ai", evidence: "館内では無料Wi-Fiをご利用いただけます。", evidenceUrl: "https://example.com/library", evidenceFound: true },
-    ],
-    revisions: [
-      { id: "l-1", at: "2026-12-06T03:00:00+09:00", actor: "auto", reason: "公式サイトの定期巡回", changes: [{ field: "Wi-Fi", before: "不明", after: "ある" }] },
+      {
+        key: "linkTitle",
+        label: "リンク先の題",
+        current: null,
+        incoming: "外部リンクのカードの見本",
+        source: "auto",
+        evidence: "<title>外部リンクのカードの見本</title>",
+        evidenceUrl: "https://example.com/",
+        evidenceFound: true,
+      },
+      {
+        key: "linkDescription",
+        label: "リンク先の説明",
+        current: null,
+        incoming: "example.com は説明用に予約されたドメインです。",
+        source: "auto",
+        evidence: '<meta name="description" content="example.com は説明用に予約されたドメインです。">',
+        evidenceUrl: "https://example.com/",
+        evidenceFound: true,
+      },
     ],
   },
   {
-    id: "rv-workshop",
-    title: "しめ縄づくりワークショップ",
-    kind: "イベント",
+    id: "rv-a3",
+    articleId: "a3",
+    kind: "カバー画像の代替テキスト",
     source: "ai",
-    importedAt: "2026-12-04T03:00:00+09:00",
+    importedAt: "2026-12-05T18:45:00+09:00",
     items: [
-      { key: "fee", label: "料金", current: "有料（金額不明）", incoming: "有料 ￥1,500", source: "ai", evidence: "材料費として1,500円をいただきます。", evidenceUrl: "https://example.com/events/shimenawa", evidenceFound: true },
+      {
+        key: "coverAlt",
+        label: "カバー画像の代替テキスト",
+        current: null,
+        incoming: null,
+        source: "ai",
+        evidence: null,
+        required: true,
+      },
     ],
-    revisions: [],
   },
 ];
 
+export const articleRevisions: Record<string, Revision[]> = {
+  a1: [
+    { id: "a1-1", at: "2026-11-27T21:40:00+09:00", actor: "human", actorName: "山田 ことり", reason: "下書きを作成", changes: [{ field: "タイトル", before: null, after: "朝の30分で文章を書く習慣を続けるためにやめた3つのこと" }] },
+    { id: "a1-2", at: "2026-11-28T09:00:00+09:00", actor: "system", reason: "予約していた時刻に公開", changes: [] },
+    { id: "a1-3", at: "2026-12-08T22:10:00+09:00", actor: "ai", reason: "校正の提案（確認待ち）", changes: [{ field: "タグ", before: "エッセイ、習慣、文章", after: "エッセイ、習慣、文章、朝活" }] },
+  ],
+  a2: [
+    { id: "a2-1", at: "2026-11-19T18:00:00+09:00", actor: "human", actorName: "佐藤 みなと", reason: "下書きを作成し、有料（￥300）に設定", changes: [{ field: "価格", before: null, after: "￥300" }] },
+    { id: "a2-2", at: "2026-11-20T09:00:00+09:00", actor: "system", reason: "予約していた時刻に公開", changes: [] },
+    { id: "a2-3", at: "2026-12-06T03:00:00+09:00", actor: "auto", reason: "本文のリンクからカードの情報を取得（確認待ち）", changes: [{ field: "リンク先の題", before: null, after: "外部リンクのカードの見本" }] },
+    { id: "a2-4", at: "2026-12-07T09:30:00+09:00", actor: "ai", reason: "抜粋を作成（確認待ち）", changes: [{ field: "抜粋", before: "朝は霧、昼は畑、夜は図書館。小さな町の時間の流れ方について。", after: "朝は霧、昼は畑、夜は温泉。山あいの小さな町で一週間を過ごし、時間の流れ方の違いを書きとめた記録。" }] },
+  ],
+  a3: [
+    { id: "a3-1", at: "2026-11-11T20:15:00+09:00", actor: "human", actorName: "山田 ことり", reason: "下書きを作成", changes: [{ field: "タイトル", before: null, after: "ベランダ菜園、冬越しの準備" }] },
+    { id: "a3-2", at: "2026-11-11T20:16:00+09:00", actor: "ai", reason: "抜粋を作成し、書き手が承認", changes: [{ field: "抜粋", before: null, after: "寒くなる前にやっておくと春が楽になる、土と鉢の手入れ。" }] },
+    { id: "a3-3", at: "2026-11-12T09:00:00+09:00", actor: "system", reason: "予約していた時刻に公開", changes: [] },
+  ],
+};
+
+export function findAdminArticle(id: string): { article: Article; admin: ArticleAdmin } | undefined {
+  const article = sampleArticles.find((a) => a.id === id);
+  const admin = articleAdmin[id];
+  return article && admin ? { article, admin } : undefined;
+}
+
 export function findReviewEntry(id: string): ReviewEntry | undefined {
   return reviewEntries.find((e) => e.id === id);
+}
+
+export function articleTitle(id: string): string {
+  return sampleArticles.find((a) => a.id === id)?.title ?? id;
 }
 
 export function attentionCount(entry: ReviewEntry): number {
   return entry.items.filter((item) => reviewFlags(item).some((flag) => flag !== "changed")).length;
 }
 
-export const REVIEW_SORT_KEYS = ["importedAt", "title", "attention"] as const;
-export type ReviewSortKey = (typeof REVIEW_SORT_KEYS)[number];
+export function pendingCount(articleId: string): number {
+  return reviewEntries.filter((e) => e.articleId === articleId).length;
+}
 
 export function readSort<K extends string>(
   params: URLSearchParams,
@@ -172,153 +241,69 @@ export function readSort<K extends string>(
   };
 }
 
-export function sortedReviewEntries(params: URLSearchParams): {
-  rows: ReviewEntry[];
-  sort: { key: ReviewSortKey; direction: SortDirection };
-} {
-  const sort = readSort(params, REVIEW_SORT_KEYS, { key: "importedAt", direction: "desc" });
-  const value = (e: ReviewEntry): string | number =>
-    sort.key === "title" ? e.title : sort.key === "attention" ? attentionCount(e) : e.importedAt;
-  const rows = [...reviewEntries].sort((a, b) => {
+function ordered<T>(rows: readonly T[], value: (row: T) => string | number, direction: SortDirection): T[] {
+  return [...rows].sort((a, b) => {
     const va = value(a);
     const vb = value(b);
     const order = typeof va === "number" && typeof vb === "number" ? va - vb : String(va).localeCompare(String(vb), "ja");
-    return sort.direction === "asc" ? order : -order;
+    return direction === "asc" ? order : -order;
   });
-  return { rows, sort };
 }
 
-export interface AdminPlace {
-  id: string;
-  name: string;
-  category: string;
-  municipality: string;
-  address: string | null;
-  hoursSummary: string | null;
-  officialUrl: string | null;
-  updatedAt: string;
-  sources: Partial<Record<"name" | "category" | "municipality" | "address" | "hoursSummary" | "officialUrl", Provenance>>;
-  amenities: Record<PlaceAmenityKey, AmenityAvailability | null>;
-  amenitySources: Partial<Record<PlaceAmenityKey, Provenance>>;
+export const ARTICLE_SORT_KEYS = ["title", "publishedAt", "likes"] as const;
+
+export function sortedArticles(params: URLSearchParams) {
+  const sort = readSort(params, ARTICLE_SORT_KEYS, { key: "publishedAt", direction: "desc" });
+  const value = (a: Article) => (sort.key === "likes" ? a.likes : sort.key === "title" ? a.title : a.publishedAt);
+  return { rows: ordered(sampleArticles, value, sort.direction), sort };
 }
 
-const allUnknown = Object.fromEntries(PLACE_AMENITIES.map((key) => [key, null])) as Record<PlaceAmenityKey, null>;
+export const REVIEW_SORT_KEYS = ["importedAt", "article", "attention"] as const;
 
-export const adminPlaces: AdminPlace[] = [
-  {
-    id: "pl-library",
-    name: "みなみ市立図書館",
-    category: "facility",
-    municipality: "minami",
-    address: "みなみ市中央3-10",
-    hoursSummary: "9:30〜19:00（月曜休館）",
-    officialUrl: "https://example.com/library",
-    updatedAt: "2026-12-06T03:00:00+09:00",
-    sources: { name: "opendata", category: "human", municipality: "opendata", address: "opendata", hoursSummary: "auto", officialUrl: "human" },
-    amenities: { ...allUnknown, wifi: "yes", power: "yes", parking: "no", privateRoom: "no", free: "yes" },
-    amenitySources: { wifi: "ai", power: "human", parking: "human", privateRoom: "human", free: "opendata" },
-  },
-  {
-    id: "pl-plaza",
-    name: "駅前ひろば",
-    category: "spot",
-    municipality: "minami",
-    address: "みなみ市中央1丁目",
-    hoursSummary: "終日開放",
-    officialUrl: null,
-    updatedAt: "2026-11-28T10:00:00+09:00",
-    sources: { name: "human", category: "human", municipality: "human", address: "opendata", hoursSummary: "human" },
-    amenities: { ...allUnknown, parking: "no", food: "yes", free: "yes" },
-    amenitySources: { parking: "human", food: "ai", free: "human" },
-  },
-  {
-    id: "pl-cowork",
-    name: "まちなかコワーキング いとま",
-    category: "workspace",
-    municipality: "kita",
-    address: null,
-    hoursSummary: null,
-    officialUrl: "https://example.com/itoma",
-    updatedAt: "2026-12-02T03:00:00+09:00",
-    sources: { name: "ai", category: "ai", municipality: "ai", officialUrl: "ai" },
-    amenities: { ...allUnknown, wifi: "yes", power: "yes" },
-    amenitySources: { wifi: "ai", power: "ai" },
-  },
-];
-
-export const PLACE_CATEGORY_OPTIONS = [
-  { value: "facility", label: "公共施設" },
-  { value: "spot", label: "公園・スポット" },
-  { value: "workspace", label: "作業場所" },
-];
-
-export const MUNICIPALITY_OPTIONS = [
-  { value: "minami", label: "みなみ市" },
-  { value: "kita", label: "きた町" },
-];
-
-export function optionLabel(options: readonly { value: string; label: string }[], value: string | null): string {
-  return options.find((o) => o.value === value)?.label ?? "不明";
+export function sortedReviewEntries(params: URLSearchParams) {
+  const sort = readSort(params, REVIEW_SORT_KEYS, { key: "importedAt", direction: "desc" });
+  const value = (e: ReviewEntry) =>
+    sort.key === "article" ? articleTitle(e.articleId) : sort.key === "attention" ? attentionCount(e) : e.importedAt;
+  return { rows: ordered(reviewEntries, value, sort.direction), sort };
 }
 
-export function findAdminPlace(id: string): AdminPlace | undefined {
-  return adminPlaces.find((p) => p.id === id);
-}
-
-export const PLACE_SORT_KEYS = ["name", "updatedAt"] as const;
-
-export function sortedAdminPlaces(params: URLSearchParams) {
-  const sort = readSort(params, PLACE_SORT_KEYS, { key: "updatedAt", direction: "desc" });
-  const rows = [...adminPlaces].sort((a, b) => {
-    const order = sort.key === "name" ? a.name.localeCompare(b.name, "ja") : a.updatedAt.localeCompare(b.updatedAt);
-    return sort.direction === "asc" ? order : -order;
-  });
-  return { rows, sort };
-}
-
-export interface PlaceFormResult {
+export interface ArticleFormResult {
   submitted: boolean;
-  values: {
-    name: string;
-    category: string;
-    municipality: string;
-    address: string;
-    hoursSummary: string;
-    officialUrl: string;
-  };
-  amenities: Record<PlaceAmenityKey, AmenityAvailability | null>;
-  errors: Partial<Record<"name" | "officialUrl", string>>;
+  values: { title: string; excerpt: string; author: string; publishedAt: string; price: string; tags: string; canonicalUrl: string };
+  settings: Record<ArticleSetting, AmenityAvailability | null>;
+  errors: Partial<Record<"title" | "price" | "canonicalUrl", string>>;
 }
 
 const AVAILABILITY = new Set<string>(["yes", "no", "unknown"]);
 
-export function readPlaceForm(place: AdminPlace, params: URLSearchParams): PlaceFormResult {
+export function readArticleForm(article: Article, admin: ArticleAdmin, params: URLSearchParams): ArticleFormResult {
   const submitted = params.get("saved") === "1";
-  const field = (name: keyof PlaceFormResult["values"], fallback: string | null) =>
-    submitted ? (params.get(name) ?? "").trim() : (fallback ?? "");
+  const field = (name: keyof ArticleFormResult["values"], fallback: string) => (submitted ? (params.get(name) ?? "").trim() : fallback);
   const values = {
-    name: field("name", place.name),
-    category: field("category", place.category),
-    municipality: field("municipality", place.municipality),
-    address: field("address", place.address),
-    hoursSummary: field("hoursSummary", place.hoursSummary),
-    officialUrl: field("officialUrl", place.officialUrl),
+    title: field("title", article.title),
+    excerpt: field("excerpt", article.excerpt ?? ""),
+    author: field("author", authorValue(article)),
+    publishedAt: field("publishedAt", article.publishedAt),
+    price: field("price", article.price === undefined ? "" : String(article.price)),
+    tags: field("tags", admin.tags),
+    canonicalUrl: field("canonicalUrl", admin.canonicalUrl ?? ""),
   };
-  const amenities = Object.fromEntries(
-    PLACE_AMENITIES.map((key) => {
-      if (!submitted) return [key, place.amenities[key]];
-      const value = params.get(`amenity-${key}`);
+  const settings = Object.fromEntries(
+    ARTICLE_SETTING_FIELDS.map(({ key }) => {
+      if (!submitted) return [key, admin.settings[key]];
+      const value = params.get(key);
       return [key, value && AVAILABILITY.has(value) ? (value as AmenityAvailability) : null];
     }),
-  ) as Record<PlaceAmenityKey, AmenityAvailability | null>;
-  const errors: PlaceFormResult["errors"] = {};
-  if (submitted && !values.name) errors.name = "名称を入力してください";
-  if (submitted && values.officialUrl && !isHttpUrl(values.officialUrl)) {
-    errors.officialUrl = "http:// か https:// で始まるURLを入力してください";
+  ) as Record<ArticleSetting, AmenityAvailability | null>;
+  const errors: ArticleFormResult["errors"] = {};
+  if (submitted && !values.title) errors.title = "タイトルを入力してください";
+  if (submitted && values.price && !/^\d+$/.test(values.price)) errors.price = "価格は半角の数字で入力してください（無料なら空にします）";
+  if (submitted && values.canonicalUrl && !isHttpUrl(values.canonicalUrl)) {
+    errors.canonicalUrl = "http:// か https:// で始まるURLを入力してください";
   }
-  return { submitted, values, amenities, errors };
+  return { submitted, values, settings, errors };
 }
 
-export const allRevisions: Array<Revision & { target: string }> = reviewEntries.flatMap((entry) =>
-  entry.revisions.map((revision) => ({ ...revision, target: entry.title })),
+export const allRevisions: Array<Revision & { target: string }> = Object.entries(articleRevisions).flatMap(([id, revisions]) =>
+  revisions.map((revision) => ({ ...revision, id: `${id}:${revision.id}`, target: articleTitle(id) })),
 );

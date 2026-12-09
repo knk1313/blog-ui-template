@@ -27,16 +27,16 @@ describe("routes", () => {
     expect(resolveRoute("/events/%E8")).toEqual({ page: "event", id: "%E8" });
   });
 
-  it("opens the admin demo at /settings and its sub pages", () => {
-    expect(resolveRoute("/settings")).toEqual({ page: "admin", view: "review" });
-    expect(resolveRoute("/settings/review/rv-1")).toEqual({ page: "admin", view: "reviewItem", id: "rv-1" });
-    expect(resolveRoute("/settings/places")).toEqual({ page: "admin", view: "places" });
-    expect(resolveRoute("/settings/places/pl-1/")).toEqual({ page: "admin", view: "place", id: "pl-1" });
+  it("opens the blog admin demo at /settings and its sub pages", () => {
+    expect(resolveRoute("/settings")).toEqual({ page: "admin", view: "articles" });
+    expect(resolveRoute("/settings/articles/a1/")).toEqual({ page: "admin", view: "article", id: "a1" });
+    expect(resolveRoute("/settings/review")).toEqual({ page: "admin", view: "review" });
+    expect(resolveRoute("/settings/review/rv-a1")).toEqual({ page: "admin", view: "reviewItem", id: "rv-a1" });
     expect(resolveRoute("/settings/history")).toEqual({ page: "admin", view: "history" });
   });
 
   it("shows the admin not-found view for an unknown admin path, keeping the admin menu", () => {
-    for (const path of ["/settings/nope", "/settings/review", "/settings/places/a/b"]) {
+    for (const path of ["/settings/nope", "/settings/articles", "/settings/places", "/settings/articles/a/b"]) {
       expect(resolveRoute(path), path).toEqual({ page: "admin", view: "missing" });
     }
   });
@@ -86,8 +86,8 @@ describe("routes under a base path, as served from GitHub Pages at /<repo>/", ()
   });
 
   it("reads the admin pages below the base path", () => {
-    expect(resolveRoute("/blog-ui-template/settings", base)).toEqual({ page: "admin", view: "review" });
-    expect(adminPath("/places/pl-1", base)).toBe("/blog-ui-template/settings/places/pl-1");
+    expect(resolveRoute("/blog-ui-template/settings", base)).toEqual({ page: "admin", view: "articles" });
+    expect(adminPath("/articles/a1", base)).toBe("/blog-ui-template/settings/articles/a1");
     expect(adminPath("", base)).toBe("/blog-ui-template/settings");
   });
 

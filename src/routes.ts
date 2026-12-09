@@ -4,8 +4,8 @@ export type Route =
   | { page: "article"; id: string }
   | { page: "events" }
   | { page: "event"; id: string }
-  | { page: "admin"; view: "review" | "places" | "history" | "missing" }
-  | { page: "admin"; view: "reviewItem" | "place"; id: string };
+  | { page: "admin"; view: "articles" | "review" | "history" | "missing" }
+  | { page: "admin"; view: "article" | "reviewItem"; id: string };
 
 export function withBase(path: string, base: string = import.meta.env.BASE_URL): string {
   if (!path.startsWith("/") || path.startsWith("//")) return path;
@@ -48,10 +48,10 @@ function decodeId(raw: string): string {
 }
 
 function adminRoute(sub: string): Route {
-  if (sub === "") return { page: "admin", view: "review" };
-  if (sub === "/places") return { page: "admin", view: "places" };
+  if (sub === "") return { page: "admin", view: "articles" };
+  if (sub === "/review") return { page: "admin", view: "review" };
   if (sub === "/history") return { page: "admin", view: "history" };
-  const item = /^\/(review|places)\/([^/]+)$/.exec(sub);
-  if (item) return { page: "admin", view: item[1] === "review" ? "reviewItem" : "place", id: decodeId(item[2]) };
+  const item = /^\/(articles|review)\/([^/]+)$/.exec(sub);
+  if (item) return { page: "admin", view: item[1] === "articles" ? "article" : "reviewItem", id: decodeId(item[2]) };
   return { page: "admin", view: "missing" };
 }
