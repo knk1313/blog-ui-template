@@ -19,6 +19,12 @@ describe("home page", () => {
     const markup = renderToStaticMarkup(<App now="2026-12-09T12:00:00+09:00" />);
     for (const article of sampleArticles) expect(markup).toContain(`<a href="/n/${article.id}">`);
   });
+
+  it("links to the blog admin demo from the page body, not only from the header", () => {
+    const markup = renderToStaticMarkup(<App now="2026-12-09T12:00:00+09:00" />);
+    const note = markup.match(/<p class="app__note">.*?<\/p>/)![0];
+    expect(note).toContain('<a href="/settings">/settings</a>');
+  });
 });
 
 describe("article page", () => {
