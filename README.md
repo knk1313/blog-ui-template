@@ -102,6 +102,12 @@ setTheme("dark");
 4. `src/canvas/layout.ts`の`COLUMNS`にある2つの列（左と右）のどちらかに、グループのIDを足す
 5. `npm test`を実行する。書き出した種類が1つ残らずキャンバスに載っていない場合や、グループがどの列にもない場合は失敗する
 
+## GitHub Pagesに公開する
+
+`main`に入った変更は、`.github/workflows/deploy-pages.yml`がテストとビルドをしてからGitHub Pagesに公開する。最初の1回だけ、リポジトリの「Settings」→「Pages」で「Source」を「GitHub Actions」にする。
+
+公開先は`https://<ユーザー名>.github.io/<リポジトリ名>/`で、ビルド時に`--base`でこのパスを渡す。そのため、画面と画像のパスは`/`から直書きせず、`src/routes.ts`の`withBase`を通す。`/canvas`や`/n/<記事のID>`を直接開けるよう、`index.html`を`404.html`にも複製する。これらのページは、表示はされるがHTTPの状態が404になる。
+
 ## 技術スタック
 
 | 用途 | 使うもの |
