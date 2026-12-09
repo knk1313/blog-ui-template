@@ -4,7 +4,7 @@
 
 パッケージとしては配布していない。このリポジトリを複製し、テンプレートとして手を加えて使う。
 
-公開中の見本は<https://knk1313.github.io/blog-ui-template/>で開ける。部品の一覧は<https://knk1313.github.io/blog-ui-template/canvas>、イベントの一覧は<https://knk1313.github.io/blog-ui-template/events>にある。
+公開中の見本は<https://knk1313.github.io/blog-ui-template/>で開ける。部品の一覧は<https://knk1313.github.io/blog-ui-template/canvas>、イベントの一覧は<https://knk1313.github.io/blog-ui-template/events>、管理画面のデモは<https://knk1313.github.io/blog-ui-template/settings>にある。
 
 ![部品で組んだホーム画面。記事のカードと地域のイベントのカードが並ぶ](docs/images/home.png)
 
@@ -17,7 +17,7 @@ npm install
 npm run dev
 ```
 
-表示されたURL（既定は`http://localhost:5173/`）を開くと、部品で組んだホーム画面が出る。記事カードを押すと、見本の記事ページ（`/n/<記事のID>`）に移る。ホーム画面の「地域のイベント」や上部の「イベント」からは、見本のイベントの一覧（`/events`）と詳細（`/events/<イベントのID>`）に移る。一覧の絞り込み、並び替え、ページ送りは、URLのクエリで動く。部品の一覧は`http://localhost:5173/canvas`で開く。
+表示されたURL（既定は`http://localhost:5173/`）を開くと、部品で組んだホーム画面が出る。記事カードを押すと、見本の記事ページ（`/n/<記事のID>`）に移る。ホーム画面の「地域のイベント」や上部の「イベント」からは、見本のイベントの一覧（`/events`）と詳細（`/events/<イベントのID>`）に移る。一覧の絞り込み、並び替え、ページ送りは、URLのクエリで動く。上部の「管理画面」からは、管理画面の部品で組んだデモ（`/settings`）に移る。デモのフォームは、静的なファイルとして公開しても試せるよう、GETで同じ画面に戻して結果を出す。部品の一覧は`http://localhost:5173/canvas`で開く。
 
 テストとビルドのコマンドは[AGENTS.md](AGENTS.md)の「Commands」にまとめてある。
 
@@ -155,6 +155,8 @@ setTheme("dark");
     ├── EventsPage.tsx    部品で組んだイベントの一覧ページ
     ├── EventPage.tsx     部品で組んだイベントの詳細ページ
     ├── sampleEvents.ts   見本のイベントと、URLのクエリから一覧を作る処理
+    ├── AdminPage.tsx     部品で組んだ管理画面のデモ（/settings）
+    ├── sampleAdmin.ts    管理画面のデモの見本のデータと、入力の確かめ方
     ├── theme.ts          テーマの読み書き
     ├── styles/
     │   └── tokens.css    色、文字、角丸のCSS変数
