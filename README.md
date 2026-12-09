@@ -49,6 +49,14 @@ import { ArticleCard } from "./components";
 | `Tabs` | 「おすすめ」「新着」のような記事の並びを切り替えるタブ |
 | `Menu` | 記事の操作のメニュー。`document.body`に表示する |
 | `Dialog` | モーダルのダイアログ。`document.body`に表示する |
+| `ArticleHeader` | 記事の冒頭。カバー画像、題名、著者と日付、リード文 |
+| `Breadcrumb` | パンくずリスト。最後の項目を現在のページとして示す |
+| `TableOfContents` | 番号付きの目次。項目が多いと折りたたむ |
+| `Prose` | 本文の見出し、段落、箇条書、引用、表などの書式をまとめて当てる |
+| `CodeBlock` | コードの表示。ラベル、コピーボタン、行番号がある |
+| `LinkCard` | 外部ページへのリンクのカード。新しいタブで開く |
+| `ArticleActions` | 記事のいいね、シェア、保存、メニューを並べた操作の列 |
+| `AuthorProfileCard` | 書き手のプロフィールとフォローボタン |
 
 部品は1つにつき1つのファイル（例：`src/components/Tag.tsx`）にあり、`IconButton`だけは`Button.tsx`に同居している。各ファイルは、スタイルとサイズの種類を`TAG_SIZES`のような配列で書き出している。キャンバスとテストは、この配列を使って種類の載せ漏れを見つける。
 
