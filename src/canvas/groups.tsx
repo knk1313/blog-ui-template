@@ -61,7 +61,7 @@ import {
   Tag,
   TrashIcon,
 } from "../components";
-import { ArticlePageDemo, DialogDemo, TagToggleDemo } from "./demos";
+import { ArticlePageDemo, DialogDemo, LocalDetailPageDemo, LocalListPageDemo, TagToggleDemo } from "./demos";
 import {
   PUBLISHED_AT,
   articleHeading,
@@ -985,5 +985,13 @@ export const GROUPS: readonly CanvasGroup[] = [
     id: "article-page",
     title: "記事ページ（組み合わせ）",
     comparisons: [examples("page", "部品を組んだ記事ページ", [{ label: "記事ページ", render: () => <ArticlePageDemo /> }])],
+  },
+  {
+    id: "local-pages",
+    title: "地域情報のページ（組み合わせ）",
+    comparisons: [
+      examples("list", "一覧ページ", [{ label: "イベントの一覧", render: () => <LocalListPageDemo /> }]),
+      examples("detail", "詳細ページ", [{ label: "イベントの詳細", render: () => <LocalDetailPageDemo /> }]),
+    ],
   },
 ];

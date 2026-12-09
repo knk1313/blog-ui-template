@@ -120,4 +120,9 @@ export const OMITTED: ReadonlyArray<{ group: string; what: string; why: string }
     what: "スクロールに追従する操作バー、マガジンへの収録、関連記事、コメント",
     why: "今回の追加の範囲外で、部品として作っていないため。",
   },
+  {
+    group: "local-pages",
+    what: "地図、検索の入力欄、詳細ページの本文",
+    why: "今回の追加の範囲外で、部品として作っていないため。",
+  },
 ];
