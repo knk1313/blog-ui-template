@@ -21,7 +21,7 @@ export function EventsPage({ search, now }: { search: string; now: string }) {
 
   return (
     <div className="app">
-      <SiteHeader />
+      <SiteHeader current={withBase("/events")} />
       <main className="app__main">
         <h1 className="app__page-title">イベントを探す</h1>
         <div className="app__events">
