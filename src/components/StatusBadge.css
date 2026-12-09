@@ -15,7 +15,7 @@
   background: var(--color-surface-muted);
   color: var(--color-text);
 }
-.bu-status--neutral .bu-status--muted {
+.bu-status--muted {
   background: transparent;
   border-color: var(--color-border);
   color: var(--color-text-muted);
@@ -41,4 +41,3 @@
   border-color: currentColor;
   font-weight: 700;
 }
-.bu-status.is-emphasized
