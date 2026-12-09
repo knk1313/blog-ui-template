@@ -9,6 +9,7 @@ import {
   CodeBlock,
   LinkCard,
   PROSE_SIZES,
+  Pagination,
   AMENITY_AVAILABILITIES,
   PLACE_CARD_LAYOUTS,
   PlaceCard,
@@ -119,6 +120,8 @@ const menuItems = articleMenuItems({
   flag: <FlagIcon size={16} />,
   trash: <TrashIcon size={16} />,
 });
+
+const pageHref = (page: number) => (page === 1 ? "/events" : `/events?page=${page}`);
 
 const BUTTON_TEXT = "続ける";
 const TAG_TEXT = "デザイン";
@@ -942,6 +945,39 @@ export const GROUPS: readonly CanvasGroup[] = [
           },
         ],
         260,
+      ),
+    ],
+  },
+  {
+    id: "pagination",
+    title: "Pagination",
+    comparisons: [
+      examples(
+        "page",
+        "今のページ（totalPages=20）",
+        [1, 4, 10, 17, 20].map((page) => ({
+          label: `page=${page}`,
+          render: () => <Pagination page={page} totalPages={20} hrefFor={pageHref} />,
+        })),
+        400,
+      ),
+      examples(
+        "total",
+        "全体のページ数（page=2）",
+        [
+          { label: "totalPages=1（何も出ない）", render: () => <Pagination page={1} totalPages={1} hrefFor={pageHref} /> },
+          { label: "totalPages=5", render: () => <Pagination page={2} totalPages={5} hrefFor={pageHref} /> },
+        ],
+        400,
+      ),
+      examples(
+        "siblings",
+        "前後に出すページの数（page=10、totalPages=20）",
+        [
+          { label: "siblings=1", render: () => <Pagination page={10} totalPages={20} hrefFor={pageHref} /> },
+          { label: "siblings=2", render: () => <Pagination page={10} totalPages={20} siblings={2} hrefFor={pageHref} /> },
+        ],
+        400,
       ),
     ],
   },

@@ -14,6 +14,7 @@ export * from "./FilterPanel";
 export * from "./icons";
 export * from "./LikeButton";
 export * from "./LinkCard";
+export * from "./Pagination";
 export * from "./PlaceCard";
 export * from "./Menu";
 export * from "./Prose";
