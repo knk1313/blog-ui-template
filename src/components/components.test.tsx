@@ -172,7 +172,7 @@ describe("ArticleCard", () => {
   });
 
   it("shows a paid badge with the price in yen only for paid articles", () => {
-    expect(doc(<ArticleCard article={{ ...article, price: 300 }} />).markup).toMatch(/bu-card__badge">有料 ￥300</);
+    expect(doc(<ArticleCard article={{ ...article, price: 300 }} />).markup).toMatch(/bu-card__badge"[^>]*>有料 ￥300</);
     expect(doc(<ArticleCard article={article} />).has("bu-card__badge")).toBe(false);
   });
 
@@ -183,6 +183,39 @@ describe("ArticleCard", () => {
 
   it("renders extra actions such as a Menu in the footer", () => {
     expect(doc(<ArticleCard article={article} actions={<button className="extra" />} />).has('class="extra"')).toBe(true);
+  });
+});
+
+describe("ArticleCard keeps the same shape whatever the content", () => {
+  it("reserves the excerpt area even when there is no excerpt", () => {
+    for (const layout of ["vertical", "horizontal"] as const) {
+      expect(html(<ArticleCard article={{ ...article, excerpt: undefined }} layout={layout} />), layout).toContain(
+        '<p class="bu-card__excerpt"></p>',
+      );
+    }
+  });
+
+  it("does not reserve an excerpt area in the compact layout", () => {
+    expect(html(<ArticleCard article={article} layout="compact" />)).not.toContain("bu-card__excerpt");
+  });
+
+  it("shows the paid badge over the thumbnail, so the title does not move down", () => {
+    const markup = html(<ArticleCard article={{ ...article, price: 300 }} />);
+    expect(markup).toMatch(/class="bu-card__thumb"[^>]*>(?:(?!<\/a>).)*bu-card__badge/);
+    expect(markup).not.toMatch(/<h3[^>]*>.*bu-card__badge/);
+  });
+
+  it("shows the paid badge inside the title line when there is no thumbnail to sit on", () => {
+    for (const a of [{ ...article, price: 300, thumbnail: undefined }, { ...article, price: 300 }]) {
+      const layout = a.thumbnail ? "compact" : "vertical";
+      expect(html(<ArticleCard article={a} layout={layout} />), layout).toMatch(/<h3 class="bu-card__title"><span class="bu-card__badge">/);
+    }
+  });
+
+  it("announces the price with the title when the badge sits on the hidden thumbnail", () => {
+    const markup = html(<ArticleCard article={{ ...article, price: 300 }} />);
+    expect(markup).toMatch(/<span class="bu-card__badge" aria-hidden="true">有料 ￥300<\/span>/);
+    expect(markup).toMatch(/<h3 class="bu-card__title"><a [^>]*>タイトル<\/a><span class="bu-card__sr">（有料 ￥300）<\/span><\/h3>/);
   });
 });
 

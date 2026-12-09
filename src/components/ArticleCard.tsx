@@ -44,21 +44,26 @@ export function ArticleCard({
 }: ArticleCardProps) {
   const Heading = `h${headingLevel}` as const;
   const showThumb = Boolean(article.thumbnail) && layout !== "compact";
+  const price = article.price !== undefined ? `有料 ${yen.format(article.price)}` : null;
   return (
     <article className={cx("bu-card", `bu-card--${layout}`, showThumb && "has-thumb", className)}>
       {showThumb && (
         <a className="bu-card__thumb" href={article.href} tabIndex={-1} aria-hidden="true">
           <img src={article.thumbnail} alt="" loading="lazy" />
+          {price && (
+            <span className="bu-card__badge" aria-hidden="true">
+              {price}
+            </span>
+          )}
         </a>
       )}
       <div className="bu-card__body">
-        {article.price !== undefined && (
-          <span className="bu-card__badge">有料 {yen.format(article.price)}</span>
-        )}
         <Heading className="bu-card__title">
+          {price && !showThumb && <span className="bu-card__badge">{price}</span>}
           <a href={article.href}>{article.title}</a>
+          {price && showThumb && <span className="bu-card__sr">（{price}）</span>}
         </Heading>
-        {article.excerpt && layout !== "compact" && <p className="bu-card__excerpt">{article.excerpt}</p>}
+        {layout !== "compact" && <p className="bu-card__excerpt">{article.excerpt}</p>}
         <div className="bu-card__footer">
           <AuthorByline author={article.author} date={article.publishedAt} size="sm" />
           <div className="bu-card__actions">
