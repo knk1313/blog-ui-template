@@ -4,6 +4,7 @@ import type {
   Author,
   EventStatus,
   EventSummary,
+  FilterGroup,
   MenuItem,
   PlaceSummary,
   Source,
@@ -337,3 +338,39 @@ export const attribution = {
     unknown: null,
   },
 };
+
+export const filterGroups: FilterGroup[] = [
+  {
+    type: "datePreset",
+    name: "date",
+    label: "日にち",
+    anyLabel: "いつでも",
+    options: [
+      { value: "today", label: "今日" },
+      { value: "weekend", label: "今週末" },
+      { value: "month", label: "今月" },
+    ],
+  },
+  {
+    type: "checkbox",
+    name: "category",
+    label: "カテゴリ",
+    options: [
+      { value: "nature", label: "自然・科学", count: 12 },
+      { value: "music", label: "音楽", count: 8 },
+      { value: "food", label: "食・マルシェ", count: 15 },
+      { value: "sports", label: "スポーツ", count: 4 },
+    ],
+  },
+  {
+    type: "radio",
+    name: "fee",
+    label: "料金",
+    options: [
+      { value: "free", label: "無料" },
+      { value: "paid", label: "有料" },
+    ],
+  },
+];
+
+export const filterValues = { date: "weekend", category: ["nature", "food"], fee: "free" };

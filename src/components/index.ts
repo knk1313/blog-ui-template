@@ -10,6 +10,7 @@ export * from "./CodeBlock";
 export * from "./Dialog";
 export * from "./EntityHeader";
 export * from "./EventCard";
+export * from "./FilterPanel";
 export * from "./icons";
 export * from "./LikeButton";
 export * from "./LinkCard";

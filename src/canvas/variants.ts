@@ -8,6 +8,7 @@ import {
   DIALOG_PLACEMENTS,
   DIALOG_SIZES,
   EVENT_CARD_LAYOUTS,
+  FILTER_PANEL_LAYOUTS,
   ICON_BUTTON_SIZES,
   ICON_BUTTON_VARIANTS,
   LIKE_BUTTON_SIZES,
@@ -40,6 +41,7 @@ export const VARIANTS: Record<string, Record<string, readonly string[]>> = {
   "event-card": { layout: EVENT_CARD_LAYOUTS },
   "place-card": { layout: PLACE_CARD_LAYOUTS },
   "source-attribution": { variant: SOURCE_ATTRIBUTION_VARIANTS },
+  "filter-panel": { layout: FILTER_PANEL_LAYOUTS },
 };
 
 export const OMITTED: ReadonlyArray<{ group: string; what: string; why: string }> = [
@@ -97,6 +99,16 @@ export const OMITTED: ReadonlyArray<{ group: string; what: string; why: string }
     group: "source-attribution",
     what: "staleAfterDays のいろいろな値",
     why: "古いと見なす日数が変わるだけで、見た目は「stale」の例と同じため。既定の 90 日だけを載せる。",
+  },
+  {
+    group: "filter-panel",
+    what: "layout=auto のスマートフォン幅での見た目",
+    why: "auto はブラウザの画面の幅（640px 以下）で切り替わり、キャンバスの拡大や縮小では変わらないため。画面の幅を狭めると確かめられる。同じ見た目は layout=sheet の例で常に見られる。",
+  },
+  {
+    group: "filter-panel",
+    what: "JavaScript を読み込む前の見た目",
+    why: "キャンバスは JavaScript で動くため。サーバーの出力ではシートのボタンを隠し、条件をその場に並べることをテストで約束している。",
   },
   {
     group: "article-page",

@@ -32,6 +32,8 @@ import {
   EntityHeader,
   EventCard,
   ExternalIcon,
+  FILTER_PANEL_LAYOUTS,
+  FilterPanel,
   FlagIcon,
   ICON_BUTTON_SIZES,
   ICON_BUTTON_VARIANTS,
@@ -74,6 +76,8 @@ import {
   LOCAL_NOW,
   allAmenities,
   attribution,
+  filterGroups,
+  filterValues,
   entityHeaders,
   places,
   eventByStatus,
@@ -855,6 +859,51 @@ export const GROUPS: readonly CanvasGroup[] = [
           },
         ],
         400,
+      ),
+    ],
+  },
+  {
+    id: "filter-panel",
+    title: "FilterPanel",
+    comparisons: [
+      compare(
+        "layout",
+        "レイアウト（layout）",
+        "layout",
+        FILTER_PANEL_LAYOUTS,
+        (layout) => <FilterPanel layout={layout} groups={filterGroups} values={filterValues} clearHref="/events" />,
+        260,
+      ),
+      examples(
+        "type",
+        "条件のグループの型（layout=inline）",
+        [
+          {
+            label: "checkbox",
+            render: () => <FilterPanel layout="inline" groups={[filterGroups[1]]} values={filterValues} clearHref="/events" />,
+          },
+          {
+            label: "radio",
+            render: () => <FilterPanel layout="inline" groups={[filterGroups[2]]} values={filterValues} clearHref="/events" />,
+          },
+          {
+            label: "datePreset",
+            render: () => <FilterPanel layout="inline" groups={[filterGroups[0]]} values={filterValues} clearHref="/events" />,
+          },
+        ],
+        260,
+      ),
+      examples(
+        "values",
+        "選んである値（layout=inline）",
+        [
+          { label: "なし", render: () => <FilterPanel layout="inline" groups={filterGroups} clearHref="/events" /> },
+          {
+            label: "4つ",
+            render: () => <FilterPanel layout="inline" groups={filterGroups} values={filterValues} clearHref="/events" />,
+          },
+        ],
+        260,
       ),
     ],
   },
