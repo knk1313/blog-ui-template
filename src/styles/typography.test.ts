@@ -37,10 +37,8 @@ describe("typography follows the rules of note.com", () => {
     );
   });
 
-  it("keeps a Mincho stack for the article body, adding Noto Serif JP where note.com has none for Linux and Android", () => {
-    expect(rootValue("--font-serif")).toBe(
-      '"Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho", YuMincho, "Noto Serif JP", serif',
-    );
+  it("drops the Mincho stack, where note.com offers Mincho as a per-article option this template does not have", () => {
+    expect(tokens).not.toContain("--font-serif");
   });
 
   it("has one monospace stack, used by inline code and code blocks alike", () => {
@@ -92,21 +90,12 @@ describe("every style sheet takes its type from the tokens", () => {
     expect(sheets.length).toBeGreaterThan(30);
   });
 
-  it("names a family only through --font-sans, --font-serif or --font-mono", () => {
+  it("names a family only through --font-sans or --font-mono, so titles, the article body and every control share one sans face and only code differs", () => {
     for (const [file, css] of sheets) {
       for (const { selector, value } of declarations(css, "font-family")) {
-        expect(value, `${file} ${selector}`).toMatch(/^var\(--font-(sans|serif|mono)\)$/);
+        expect(value, `${file} ${selector}`).toMatch(/^var\(--font-(sans|mono)\)$/);
       }
     }
-  });
-
-  it("uses the Mincho face only for the article body, setting titles, cards and every control in sans like note.com", () => {
-    const serif = sheets.flatMap(([file, css]) =>
-      declarations(css, "font-family")
-        .filter(({ value }) => value === "var(--font-serif)")
-        .map(({ selector }) => `${file} ${selector}`),
-    );
-    expect(serif).toEqual(["../components/Prose.css .bu-prose"]);
   });
 
   it("sizes text only with the --text tokens, allowing vw only between two tokens in a clamp, and never in px, em or rem", () => {
