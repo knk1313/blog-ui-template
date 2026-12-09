@@ -29,5 +29,6 @@ export * from "./SourceAttribution";
 export * from "./StatusBadge";
 export * from "./TableOfContents";
 export * from "./Tabs";
+export * from "./TriStateField";
 export * from "./Tag";
 export * from "./url";

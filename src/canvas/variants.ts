@@ -1,5 +1,6 @@
 import {
   ADMIN_NAV_LAYOUTS,
+  AMENITY_AVAILABILITIES,
   ALERT_TONES,
   ARTICLE_ACTIONS_VARIANTS,
   ARTICLE_CARD_LAYOUTS,
@@ -52,6 +53,7 @@ export const VARIANTS: Record<string, Record<string, readonly string[]>> = {
   "admin-nav": { layout: ADMIN_NAV_LAYOUTS },
   "data-table": { layout: DATA_TABLE_LAYOUTS },
   "form-field": { type: FORM_FIELD_TYPES },
+  "tri-state-field": { value: AMENITY_AVAILABILITIES },
 };
 
 export const OMITTED: ReadonlyArray<{ group: string; what: string; why: string }> = [

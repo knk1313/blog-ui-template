@@ -69,6 +69,7 @@ import {
   TAG_SIZES,
   TAG_VARIANTS,
   Tabs,
+  TriStateField,
   Tag,
   TrashIcon,
 } from "../components";
@@ -1216,6 +1217,25 @@ export const GROUPS: readonly CanvasGroup[] = [
           },
         ],
         400,
+      ),
+    ],
+  },
+  {
+    id: "tri-state-field",
+    title: "TriStateField",
+    comparisons: [
+      compare("value", "選んでいる値（value）", "value", AMENITY_AVAILABILITIES, (value) => (
+        <TriStateField name={`wifi-${value}`} label="Wi-Fi" value={value} />
+      ), 260),
+      examples(
+        "state",
+        "状態",
+        [
+          { label: "value=null（未決定）", render: () => <TriStateField name="wifi-null" label="Wi-Fi" value={null} /> },
+          { label: "必須とエラー", render: () => <TriStateField name="wifi-err" label="Wi-Fi" value={null} required error="ある・ない・不明のどれかを選んでください" /> },
+          { label: "source=ai", render: () => <TriStateField name="wifi-ai" label="Wi-Fi" value="yes" source="ai" description="公式サイトの「館内設備」の記載から" /> },
+        ],
+        260,
       ),
     ],
   },
