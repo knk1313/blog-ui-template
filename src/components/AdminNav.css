@@ -37,7 +37,7 @@
 .bu-adminnav__link[aria-current="page"] {
   background: var(--color-surface-muted);
   color: var(--color-text);
-  box-shadow: inset 3px 0 0 var(--color-accent);
+  font-weight: 700;
 }
 .bu-adminnav__count {
   display: inline-grid;
