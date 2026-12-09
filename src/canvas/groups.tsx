@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import {
+  ALERT_TONES,
   ARTICLE_ACTIONS_VARIANTS,
+  Alert,
   ARTICLE_CARD_LAYOUTS,
   ArticleActions,
   ArticleHeader,
@@ -992,6 +994,40 @@ export const GROUPS: readonly CanvasGroup[] = [
     id: "provenance-badge",
     title: "ProvenanceBadge",
     comparisons: [compare("source", "値の出どころ（source）", "source", PROVENANCES, (source) => <ProvenanceBadge source={source} />, 120)],
+  },
+  {
+    id: "alert",
+    title: "Alert",
+    comparisons: [
+      compare(
+        "tone",
+        "種類（tone）",
+        "tone",
+        ALERT_TONES,
+        (tone) => (
+          <Alert tone={tone} title="取り込みが終わりました">
+            42件を確認待ちに入れました。
+          </Alert>
+        ),
+        400,
+      ),
+      examples(
+        "content",
+        "中身（tone=error）",
+        [
+          { label: "題だけ", render: () => <Alert tone="error" title="保存できませんでした" /> },
+          {
+            label: "本文とリンク",
+            render: () => (
+              <Alert tone="error" title="保存できませんでした" action={{ label: "入力し直す", href: "#group-form-field" }}>
+                開催日の形が正しくありません。2026-12-12 のように入力してください。
+              </Alert>
+            ),
+          },
+        ],
+        400,
+      ),
+    ],
   },
   {
     id: "local-pages",

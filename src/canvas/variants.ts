@@ -1,4 +1,5 @@
 import {
+  ALERT_TONES,
   ARTICLE_ACTIONS_VARIANTS,
   ARTICLE_CARD_LAYOUTS,
   AVATAR_SIZES,
@@ -44,6 +45,7 @@ export const VARIANTS: Record<string, Record<string, readonly string[]>> = {
   "source-attribution": { variant: SOURCE_ATTRIBUTION_VARIANTS },
   "filter-panel": { layout: FILTER_PANEL_LAYOUTS },
   "provenance-badge": { source: PROVENANCES },
+  alert: { tone: ALERT_TONES },
 };
 
 export const OMITTED: ReadonlyArray<{ group: string; what: string; why: string }> = [
