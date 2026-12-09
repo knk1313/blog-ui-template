@@ -48,7 +48,7 @@ import { ArticleCard } from "./components";
 | `ArticleCard` | 記事のカード。縦長、横長、一覧向けの3つのレイアウトがある |
 | `Tabs` | 「おすすめ」「新着」のような記事の並びを切り替えるタブ |
 | `Menu` | 記事の操作のメニュー。`document.body`に表示する |
-| `Dialog` | モーダルのダイアログ。`document.body`に表示する |
+| `Dialog` | モーダルのダイアログ。`document.body`に表示する。画面の中央か、下から出るシートかを選べる |
 | `ArticleHeader` | 記事の冒頭。カバー画像、題名、著者と日付、リード文 |
 | `Breadcrumb` | パンくずリスト。最後の項目を現在のページとして示す |
 | `TableOfContents` | 番号付きの目次。項目が多いと折りたたむ |

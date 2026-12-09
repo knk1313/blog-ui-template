@@ -12,6 +12,7 @@ import {
   ShareIcon,
   TableOfContents,
   Tag,
+  type DialogPlacement,
   type DialogSize,
   type TagSize,
   type TagVariant,
@@ -37,12 +38,14 @@ export function TagToggleDemo({
 
 export function DialogDemo({
   size,
+  placement,
   title,
   description,
   children,
   withFooter = false,
 }: {
   size?: DialogSize;
+  placement?: DialogPlacement;
   title: string;
   description?: string;
   children?: ReactNode;
@@ -59,6 +62,7 @@ export function DialogDemo({
         open={open}
         onClose={close}
         size={size}
+        placement={placement}
         title={title}
         description={description}
         footer={

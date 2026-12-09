@@ -24,6 +24,7 @@ import {
   BYLINE_SIZES,
   BookmarkIcon,
   Button,
+  DIALOG_PLACEMENTS,
   DIALOG_SIZES,
   EVENT_CARD_LAYOUTS,
   EVENT_STATUSES,
@@ -376,6 +377,11 @@ export const GROUPS: readonly CanvasGroup[] = [
     comparisons: [
       compare("size", "サイズ（size）", "size", DIALOG_SIZES, (size) => (
         <DialogDemo size={size} title="記事をシェア">
+          この記事のリンクを共有できます。
+        </DialogDemo>
+      )),
+      compare("placement", "表示位置（placement）", "placement", DIALOG_PLACEMENTS, (placement) => (
+        <DialogDemo placement={placement} title="記事をシェア">
           この記事のリンクを共有できます。
         </DialogDemo>
       )),
