@@ -42,6 +42,11 @@ describe("routes under a base path, as served from GitHub Pages at /<repo>/", ()
     expect(resolveRoute("/blog-ui-template/n/a1/", base)).toEqual({ page: "article", id: "a1" });
   });
 
+  it("matches the base path regardless of case, as GitHub Pages serves the repository path in any case", () => {
+    expect(resolveRoute("/Blog-UI-Template/n/a1", base)).toEqual({ page: "article", id: "a1" });
+    expect(resolveRoute("/blog-ui-template/canvas", "/Blog-UI-Template/")).toEqual({ page: "canvas" });
+  });
+
   it("shows the home page for a path outside the base path instead of reading it as a route", () => {
     expect(resolveRoute("/canvas", base)).toEqual({ page: "home" });
     expect(resolveRoute("/blog-ui-templatex/canvas", base)).toEqual({ page: "home" });

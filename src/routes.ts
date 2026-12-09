@@ -10,8 +10,9 @@ export function articlePath(id: string, base: string = import.meta.env.BASE_URL)
 }
 
 export function resolveRoute(pathname: string, base: string = import.meta.env.BASE_URL): Route {
-  const prefix = base.replace(/\/+$/, "");
-  if (prefix && pathname !== prefix && !pathname.startsWith(`${prefix}/`)) return { page: "home" };
+  const prefix = base.replace(/\/+$/, "").toLowerCase();
+  const head = pathname.slice(0, prefix.length + 1).toLowerCase();
+  if (prefix && head !== prefix && head !== `${prefix}/`) return { page: "home" };
   const path = pathname.slice(prefix.length).replace(/\/+$/, "");
   if (path === "/canvas") return { page: "canvas" };
   const match = /^\/n\/([^/]+)$/.exec(path);
