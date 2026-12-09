@@ -52,7 +52,8 @@ export function AdminNav({
 
   return (
     <nav className={cx("bu-adminnav", `bu-adminnav--${layout}`, className)} aria-label={label}>
-      {layout === "collapsed" ? (
+      {layout !== "collapsed" && list}
+      {(layout === "collapsed" || layout === "auto") && (
         <NavDisclosure
           className="bu-adminnav__collapsed"
           align="start"
@@ -68,8 +69,6 @@ export function AdminNav({
         >
           {list}
         </NavDisclosure>
-      ) : (
-        list
       )}
     </nav>
   );

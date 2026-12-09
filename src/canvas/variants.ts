@@ -147,7 +147,7 @@ export const OMITTED: ReadonlyArray<{ group: string; what: string; why: string }
   {
     group: "admin-nav / data-table",
     what: "layout=auto のスマートフォン幅での見た目",
-    why: "auto はブラウザの画面の幅（640px 以下）で切り替わり、キャンバスの拡大や縮小では変わらないため。同じ見た目は、AdminNav は layout=horizontal、DataTable は layout=cards の例で見られる。",
+    why: "auto はブラウザの画面の幅（640px 以下）で切り替わり、キャンバスの拡大や縮小では変わらないため。同じ見た目は、AdminNav は layout=collapsed、DataTable は layout=cards の例で見られる。",
   },
   {
     group: "review-comparison",

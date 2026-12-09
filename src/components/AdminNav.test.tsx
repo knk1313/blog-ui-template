@@ -13,13 +13,13 @@ const items: AdminNavItem[] = [
 
 describe("AdminNav", () => {
   it("is a navigation landmark with a plain link for every item", () => {
-    const markup = html(<AdminNav items={items} current="events" />);
-    expect(markup).toMatch(/^<nav class="bu-adminnav bu-adminnav--auto" aria-label="管理メニュー">/);
+    const markup = html(<AdminNav layout="vertical" items={items} current="events" />);
+    expect(markup).toMatch(/^<nav class="bu-adminnav bu-adminnav--vertical" aria-label="管理メニュー">/);
     expect(markup.match(/<a /g)).toHaveLength(3);
   });
 
   it("marks only the current page with aria-current=page", () => {
-    const markup = html(<AdminNav items={items} current="events" />);
+    const markup = html(<AdminNav layout="vertical" items={items} current="events" />);
     expect(markup.match(/aria-current="page"/g)).toHaveLength(1);
     expect(markup).toMatch(/href="\/settings\/events" aria-current="page"/);
   });
@@ -45,6 +45,7 @@ describe("AdminNav", () => {
 
   it("in the vertical and horizontal layouts renders only the list, with no disclosure", () => {
     for (const layout of ["vertical", "horizontal"] as const) expect(html(<AdminNav layout={layout} items={items} />), layout).not.toContain("<details");
+    expect(html(<AdminNav layout="collapsed" items={items} />)).not.toMatch(/<\/details>.*<ul/);
   });
 
   it("in the collapsed layout puts the list in the same details disclosure as NavMenu, opening from the left edge like a sidebar, so it opens without JavaScript", () => {
@@ -80,8 +81,20 @@ describe("AdminNav", () => {
     for (const layout of ["vertical", "horizontal"] as const) expect(html(<AdminNav layout={layout} items={items} />), layout).not.toContain("bu-adminnav__total");
   });
 
-  it("lays out vertically by default and scrolls sideways on screens 640px wide or less in the auto layout", () => {
-    expect(css).toMatch(/@media \(max-width: 640px\) \{\s*\.bu-adminnav--auto \.bu-adminnav__list \{[^}]*flex-direction: row;[^}]*overflow-x: auto;/);
+  it("in the auto layout renders both the vertical list and the collapsed disclosure, and the style sheet shows exactly one of them at any width", () => {
+    const markup = html(<AdminNav items={items} current="events" />);
+    expect(markup).toMatch(/^<nav class="bu-adminnav bu-adminnav--auto" aria-label="管理メニュー"><ul class="bu-adminnav__list">/);
+    expect(markup).toContain('<details class="bu-navdisclosure bu-navdisclosure--start bu-adminnav__collapsed">');
+    expect(markup.match(/aria-current="page"/g)).toHaveLength(2);
+    expect(css).toMatch(/\.bu-adminnav--auto \.bu-adminnav__collapsed \{\s*display: none;/);
+    expect(css).toMatch(
+      /@media \(max-width: 640px\) \{\s*\.bu-adminnav--auto > \.bu-adminnav__list \{\s*display: none;\s*\}\s*\.bu-adminnav--auto \.bu-adminnav__collapsed \{\s*display: block;/,
+    );
+  });
+
+  it("no longer scrolls sideways on narrow screens in the auto layout; that form stays available only as the fixed horizontal layout", () => {
+    const media = css.slice(css.indexOf("@media (max-width: 640px)"));
+    expect(media).not.toContain("overflow-x");
     expect(css).toMatch(/\.bu-adminnav--horizontal \.bu-adminnav__list \{[^}]*overflow-x: auto;/);
   });
 });
