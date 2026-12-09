@@ -81,11 +81,11 @@ import { ArticleCard } from "./components";
 
 部品は1つにつき1つのファイル（例：`src/components/Tag.tsx`）にあり、`IconButton`だけは`Button.tsx`に同居している。`NavMenu`と`AdminNav`が共有するハンバーガーメニューの開閉は、書き出していない`NavDisclosure.tsx`にある。各ファイルは、スタイルとサイズの種類を`TAG_SIZES`のような配列で書き出している。キャンバスとテストは、この配列を使って種類の載せ漏れを見つける。
 
-各部品のファイルは、自分のCSSを読み込む。色のCSS変数を決める`src/styles/tokens.css`だけは、`src/main.tsx`が1回読み込む。別の入口から部品を使うときも、`tokens.css`を1回読み込む。
+各部品のファイルは、自分のCSSを読み込む。色と文字のCSS変数を決める`src/styles/tokens.css`だけは、`src/main.tsx`が1回読み込む。別の入口から部品を使うときも、`tokens.css`を1回読み込む。
 
 ### テーマ
 
-色は`src/styles/tokens.css`のCSS変数で決まる。`<html>`の`data-theme`属性が`dark`ならダークテーマになり、それ以外ならライトテーマになる。`src/theme.ts`の`setTheme`が、この属性を書き換える。
+色は`src/styles/tokens.css`のCSS変数で決まる。`<html>`の`data-theme`属性が`dark`ならダークテーマになり、それ以外ならライトテーマになる。ページはOSの設定にかかわらずライトテーマで開く。`src/theme.ts`の`setTheme`が、この属性を書き換える。
 
 ```ts
 import { setTheme } from "./theme";
