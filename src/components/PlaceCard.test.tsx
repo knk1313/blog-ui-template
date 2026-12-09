@@ -149,14 +149,9 @@ describe("PlaceCard keeps the same size whatever the content", () => {
     expect(rule(".bu-place")).toContain("height: 100%");
   });
 
-  it("takes only the height of the lines a name actually uses, and clamps longer names to two", () => {
-    expect(rule(".bu-place__title")).not.toContain("min-height");
+  it("reserves two lines for the name and clamps longer names to two", () => {
+    expect(rule(".bu-place__title")).toContain("min-height: calc(1em * var(--leading-normal) * 2)");
     expect(rule(".bu-place__title")).toContain("-webkit-line-clamp: 2");
-  });
-
-  it("accepts that rows below the name stop lining up across a grid row when a one-line name sits next to a two-line one, while the cards themselves stay the same height", () => {
-    expect(rule(".bu-place__title")).not.toContain("min-height");
-    expect(rule(".bu-place")).toContain("height: 100%");
   });
 
   it("keeps each meta line to one line and cuts the rest with an ellipsis, leaving the full text in the markup", () => {
