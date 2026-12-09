@@ -12,10 +12,11 @@ import type {
   TocItem,
 } from "../components";
 import { PLACE_AMENITIES } from "../components";
+import { withBase } from "../routes";
 
 export const authors = {
-  withAvatar: { name: "山田 ことり", avatar: "/samples/avatar-1.svg" },
-  withLink: { name: "佐藤 みなと", avatar: "/samples/avatar-2.svg", href: "#group-avatar" },
+  withAvatar: { name: "山田 ことり", avatar: withBase("/samples/avatar-1.svg") },
+  withLink: { name: "佐藤 みなと", avatar: withBase("/samples/avatar-2.svg"), href: "#group-avatar" },
   initialOnly: { name: "鈴木 はるか" },
 } satisfies Record<string, Author>;
 
@@ -27,7 +28,7 @@ export const baseArticle: Article = {
   excerpt:
     "毎朝書くと決めてから半年。続けるために足したことより、やめたことのほうが効いていました。道具、時間、そして完璧主義の話です。",
   href: "/n/sample-1",
-  thumbnail: "/samples/cover-1.svg",
+  thumbnail: withBase("/samples/cover-1.svg"),
   author: authors.withAvatar,
   publishedAt: PUBLISHED_AT,
   likes: 128,
@@ -36,11 +37,11 @@ export const baseArticle: Article = {
 export const articles = {
   base: baseArticle,
   noThumbnail: { ...baseArticle, id: "sample-2", thumbnail: undefined },
-  paid: { ...baseArticle, id: "sample-3", price: 300, thumbnail: "/samples/cover-2.svg" },
+  paid: { ...baseArticle, id: "sample-3", price: 300, thumbnail: withBase("/samples/cover-2.svg") },
   longTitle: {
     ...baseArticle,
     id: "sample-4",
-    thumbnail: "/samples/cover-3.svg",
+    thumbnail: withBase("/samples/cover-3.svg"),
     title:
       "週末だけの家庭菜園を3年続けてわかった、狭いベランダでもハーブとミニトマトを毎年きちんと収穫するための土と水と日当たりの話",
   },
@@ -102,7 +103,7 @@ export function articleMenuItems(icons: {
 export const articleHeading = {
   title: "小さなベランダで一年中ハーブを育てるための記録",
   lead: "日当たりの悪い北向きのベランダでも、鉢と土の選び方を変えるだけで収穫は続けられた。一年分の失敗と工夫をまとめる。",
-  cover: "/samples/cover-plain.svg",
+  cover: withBase("/samples/cover-plain.svg"),
 };
 
 export const tocItems: TocItem[] = [
@@ -142,11 +143,11 @@ export const linkSamples = {
       "北向きのベランダで一年を通してハーブと葉物野菜を育て続けるために見直した、土の配合と水やりの頻度と冬の覆いのかけ方",
     description: "長い題名が2行で切れることを確かめるための見本。",
   },
-  thumbnail: "/samples/link-thumb.svg",
+  thumbnail: withBase("/samples/link-thumb.svg"),
 };
 
 export const profile = {
-  author: { name: "山田 ことり", avatar: "/samples/avatar-1.svg", href: "#group-author-profile" },
+  author: { name: "山田 ことり", avatar: withBase("/samples/avatar-1.svg"), href: "#group-author-profile" },
   bio: "週末の家庭菜園と、朝の文章習慣について書いています。ベランダは北向き、鉢は12個。",
   followers: 1280,
 };

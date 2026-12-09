@@ -1,5 +1,6 @@
 import { EVENT_STATUS_BADGES, EntityHeader, PlaceCard, SourceAttribution, formatEventFee, getEventStatus } from "./components";
 import { formatEventSchedule } from "./components/format";
+import { withBase } from "./routes";
 import { eventSources, findEvent, samplePlaces } from "./sampleEvents";
 import { SiteHeader } from "./SiteHeader";
 import "./App.css";
@@ -14,7 +15,7 @@ export function EventPage({ id, now }: { id: string; now: string }) {
         <main className="app__main app__article">
           <h1 className="app__missing">イベントが見つかりません</h1>
           <p>
-            <a href="/events">イベントの一覧に戻る</a>
+            <a href={withBase("/events")}>イベントの一覧に戻る</a>
           </p>
         </main>
       </div>
@@ -36,8 +37,8 @@ export function EventPage({ id, now }: { id: string; now: string }) {
       <main className="app__main app__article">
         <EntityHeader
           breadcrumbs={[
-            { label: "ホーム", href: "/" },
-            { label: "イベント", href: "/events" },
+            { label: "ホーム", href: withBase("/") },
+            { label: "イベント", href: withBase("/events") },
             { label: event.title },
           ]}
           category={event.category}

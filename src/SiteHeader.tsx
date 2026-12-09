@@ -1,12 +1,13 @@
 import { Button, PenIcon, SearchField } from "./components";
+import { withBase } from "./routes";
 
 export function SiteHeader() {
   return (
     <header className="app__header">
-      <a className="app__logo" href="/">
+      <a className="app__logo" href={withBase("/")}>
         Blog UI
       </a>
-      <a className="app__nav" href="/events">
+      <a className="app__nav" href={withBase("/events")}>
         イベント
       </a>
       <SearchField size="sm" label="記事を検索" placeholder="キーワードで検索" />

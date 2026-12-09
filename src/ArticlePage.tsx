@@ -13,6 +13,7 @@ import {
   type MenuItem,
   type TocItem,
 } from "./components";
+import { withBase } from "./routes";
 import { authorBios, findArticle } from "./sampleArticles";
 import { SiteHeader } from "./SiteHeader";
 import "./App.css";
@@ -103,7 +104,7 @@ export function ArticlePage({ id }: { id: string }) {
         <main className="app__main app__article">
           <h1 className="app__missing">記事が見つかりません</h1>
           <p>
-            <a href="/">ホームに戻る</a>
+            <a href={withBase("/")}>ホームに戻る</a>
           </p>
         </main>
       </div>
@@ -125,7 +126,7 @@ export function ArticlePage({ id }: { id: string }) {
     <div className="app">
       <SiteHeader />
       <main className="app__main app__article">
-        <Breadcrumb items={[{ label: "ホーム", href: "/" }, { label: article.title }]} />
+        <Breadcrumb items={[{ label: "ホーム", href: withBase("/") }, { label: article.title }]} />
         <ArticleHeader
           title={article.title}
           author={article.author}
@@ -151,7 +152,7 @@ export function ArticlePage({ id }: { id: string }) {
           href="https://example.com/"
           title="外部リンクのカードの見本"
           description="example.com は説明用に予約されたドメインです。"
-          thumbnail="/samples/link-thumb.svg"
+          thumbnail={withBase("/samples/link-thumb.svg")}
         />
         <div className="app__tags">
           {tags.map((t) => (

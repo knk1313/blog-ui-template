@@ -1,4 +1,5 @@
 import { ArticleCard, EventCard, Tabs, Tag } from "./components";
+import { withBase } from "./routes";
 import { sampleArticles } from "./sampleArticles";
 import { homeEvents } from "./sampleEvents";
 import { SiteHeader } from "./SiteHeader";
@@ -30,7 +31,7 @@ export function App({ now }: { now: string }) {
         <section className="app__section" aria-labelledby="home-events">
           <div className="app__section-head">
             <h2 id="home-events">地域のイベント</h2>
-            <a href="/events">すべて見る</a>
+            <a href={withBase("/events")}>すべて見る</a>
           </div>
           <div className="app__event-grid">
             {homeEvents(now).map((event) => (
@@ -39,7 +40,7 @@ export function App({ now }: { now: string }) {
           </div>
         </section>
         <p className="app__note">
-          部品の一覧は <a href="/canvas">/canvas</a> で見られます。
+          部品の一覧は <a href={withBase("/canvas")}>/canvas</a> で見られます。
         </p>
       </main>
     </div>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { articlePath, resolveRoute } from "./routes";
+import { articlePath, eventPath, resolveRoute, withBase } from "./routes";
 
 describe("routes", () => {
   it("opens the component canvas at /canvas, with or without a trailing slash", () => {
@@ -36,5 +36,60 @@ describe("routes", () => {
   it("builds the article path that resolveRoute reads back", () => {
     expect(articlePath("a 1")).toBe("/n/a%201");
     expect(resolveRoute(articlePath("記事/1"))).toEqual({ page: "article", id: "記事/1" });
+  });
+});
+
+describe("routes under a base path, as served from GitHub Pages at /<repo>/", () => {
+  const base = "/blog-ui-template/";
+
+  it("reads routes below the base path", () => {
+    expect(resolveRoute("/blog-ui-template/", base)).toEqual({ page: "home" });
+    expect(resolveRoute("/blog-ui-template", base)).toEqual({ page: "home" });
+    expect(resolveRoute("/blog-ui-template/canvas", base)).toEqual({ page: "canvas" });
+    expect(resolveRoute("/blog-ui-template/n/a1/", base)).toEqual({ page: "article", id: "a1" });
+  });
+
+  it("matches the base path regardless of case, as GitHub Pages serves the repository path in any case", () => {
+    expect(resolveRoute("/Blog-UI-Template/n/a1", base)).toEqual({ page: "article", id: "a1" });
+    expect(resolveRoute("/blog-ui-template/canvas", "/Blog-UI-Template/")).toEqual({ page: "canvas" });
+  });
+
+  it("shows the home page for a path outside the base path instead of reading it as a route", () => {
+    expect(resolveRoute("/canvas", base)).toEqual({ page: "home" });
+    expect(resolveRoute("/blog-ui-templatex/canvas", base)).toEqual({ page: "home" });
+  });
+
+  it("puts the base path in front of root-relative paths", () => {
+    expect(withBase("/", base)).toBe("/blog-ui-template/");
+    expect(withBase("/canvas", base)).toBe("/blog-ui-template/canvas");
+    expect(withBase("/samples/cover-1.svg", base)).toBe("/blog-ui-template/samples/cover-1.svg");
+  });
+
+  it("leaves fragments, external URLs, protocol-relative URLs, and relative paths as written", () => {
+    for (const href of ["#", "#top", "https://example.com/", "//example.com/", "mailto:a@example.com", "", "samples/a.svg"]) {
+      expect(withBase(href, base), href).toBe(href);
+    }
+  });
+
+  it("reads the event list and event pages below the base path", () => {
+    expect(resolveRoute("/blog-ui-template/events", base)).toEqual({ page: "events" });
+    expect(resolveRoute("/blog-ui-template/events/ev-star/", base)).toEqual({ page: "event", id: "ev-star" });
+  });
+
+  it("builds the event path with the base path so resolveRoute reads it back", () => {
+    expect(eventPath("ev-star", base)).toBe("/blog-ui-template/events/ev-star");
+    expect(resolveRoute(eventPath("催し/1", base), base)).toEqual({ page: "event", id: "催し/1" });
+    expect(eventPath("ev-star")).toBe("/events/ev-star");
+  });
+
+  it("builds the article path with the base path so resolveRoute reads it back", () => {
+    expect(articlePath("a1", base)).toBe("/blog-ui-template/n/a1");
+    expect(resolveRoute(articlePath("記事/1", base), base)).toEqual({ page: "article", id: "記事/1" });
+  });
+
+  it("uses Vite's BASE_URL by default, which is / in development and tests", () => {
+    expect(import.meta.env.BASE_URL).toBe("/");
+    expect(withBase("/canvas")).toBe("/canvas");
+    expect(articlePath("a1")).toBe("/n/a1");
   });
 });

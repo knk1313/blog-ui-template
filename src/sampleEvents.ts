@@ -1,5 +1,6 @@
 import { getEventStatus, valuesOf, type EventSummary, type FilterGroup, type PlaceSummary, type Source } from "./components";
 import { endOfTokyoDay, parseInstant, startOfTokyoDay, type EventSchedule } from "./components/format";
+import { eventPath, withBase } from "./routes";
 
 export const EVENTS_PAGE_SIZE = 6;
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -48,7 +49,7 @@ export const samplePlaces: Record<string, PlaceSummary> = {
   observatory: {
     id: "observatory",
     name: "みなみ市民天文台",
-    href: "/events",
+    href: withBase("/events"),
     category: "公共施設",
     municipality: "みなみ市",
     area: "星見台",
@@ -64,7 +65,7 @@ export const samplePlaces: Record<string, PlaceSummary> = {
   plaza: {
     id: "plaza",
     name: "駅前ひろば",
-    href: "/events",
+    href: withBase("/events"),
     category: "公園・スポット",
     municipality: "みなみ市",
     area: "中央",
@@ -80,7 +81,7 @@ export const samplePlaces: Record<string, PlaceSummary> = {
   library: {
     id: "library",
     name: "みなみ市立図書館",
-    href: "/events",
+    href: withBase("/events"),
     category: "公共施設",
     municipality: "みなみ市",
     area: "中央",
@@ -101,7 +102,7 @@ function event(
   data: Omit<SampleEvent, "id" | "href" | "category" | "checkedAt"> & { checkedAt?: string | null },
 ): SampleEvent {
   const category = EVENT_CATEGORIES.find((c) => c.value === data.categoryId)?.label ?? null;
-  return { id, href: `/events/${id}`, category, checkedAt: "2026-12-08T10:00:00+09:00", ...data };
+  return { id, href: eventPath(id), category, checkedAt: "2026-12-08T10:00:00+09:00", ...data };
 }
 
 export const sampleEvents: SampleEvent[] = [

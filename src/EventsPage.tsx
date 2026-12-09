@@ -1,4 +1,5 @@
 import { EventCard, FilterPanel, Pagination, SortSelect, SourceAttribution, hiddenFieldsFrom } from "./components";
+import { withBase } from "./routes";
 import { EVENT_SORTS, eventFilterGroups, eventSources, eventsQuery } from "./sampleEvents";
 import { SiteHeader } from "./SiteHeader";
 import "./App.css";
@@ -6,6 +7,7 @@ import "./App.css";
 const FILTER_NAMES = ["date", "category", "fee"];
 
 export function EventsPage({ search, now }: { search: string; now: string }) {
+  const listPath = withBase("/events");
   const params = new URLSearchParams(search);
   const result = eventsQuery(params, now);
   const values = Object.fromEntries([...new Set(params.keys())].map((k) => [k, params.getAll(k)]));
@@ -14,7 +16,7 @@ export function EventsPage({ search, now }: { search: string; now: string }) {
     next.delete("page");
     if (page > 1) next.set("page", String(page));
     const query = next.toString();
-    return query ? `/events?${query}` : "/events";
+    return query ? `${listPath}?${query}` : listPath;
   };
 
   return (
@@ -26,8 +28,8 @@ export function EventsPage({ search, now }: { search: string; now: string }) {
           <FilterPanel
             groups={eventFilterGroups(result.categoryCounts)}
             values={values}
-            action="/events"
-            clearHref="/events"
+            action={listPath}
+            clearHref={listPath}
             hiddenFields={hiddenFieldsFrom(params, [...FILTER_NAMES, "page"])}
           />
           <div className="app__events-main">
@@ -36,13 +38,13 @@ export function EventsPage({ search, now }: { search: string; now: string }) {
               <SortSelect
                 options={EVENT_SORTS}
                 value={params.get("sort")}
-                action="/events"
+                action={listPath}
                 hiddenFields={hiddenFieldsFrom(params, ["sort", "page"])}
               />
             </div>
             {result.items.length === 0 ? (
               <p className="app__empty">
-                条件に合うイベントはありません。<a href="/events">条件をクリア</a>して探し直せます。
+                条件に合うイベントはありません。<a href={listPath}>条件をクリア</a>して探し直せます。
               </p>
             ) : (
               <div className="app__event-grid">
