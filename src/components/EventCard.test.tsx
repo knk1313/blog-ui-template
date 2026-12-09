@@ -1,6 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { EVENT_STATUSES, EventCard, getEventStatus, type EventSummary } from ".";
+import css from "./EventCard.css?raw";
 import { formatDateTime, formatEventSchedule } from "./format";
 
 const html = (node: React.ReactElement) => renderToStaticMarkup(node);
@@ -174,7 +175,7 @@ describe("EventCard", () => {
     expect(html(<EventCard event={{ ...event, municipality: undefined }} now={NOW} />)).toContain(">市民天文台<");
   });
 
-  it("leaves out the category and the audiences when the data has none", () => {
+  it("leaves out the category and the audience list when the data has none", () => {
     const markup = html(<EventCard event={{ ...event, category: null, audiences: [] }} now={NOW} />);
     expect(markup).not.toContain("bu-event__category");
     expect(markup).not.toContain("bu-event__audiences");
@@ -195,5 +196,45 @@ describe("EventCard", () => {
 
   it("renders the title at the requested heading level, h3 by default", () => {
     expect(html(<EventCard event={event} headingLevel={2} />)).toContain('<h2 class="bu-event__title">');
+  });
+});
+
+describe("EventCard keeps the same size whatever the content", () => {
+  const rule = (selector: string) => {
+    const start = css.indexOf(`${selector} {`);
+    return start < 0 ? "" : css.slice(start, css.indexOf("}", start));
+  };
+  const sparse = { ...event, schedule: null, venue: null, municipality: null, category: null, fee: null, audiences: [] };
+
+  it("renders the same rows for a sparse event as for a full one in each layout", () => {
+    const rows = (markup: string) => markup.match(/class="bu-event__(top|title|meta|row|audience-slot|footer)"/g);
+    for (const layout of ["list", "compact"] as const) {
+      expect(rows(html(<EventCard event={sparse} layout={layout} />)), layout).toEqual(
+        rows(html(<EventCard event={event} layout={layout} now="2026-12-09T12:00:00+09:00" />)),
+      );
+    }
+  });
+
+  it("reserves the audience row in the list layout even when there are no audiences", () => {
+    expect(html(<EventCard event={sparse} />)).toContain('<div class="bu-event__audience-slot"></div>');
+    expect(rule(".bu-event__audience-slot")).toContain("height: 24px");
+    expect(rule(".bu-event__audiences")).toContain("flex-wrap: nowrap");
+  });
+
+  it("reserves two lines for the title and clamps longer titles to two", () => {
+    expect(rule(".bu-event__title")).toContain("min-height: calc(1.5em * 2)");
+    expect(rule(".bu-event__title")).toContain("-webkit-line-clamp: 2");
+  });
+
+  it("keeps each meta line to one line and cuts the rest with an ellipsis, leaving the full text in the markup", () => {
+    const dd = rule(".bu-event__row dd");
+    expect(dd).toContain("white-space: nowrap");
+    expect(dd).toContain("text-overflow: ellipsis");
+    expect(html(<EventCard event={{ ...event, venue: "とても長い会場の名前".repeat(5) }} />)).toContain("とても長い会場の名前".repeat(5));
+  });
+
+  it("stretches to the height of its grid row and pins the footer to the bottom, so cards side by side line up", () => {
+    expect(rule(".bu-event")).toContain("height: 100%");
+    expect(rule(".bu-event__footer")).toContain("margin-top: auto");
   });
 });
