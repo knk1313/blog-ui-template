@@ -16,7 +16,7 @@ describe("sample articles", () => {
 
 describe("home page", () => {
   it("links each card title to the article page", () => {
-    const markup = renderToStaticMarkup(<App />);
+    const markup = renderToStaticMarkup(<App now="2026-12-09T12:00:00+09:00" />);
     for (const article of sampleArticles) expect(markup).toContain(`<a href="/n/${article.id}">`);
   });
 });

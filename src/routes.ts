@@ -1,4 +1,9 @@
-export type Route = { page: "home" } | { page: "canvas" } | { page: "article"; id: string };
+export type Route =
+  | { page: "home" }
+  | { page: "canvas" }
+  | { page: "article"; id: string }
+  | { page: "events" }
+  | { page: "event"; id: string };
 
 export function withBase(path: string, base: string = import.meta.env.BASE_URL): string {
   if (!path.startsWith("/") || path.startsWith("//")) return path;
@@ -15,13 +20,18 @@ export function resolveRoute(pathname: string, base: string = import.meta.env.BA
   if (prefix && head !== prefix && head !== `${prefix}/`) return { page: "home" };
   const path = pathname.slice(prefix.length).replace(/\/+$/, "");
   if (path === "/canvas") return { page: "canvas" };
-  const match = /^\/n\/([^/]+)$/.exec(path);
-  if (match) {
-    try {
-      return { page: "article", id: decodeURIComponent(match[1]) };
-    } catch {
-      return { page: "article", id: match[1] };
-    }
-  }
+  if (path === "/events") return { page: "events" };
+  const article = /^\/n\/([^/]+)$/.exec(path);
+  if (article) return { page: "article", id: decodeId(article[1]) };
+  const event = /^\/events\/([^/]+)$/.exec(path);
+  if (event) return { page: "event", id: decodeId(event[1]) };
   return { page: "home" };
+}
+
+function decodeId(raw: string): string {
+  try {
+    return decodeURIComponent(raw);
+  } catch {
+    return raw;
+  }
 }

@@ -1,4 +1,17 @@
-import type { Article, Author, MenuItem, TabItem, TocItem } from "../components";
+import type {
+  AmenityAvailability,
+  Article,
+  Author,
+  EventStatus,
+  EventSummary,
+  FilterGroup,
+  MenuItem,
+  PlaceSummary,
+  Source,
+  TabItem,
+  TocItem,
+} from "../components";
+import { PLACE_AMENITIES } from "../components";
 import { withBase } from "../routes";
 
 export const authors = {
@@ -148,3 +161,223 @@ export const breadcrumbs = {
     { label: "ベランダで一年中ハーブを育てる" },
   ],
 };
+
+export const LOCAL_NOW = "2026-12-09T12:00:00+09:00";
+
+const baseEvent: EventSummary = {
+  id: "ev-1",
+  title: "冬の星空観察会 〜ふたご座流星群を見よう〜",
+  href: "/events/ev-1",
+  schedule: { kind: "timed", start: "2026-12-12T18:00:00+09:00", end: "2026-12-12T20:00:00+09:00" },
+  venue: "みなみ市民天文台",
+  municipality: "浜松市",
+  category: "自然・科学",
+  fee: { kind: "paid", amount: 500, note: "中学生以下無料" },
+  audiences: ["小学生以上", "親子"],
+  status: "scheduled",
+};
+
+export const events = {
+  base: baseEvent,
+  ongoing: { ...baseEvent, schedule: { kind: "period", start: "2026-12-01", end: "2026-12-25" } },
+  ended: { ...baseEvent, schedule: { kind: "allDay", date: "2026-12-06" } },
+  cancelled: { ...baseEvent, status: "cancelled" },
+  rescheduled: { ...baseEvent, status: "rescheduled" },
+  unknown: { ...baseEvent, schedule: null },
+  allDay: { ...baseEvent, schedule: { kind: "allDay", date: "2026-12-13" } },
+  period: { ...baseEvent, schedule: { kind: "period", start: "2026-12-26", end: "2027-01-05" } },
+  free: { ...baseEvent, fee: { kind: "free" } },
+  paidUnknown: { ...baseEvent, fee: { kind: "paid", amount: null } },
+  feeUnknown: { ...baseEvent, fee: null },
+  sparse: {
+    ...baseEvent,
+    schedule: null,
+    venue: null,
+    municipality: null,
+    category: null,
+    fee: null,
+    audiences: [],
+  },
+  longTitle: {
+    ...baseEvent,
+    title: "市制20周年記念 みんなでつくる冬のまちなかマルシェとクリスマスイルミネーション点灯式、ならびに地元高校吹奏楽部のミニコンサート",
+  },
+} satisfies Record<string, EventSummary>;
+
+export const eventByStatus: Record<EventStatus, EventSummary> = {
+  upcoming: events.base,
+  ongoing: events.ongoing,
+  ended: events.ended,
+  cancelled: events.cancelled,
+  rescheduled: events.rescheduled,
+  unknown: events.unknown,
+};
+
+const workspace: PlaceSummary = {
+  id: "pl-1",
+  name: "まちなかコワーキング いとま",
+  href: "/places/pl-1",
+  category: "作業場所",
+  municipality: "浜松市",
+  area: "中央区",
+  address: "静岡県浜松市中央区鍛冶町100-1 いとまビル3階",
+  hoursSummary: "平日 9:00〜21:00、土日祝 10:00〜18:00",
+  feeSummary: "1時間 300円、1日 1,200円",
+  amenities: [
+    { key: "wifi", value: "yes" },
+    { key: "power", value: "yes" },
+    { key: "parking", value: "no" },
+    { key: "food", value: "yes" },
+    { key: "privateRoom", value: "unknown" },
+    { key: "free", value: "no" },
+  ],
+};
+
+export function allAmenities(value: AmenityAvailability) {
+  return PLACE_AMENITIES.map((key) => ({ key, value }));
+}
+
+export const places = {
+  workspace,
+  facility: {
+    id: "pl-2",
+    name: "南部生涯学習センター",
+    href: "/places/pl-2",
+    category: "公共施設",
+    municipality: "浜松市",
+    area: "南区",
+    address: "静岡県浜松市南区江之島町600",
+    hoursSummary: "9:00〜22:00（第3月曜休館）",
+    feeSummary: "会議室は有料（1時間 400円〜）",
+    amenities: [
+      { key: "wifi", value: "yes" },
+      { key: "parking", value: "yes" },
+      { key: "food", value: "no" },
+    ],
+  },
+  park: {
+    id: "pl-3",
+    name: "中田島砂丘",
+    href: "/places/pl-3",
+    category: "公園・スポット",
+    municipality: "浜松市",
+    area: "南区",
+    address: "静岡県浜松市南区中田島町",
+    hoursSummary: "終日開放",
+    feeSummary: "無料",
+    amenities: [
+      { key: "parking", value: "yes" },
+      { key: "free", value: "yes" },
+      { key: "food", value: "unknown" },
+    ],
+  },
+  sparse: {
+    id: "pl-4",
+    name: "名称だけが分かっている場所",
+    href: "/places/pl-4",
+    category: null,
+    municipality: null,
+    area: null,
+    address: null,
+    hoursSummary: null,
+    feeSummary: null,
+    amenities: [{ key: "wifi", value: null }],
+  },
+} satisfies Record<string, PlaceSummary>;
+
+export const entityHeaders = {
+  event: {
+    breadcrumbs: [
+      { label: "ホーム", href: "/" },
+      { label: "イベント", href: "/events" },
+      { label: "浜松市", href: "/events?city=hamamatsu" },
+      { label: baseEvent.title },
+    ],
+    category: baseEvent.category,
+    title: baseEvent.title,
+    municipality: baseEvent.municipality,
+    summary: "ふたご座流星群が見ごろを迎える夜に、天文台の望遠鏡で冬の星座と流星を観察します。雨天・曇天時は館内でプラネタリウムの解説を行います。",
+    officialUrl: "https://example.com/events/star",
+    reservationUrl: "https://example.com/events/star/apply",
+  },
+  place: {
+    breadcrumbs: [
+      { label: "ホーム", href: "/" },
+      { label: "作業場所", href: "/places?category=workspace" },
+      { label: workspace.name },
+    ],
+    category: workspace.category,
+    title: workspace.name,
+    municipality: workspace.municipality,
+    summary: "駅から徒歩5分のコワーキングスペース。一時利用は予約なしで使えます。",
+    officialUrl: "https://example.com/itoma",
+    reservationUrl: null,
+  },
+};
+
+export const attribution = {
+  sources: [
+    {
+      name: "浜松市オープンデータ（イベント情報）",
+      url: "https://example.com/opendata/events.csv",
+      retrievedAt: "2026-12-01T03:00:00+09:00",
+      license: "CC BY 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/4.0/deed.ja",
+    },
+    {
+      name: "OpenStreetMap",
+      url: "https://www.openstreetmap.org/",
+      retrievedAt: "2026-11-20T03:00:00+09:00",
+      license: "© OpenStreetMap contributors",
+      licenseUrl: "https://www.openstreetmap.org/copyright",
+    },
+    { name: "主催者への電話での確認", url: null, retrievedAt: null, license: null },
+  ] satisfies Source[],
+  checkedAt: {
+    fresh: "2026-12-01T10:00:00+09:00",
+    stale: "2026-06-01T10:00:00+09:00",
+    unknown: null,
+  },
+};
+
+export const filterGroups: FilterGroup[] = [
+  {
+    type: "datePreset",
+    name: "date",
+    label: "日にち",
+    anyLabel: "いつでも",
+    options: [
+      { value: "today", label: "今日" },
+      { value: "weekend", label: "今週末" },
+      { value: "month", label: "今月" },
+    ],
+  },
+  {
+    type: "checkbox",
+    name: "category",
+    label: "カテゴリ",
+    options: [
+      { value: "nature", label: "自然・科学", count: 12 },
+      { value: "music", label: "音楽", count: 8 },
+      { value: "food", label: "食・マルシェ", count: 15 },
+      { value: "sports", label: "スポーツ", count: 4 },
+    ],
+  },
+  {
+    type: "radio",
+    name: "fee",
+    label: "料金",
+    options: [
+      { value: "free", label: "無料" },
+      { value: "paid", label: "有料" },
+    ],
+  },
+];
+
+export const filterValues = { date: "weekend", category: ["nature", "food"], fee: "free" };
+
+export const sortOptions = [
+  { value: "date", label: "開催日が近い順" },
+  { value: "new", label: "新着順" },
+  { value: "popular", label: "人気順" },
+];

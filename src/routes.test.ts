@@ -20,8 +20,15 @@ describe("routes", () => {
     expect(resolveRoute("/n/%E8")).toEqual({ page: "article", id: "%E8" });
   });
 
+  it("opens the event list at /events and an event at /events/<id>", () => {
+    expect(resolveRoute("/events")).toEqual({ page: "events" });
+    expect(resolveRoute("/events/")).toEqual({ page: "events" });
+    expect(resolveRoute("/events/ev-star")).toEqual({ page: "event", id: "ev-star" });
+    expect(resolveRoute("/events/%E8")).toEqual({ page: "event", id: "%E8" });
+  });
+
   it("shows the home page for every other path", () => {
-    for (const path of ["/", "", "/n", "/n/", "/n/a1/extra", "/canvasx", "/about"]) {
+    for (const path of ["/", "", "/n", "/n/", "/n/a1/extra", "/canvasx", "/about", "/events/a/b", "/eventsx"]) {
       expect(resolveRoute(path), path).toEqual({ page: "home" });
     }
   });
