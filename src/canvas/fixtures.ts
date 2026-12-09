@@ -1,4 +1,15 @@
-import type { Article, Author, EventStatus, EventSummary, MenuItem, TabItem, TocItem } from "../components";
+import type {
+  AmenityAvailability,
+  Article,
+  Author,
+  EventStatus,
+  EventSummary,
+  MenuItem,
+  PlaceSummary,
+  TabItem,
+  TocItem,
+} from "../components";
+import { PLACE_AMENITIES } from "../components";
 
 export const authors = {
   withAvatar: { name: "山田 ことり", avatar: "/samples/avatar-1.svg" },
@@ -198,3 +209,75 @@ export const eventByStatus: Record<EventStatus, EventSummary> = {
   rescheduled: events.rescheduled,
   unknown: events.unknown,
 };
+
+const workspace: PlaceSummary = {
+  id: "pl-1",
+  name: "まちなかコワーキング いとま",
+  href: "/places/pl-1",
+  category: "作業場所",
+  municipality: "浜松市",
+  area: "中央区",
+  address: "静岡県浜松市中央区鍛冶町100-1 いとまビル3階",
+  hoursSummary: "平日 9:00〜21:00、土日祝 10:00〜18:00",
+  feeSummary: "1時間 300円、1日 1,200円",
+  amenities: [
+    { key: "wifi", value: "yes" },
+    { key: "power", value: "yes" },
+    { key: "parking", value: "no" },
+    { key: "food", value: "yes" },
+    { key: "privateRoom", value: "unknown" },
+    { key: "free", value: "no" },
+  ],
+};
+
+export function allAmenities(value: AmenityAvailability) {
+  return PLACE_AMENITIES.map((key) => ({ key, value }));
+}
+
+export const places = {
+  workspace,
+  facility: {
+    id: "pl-2",
+    name: "南部生涯学習センター",
+    href: "/places/pl-2",
+    category: "公共施設",
+    municipality: "浜松市",
+    area: "南区",
+    address: "静岡県浜松市南区江之島町600",
+    hoursSummary: "9:00〜22:00（第3月曜休館）",
+    feeSummary: "会議室は有料（1時間 400円〜）",
+    amenities: [
+      { key: "wifi", value: "yes" },
+      { key: "parking", value: "yes" },
+      { key: "food", value: "no" },
+    ],
+  },
+  park: {
+    id: "pl-3",
+    name: "中田島砂丘",
+    href: "/places/pl-3",
+    category: "公園・スポット",
+    municipality: "浜松市",
+    area: "南区",
+    address: "静岡県浜松市南区中田島町",
+    hoursSummary: "終日開放",
+    feeSummary: "無料",
+    amenities: [
+      { key: "parking", value: "yes" },
+      { key: "free", value: "yes" },
+      { key: "food", value: "unknown" },
+    ],
+  },
+  sparse: {
+    id: "pl-4",
+    name: "名称だけが分かっている場所",
+    href: "/places/pl-4",
+    category: null,
+    municipality: null,
+    area: null,
+    address: null,
+    hoursSummary: null,
+    feeSummary: null,
+    amenities: [{ key: "wifi", value: null }],
+  },
+} satisfies Record<string, PlaceSummary>;

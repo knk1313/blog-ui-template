@@ -11,6 +11,7 @@ import {
   ICON_BUTTON_VARIANTS,
   LIKE_BUTTON_SIZES,
   MENU_PLACEMENTS,
+  PLACE_CARD_LAYOUTS,
   PROSE_SIZES,
   SEARCH_FIELD_SIZES,
   STATUS_BADGE_TONES,
@@ -35,6 +36,7 @@ export const VARIANTS: Record<string, Record<string, readonly string[]>> = {
   "article-actions": { variant: ARTICLE_ACTIONS_VARIANTS },
   "status-badge": { tone: STATUS_BADGE_TONES },
   "event-card": { layout: EVENT_CARD_LAYOUTS },
+  "place-card": { layout: PLACE_CARD_LAYOUTS },
 };
 
 export const OMITTED: ReadonlyArray<{ group: string; what: string; why: string }> = [
@@ -79,9 +81,14 @@ export const OMITTED: ReadonlyArray<{ group: string; what: string; why: string }
     why: "部品が色分けの機能を持たないため。",
   },
   {
-    group: "event-card",
+    group: "event-card / place-card",
     what: "headingLevel（2 / 3 / 4）",
     why: "見出しの階層だけが変わり、見た目は同じため。",
+  },
+  {
+    group: "place-card",
+    what: "設備ごとの「ある」「ない」「不明」の組み合わせ",
+    why: "設備の数（6）と状態の数（3）の組み合わせは見た目の情報が増えないため。状態ごとに6つの設備をそろえた行で読み取れる。",
   },
   {
     group: "article-page",

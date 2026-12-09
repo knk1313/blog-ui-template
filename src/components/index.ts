@@ -12,6 +12,7 @@ export * from "./EventCard";
 export * from "./icons";
 export * from "./LikeButton";
 export * from "./LinkCard";
+export * from "./PlaceCard";
 export * from "./Menu";
 export * from "./Prose";
 export * from "./SearchField";

@@ -162,3 +162,55 @@ export function YenIcon(props: IconProps) {
     </Icon>
   );
 }
+
+export function ClockIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <circle cx="12" cy="12" r="8" />
+      <path d="M12 7.5V12l3 2" />
+    </Icon>
+  );
+}
+
+export function WifiIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M3.5 9.5a12 12 0 0 1 17 0M6.5 12.5a7.8 7.8 0 0 1 11 0M9.5 15.5a3.5 3.5 0 0 1 5 0" />
+      <circle cx="12" cy="18.5" r="1" fill="currentColor" stroke="none" />
+    </Icon>
+  );
+}
+
+export function PlugIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M9 3.5v4M15 3.5v4M6.5 7.5h11v3a5.5 5.5 0 0 1-11 0v-3ZM12 16v4.5" />
+    </Icon>
+  );
+}
+
+export function ParkingIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="4" y="4" width="16" height="16" rx="3" />
+      <path d="M10 16.5v-9h3a2.75 2.75 0 0 1 0 5.5h-3" />
+    </Icon>
+  );
+}
+
+export function CupIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V9ZM16 10.5h1.5a2.5 2.5 0 0 1 0 5H16M8.5 3.5v2.5M12 3.5v2.5" />
+    </Icon>
+  );
+}
+
+export function DoorIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M6 20.5V4.5a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v16M4 20.5h16" />
+      <circle cx="14.5" cy="12.5" r="0.9" fill="currentColor" stroke="none" />
+    </Icon>
+  );
+}
