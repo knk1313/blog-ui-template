@@ -14,11 +14,11 @@
 }
 .bu-like--sm {
   height: 28px;
-  font-size: 12px;
+  font-size: var(--text-xs);
 }
 .bu-like--md {
   height: 36px;
-  font-size: 14px;
+  font-size: var(--text-sm);
 }
 .bu-like:hover:not(:disabled) {
   background: var(--color-surface-muted);

@@ -1,7 +1,24 @@
 :root {
   color-scheme: light;
-  --font-sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", system-ui, sans-serif;
-  --font-serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  --font-sans: "Helvetica Neue", "Hiragino Sans", "Hiragino Kaku Gothic ProN", Arial, "Noto Sans JP", Meiryo, sans-serif;
+  --font-serif: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho", YuMincho, "Noto Serif JP", serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.75rem;
+  --text-title: 2rem;
+
+  --font-weight-normal: 400;
+  --font-weight-bold: 700;
+
+  --leading-none: 1;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.8;
+  --leading-loose: 2;
 
   --color-bg: #faf8f5;
   --color-surface: #ffffff;
@@ -69,6 +86,8 @@
 body {
   margin: 0;
   font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
   background: var(--color-bg);
   color: var(--color-text);
   -webkit-font-smoothing: antialiased;
