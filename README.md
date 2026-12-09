@@ -4,6 +4,10 @@
 
 パッケージとしては配布していない。このリポジトリを複製し、テンプレートとして手を加えて使う。
 
+公開中の見本は<https://knk1313.github.io/blog-ui-template/>で開ける。部品の一覧は<https://knk1313.github.io/blog-ui-template/canvas>、イベントの一覧は<https://knk1313.github.io/blog-ui-template/events>にある。
+
+![部品で組んだホーム画面。記事のカードと地域のイベントのカードが並ぶ](docs/images/home.png)
+
 ## 始め方
 
 Node.js 26.13.1で動作を確かめた。依存を入れて開発サーバーを起動する。
