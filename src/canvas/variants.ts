@@ -7,6 +7,7 @@ import {
   BUTTON_SIZES,
   BUTTON_VARIANTS,
   BYLINE_SIZES,
+  DATA_TABLE_LAYOUTS,
   DIALOG_PLACEMENTS,
   DIALOG_SIZES,
   EVENT_CARD_LAYOUTS,
@@ -48,6 +49,7 @@ export const VARIANTS: Record<string, Record<string, readonly string[]>> = {
   "provenance-badge": { source: PROVENANCES },
   alert: { tone: ALERT_TONES },
   "admin-nav": { layout: ADMIN_NAV_LAYOUTS },
+  "data-table": { layout: DATA_TABLE_LAYOUTS },
 };
 
 export const OMITTED: ReadonlyArray<{ group: string; what: string; why: string }> = [

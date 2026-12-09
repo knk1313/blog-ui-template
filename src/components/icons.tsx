@@ -286,3 +286,12 @@ export function InfoIcon(props: IconProps) {
     </Icon>
   );
 }
+
+export function SortIcon({ direction, ...props }: IconProps & { direction?: "asc" | "desc" }) {
+  return (
+    <Icon {...props}>
+      <path d="m8 9 4-4 4 4" opacity={direction === "desc" ? 0.3 : 1} />
+      <path d="m8 15 4 4 4-4" opacity={direction === "asc" ? 0.3 : 1} />
+    </Icon>
+  );
+}

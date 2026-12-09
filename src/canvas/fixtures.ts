@@ -391,3 +391,18 @@ export const adminNavItems: AdminNavItem[] = [
   { id: "history", label: "変更の履歴", href: "/settings/history" },
   { id: "settings", label: "設定", href: "/settings/preferences" },
 ];
+
+export interface AdminPlaceRow {
+  id: string;
+  name: string;
+  category: string;
+  municipality: string;
+  status: string;
+  updatedAt: string;
+}
+
+export const adminPlaceRows: AdminPlaceRow[] = [
+  { id: "pl-1", name: "まちなかコワーキング いとま", category: "作業場所", municipality: "浜松市", status: "公開中", updatedAt: "2026/12/8" },
+  { id: "pl-2", name: "南部生涯学習センター", category: "公共施設", municipality: "浜松市", status: "確認待ち", updatedAt: "2026/12/7" },
+  { id: "pl-3", name: "中田島砂丘", category: "公園・スポット", municipality: "浜松市", status: "公開中", updatedAt: "2026/11/30" },
+];

@@ -9,6 +9,7 @@ export * from "./Avatar";
 export * from "./Breadcrumb";
 export * from "./Button";
 export * from "./CodeBlock";
+export * from "./DataTable";
 export * from "./Dialog";
 export * from "./EntityHeader";
 export * from "./EventCard";

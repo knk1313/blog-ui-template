@@ -11,6 +11,9 @@ import {
   AuthorProfileCard,
   Breadcrumb,
   CodeBlock,
+  DATA_TABLE_LAYOUTS,
+  DataTable,
+  type DataTableColumn,
   LinkCard,
   PROSE_SIZES,
   PROVENANCES,
@@ -83,6 +86,8 @@ import {
   feedTabs,
   LOCAL_NOW,
   adminNavItems,
+  adminPlaceRows,
+  type AdminPlaceRow,
   allAmenities,
   attribution,
   filterGroups,
@@ -129,6 +134,16 @@ const menuItems = articleMenuItems({
 });
 
 const pageHref = (page: number) => (page === 1 ? "/events" : `/events?page=${page}`);
+
+const placeColumns: DataTableColumn<AdminPlaceRow>[] = [
+  { key: "name", header: "名称", cell: (r) => r.name, sortKey: "name", width: "38%" },
+  { key: "category", header: "種類", cell: (r) => r.category },
+  { key: "municipality", header: "市町村", cell: (r) => r.municipality },
+  { key: "status", header: "状態", cell: (r) => r.status },
+  { key: "updatedAt", header: "更新日", cell: (r) => r.updatedAt, sortKey: "updated", align: "end" },
+];
+const placeSortHref = (key: string, direction: "asc" | "desc") => `/settings/places?sort=${key}&dir=${direction}`;
+const placeRowHref = (row: AdminPlaceRow) => `/settings/places/${row.id}`;
 
 const BUTTON_TEXT = "続ける";
 const TAG_TEXT = "デザイン";
@@ -1057,6 +1072,72 @@ export const GROUPS: readonly CanvasGroup[] = [
           { label: "current なし", render: () => <div style={{ width: 240 }}><AdminNav layout="vertical" items={adminNavItems} /></div> },
         ],
         260,
+      ),
+    ],
+  },
+  {
+    id: "data-table",
+    title: "DataTable",
+    comparisons: [
+      compare(
+        "layout",
+        "レイアウト（layout、sort=updated desc）",
+        "layout",
+        DATA_TABLE_LAYOUTS,
+        (layout) => (
+          <div style={{ width: "100%" }}>
+            <DataTable
+              layout={layout}
+              caption="施設の一覧"
+              columns={placeColumns}
+              rows={adminPlaceRows}
+              rowKey={(r) => r.id}
+              rowHref={placeRowHref}
+              sort={{ key: "updated", direction: "desc" }}
+              sortHref={placeSortHref}
+            />
+          </div>
+        ),
+        860,
+      ),
+      examples(
+        "state",
+        "状態（layout=table）",
+        [
+          {
+            label: "名称で昇順",
+            render: () => (
+              <div style={{ width: "100%" }}>
+                <DataTable
+                  layout="table"
+                  caption="施設の一覧"
+                  columns={placeColumns}
+                  rows={adminPlaceRows}
+                  rowKey={(r) => r.id}
+                  sort={{ key: "name", direction: "asc" }}
+                  sortHref={placeSortHref}
+                />
+              </div>
+            ),
+          },
+          {
+            label: "行がない",
+            render: () => (
+              <div style={{ width: "100%" }}>
+                <DataTable
+                  layout="table"
+                  caption="施設の一覧"
+                  columns={placeColumns}
+                  rows={[]}
+                  rowKey={(r) => r.id}
+                  sortHref={placeSortHref}
+                  empty="条件に合う施設はありません。"
+                />
+              </div>
+            ),
+          },
+        ],
+        860,
       ),
     ],
   },

@@ -9,7 +9,7 @@ export const COLUMNS: readonly (readonly string[])[] = [
   ["status-badge", "event-card", "place-card", "entity-header"],
   ["source-attribution", "filter-panel", "sort-select", "pagination"],
   ["local-pages"],
-  ["provenance-badge", "alert", "admin-nav"],
+  ["provenance-badge", "alert", "admin-nav", "data-table"],
 ];
 
 export const GROUP_HASH_PREFIX = "#group-";
