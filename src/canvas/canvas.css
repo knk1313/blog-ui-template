@@ -171,3 +171,18 @@ html.cv-page body {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+.cv-article-page {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  cursor: auto;
+}
+.cv-article-page__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

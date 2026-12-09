@@ -1,6 +1,17 @@
 import type { ReactNode } from "react";
 import {
+  ARTICLE_ACTIONS_VARIANTS,
   ARTICLE_CARD_LAYOUTS,
+  ArticleActions,
+  ArticleHeader,
+  AuthorProfileCard,
+  Breadcrumb,
+  CodeBlock,
+  LinkCard,
+  PROSE_SIZES,
+  Prose,
+  RssIcon,
+  TableOfContents,
   AVATAR_SIZES,
   ArticleCard,
   AuthorByline,
@@ -32,10 +43,17 @@ import {
   Tag,
   TrashIcon,
 } from "../components";
-import { DialogDemo, TagToggleDemo } from "./demos";
+import { ArticlePageDemo, DialogDemo, TagToggleDemo } from "./demos";
 import {
   PUBLISHED_AT,
+  articleHeading,
   articleMenuItems,
+  breadcrumbs,
+  codeSample,
+  linkSamples,
+  longLineCode,
+  profile,
+  tocItems,
   articles,
   authors,
   feedTabs,
@@ -80,6 +98,22 @@ const TAG_TEXT = "デザイン";
 const LIKES = 128;
 const SEARCH_LABEL = "記事を検索";
 const SEARCH_PLACEHOLDER = "キーワードで検索";
+const copyWithoutClipboard = () => Promise.resolve();
+const copyThatFails = () => Promise.reject(new Error("clipboard unavailable"));
+const proseSample = (
+  <>
+    <h2>見出し2</h2>
+    <p>
+      本文の段落。<strong>強調</strong>と<a href="#group-link-card">リンク</a>、<code>inline code</code>を含む。
+    </p>
+    <h3>見出し3</h3>
+    <ul>
+      <li>箇条書きの1つめ</li>
+      <li>箇条書きの2つめ</li>
+    </ul>
+    <blockquote>引用の段落。</blockquote>
+  </>
+);
 
 export const GROUPS: readonly CanvasGroup[] = [
   {
@@ -346,5 +380,241 @@ export const GROUPS: readonly CanvasGroup[] = [
         },
       ]),
     ],
+  },
+  {
+    id: "article-header",
+    title: "ArticleHeader",
+    comparisons: [
+      examples(
+        "content",
+        "中身",
+        [
+          {
+            label: "タイトルと著者",
+            render: () => <ArticleHeader title={articleHeading.title} author={profile.author} publishedAt={PUBLISHED_AT} />,
+          },
+          {
+            label: "cover あり",
+            render: () => (
+              <ArticleHeader
+                title={articleHeading.title}
+                author={profile.author}
+                publishedAt={PUBLISHED_AT}
+                cover={articleHeading.cover}
+              />
+            ),
+          },
+          {
+            label: "lead あり",
+            render: () => (
+              <ArticleHeader
+                title={articleHeading.title}
+                author={profile.author}
+                publishedAt={PUBLISHED_AT}
+                lead={articleHeading.lead}
+              />
+            ),
+          },
+          {
+            label: "action あり",
+            render: () => (
+              <ArticleHeader
+                title={articleHeading.title}
+                author={profile.author}
+                publishedAt={PUBLISHED_AT}
+                action={
+                  <Button variant="secondary" size="sm">
+                    フォロー
+                  </Button>
+                }
+              />
+            ),
+          },
+        ],
+        400,
+      ),
+    ],
+  },
+  {
+    id: "breadcrumb",
+    title: "Breadcrumb",
+    comparisons: [
+      examples(
+        "content",
+        "階層の深さ",
+        [
+          { label: "2階層", render: () => <Breadcrumb items={breadcrumbs.short} /> },
+          { label: "4階層", render: () => <Breadcrumb items={breadcrumbs.deep} /> },
+        ],
+        400,
+      ),
+    ],
+  },
+  {
+    id: "table-of-contents",
+    title: "TableOfContents",
+    comparisons: [
+      examples(
+        "collapse",
+        "件数と折りたたみ（collapseAfter=8）",
+        [
+          { label: "5件（すべて表示）", render: () => <TableOfContents items={tocItems.slice(0, 5)} /> },
+          { label: "12件（折りたたみ）", render: () => <TableOfContents items={tocItems} /> },
+        ],
+        400,
+      ),
+      examples(
+        "numbered",
+        "番号（numbered）",
+        [
+          { label: "numbered=true", render: () => <TableOfContents items={tocItems.slice(0, 5)} /> },
+          { label: "numbered=false", render: () => <TableOfContents items={tocItems.slice(0, 5)} numbered={false} /> },
+        ],
+        400,
+      ),
+    ],
+  },
+  {
+    id: "prose",
+    title: "Prose",
+    comparisons: [compare("size", "文字の大きさ（size）", "size", PROSE_SIZES, (size) => <Prose size={size}>{proseSample}</Prose>, 400)],
+  },
+  {
+    id: "code-block",
+    title: "CodeBlock",
+    comparisons: [
+      examples(
+        "label",
+        "ラベル",
+        [
+          { label: "language", render: () => <CodeBlock code={codeSample} language="ts" onCopy={copyWithoutClipboard} /> },
+          {
+            label: "filename",
+            render: () => <CodeBlock code={codeSample} language="ts" filename="water.ts" onCopy={copyWithoutClipboard} />,
+          },
+          { label: "なし", render: () => <CodeBlock code={codeSample} onCopy={copyWithoutClipboard} /> },
+        ],
+        260,
+      ),
+      examples(
+        "lines",
+        "行番号（showLineNumbers）",
+        [
+          {
+            label: "showLineNumbers=false",
+            render: () => <CodeBlock code={codeSample} language="ts" onCopy={copyWithoutClipboard} />,
+          },
+          {
+            label: "showLineNumbers=true",
+            render: () => <CodeBlock code={codeSample} language="ts" showLineNumbers onCopy={copyWithoutClipboard} />,
+          },
+        ],
+        400,
+      ),
+      examples(
+        "behaviour",
+        "長い行とコピーの失敗",
+        [
+          {
+            label: "長い行（横スクロール）",
+            render: () => <CodeBlock code={longLineCode} language="bash" onCopy={copyWithoutClipboard} />,
+          },
+          {
+            label: "コピーに失敗する",
+            render: () => <CodeBlock code={codeSample} language="ts" onCopy={copyThatFails} />,
+          },
+        ],
+        400,
+      ),
+    ],
+  },
+  {
+    id: "link-card",
+    title: "LinkCard",
+    comparisons: [
+      examples(
+        "content",
+        "中身",
+        [
+          { label: "サムネイルなし", render: () => <LinkCard {...linkSamples.base} /> },
+          { label: "サムネイルあり", render: () => <LinkCard {...linkSamples.base} thumbnail={linkSamples.thumbnail} /> },
+          {
+            label: "長いタイトル",
+            render: () => <LinkCard {...linkSamples.longTitle} thumbnail={linkSamples.thumbnail} />,
+          },
+        ],
+        400,
+      ),
+    ],
+  },
+  {
+    id: "article-actions",
+    title: "ArticleActions",
+    comparisons: [
+      compare(
+        "variant",
+        "スタイル（variant）",
+        "variant",
+        ARTICLE_ACTIONS_VARIANTS,
+        (variant) => <ArticleActions variant={variant} likes={LIKES} menuItems={menuItems} />,
+        400,
+      ),
+      examples(
+        "state",
+        "状態（variant=plain）",
+        [
+          { label: "未操作", render: () => <ArticleActions likes={LIKES} menuItems={menuItems} /> },
+          { label: "いいね済み", render: () => <ArticleActions likes={LIKES} defaultLiked menuItems={menuItems} /> },
+          { label: "保存済み", render: () => <ArticleActions likes={LIKES} defaultBookmarked menuItems={menuItems} /> },
+          { label: "menuItems なし", render: () => <ArticleActions likes={LIKES} /> },
+        ],
+        400,
+      ),
+    ],
+  },
+  {
+    id: "author-profile",
+    title: "AuthorProfileCard",
+    comparisons: [
+      examples(
+        "content",
+        "中身",
+        [
+          { label: "名前だけ", render: () => <AuthorProfileCard author={profile.author} /> },
+          { label: "bio あり", render: () => <AuthorProfileCard author={profile.author} bio={profile.bio} /> },
+          {
+            label: "followers あり",
+            render: () => <AuthorProfileCard author={profile.author} followers={profile.followers} />,
+          },
+          {
+            label: "links あり",
+            render: () => (
+              <AuthorProfileCard
+                author={profile.author}
+                links={[
+                  { label: "RSS", href: "/u/kotori/rss", icon: <RssIcon size={14} /> },
+                  { label: "ウェブサイト", href: "https://example.com/" },
+                ]}
+              />
+            ),
+          },
+        ],
+        400,
+      ),
+      examples(
+        "following",
+        "フォローの状態",
+        [
+          { label: "following=false", render: () => <AuthorProfileCard author={profile.author} /> },
+          { label: "following=true", render: () => <AuthorProfileCard author={profile.author} defaultFollowing /> },
+        ],
+        400,
+      ),
+    ],
+  },
+  {
+    id: "article-page",
+    title: "記事ページ（組み合わせ）",
+    comparisons: [examples("page", "部品を組んだ記事ページ", [{ label: "記事ページ", render: () => <ArticlePageDemo /> }])],
   },
 ];
