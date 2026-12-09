@@ -33,8 +33,8 @@
 .bu-timeline__item::before {
   content: "";
   position: absolute;
-  top: 14px;
-  bottom: 0;
+  top: 11px;
+  bottom: -11px;
   left: 5px;
   width: 2px;
   background: var(--color-border);
@@ -68,7 +68,7 @@
   background: var(--color-text);
 }
 .bu-timeline__item.is-system .bu-timeline__marker {
-  background: var(--color-surface-muted);
+  background: var(--color-text-muted);
 }
 .bu-timeline__head {
   display: flex;
