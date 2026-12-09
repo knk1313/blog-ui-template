@@ -1,4 +1,4 @@
-import type { Article, Author, MenuItem, TabItem, TocItem } from "../components";
+import type { Article, Author, EventStatus, EventSummary, MenuItem, TabItem, TocItem } from "../components";
 
 export const authors = {
   withAvatar: { name: "山田 ことり", avatar: "/samples/avatar-1.svg" },
@@ -146,4 +146,55 @@ export const breadcrumbs = {
     { label: "家庭菜園", href: "/c/life/garden" },
     { label: "ベランダで一年中ハーブを育てる" },
   ],
+};
+
+export const LOCAL_NOW = "2026-12-09T12:00:00+09:00";
+
+const baseEvent: EventSummary = {
+  id: "ev-1",
+  title: "冬の星空観察会 〜ふたご座流星群を見よう〜",
+  href: "/events/ev-1",
+  schedule: { kind: "timed", start: "2026-12-12T18:00:00+09:00", end: "2026-12-12T20:00:00+09:00" },
+  venue: "みなみ市民天文台",
+  municipality: "浜松市",
+  category: "自然・科学",
+  fee: { kind: "paid", amount: 500, note: "中学生以下無料" },
+  audiences: ["小学生以上", "親子"],
+  status: "scheduled",
+};
+
+export const events = {
+  base: baseEvent,
+  ongoing: { ...baseEvent, schedule: { kind: "period", start: "2026-12-01", end: "2026-12-25" } },
+  ended: { ...baseEvent, schedule: { kind: "allDay", date: "2026-12-06" } },
+  cancelled: { ...baseEvent, status: "cancelled" },
+  rescheduled: { ...baseEvent, status: "rescheduled" },
+  unknown: { ...baseEvent, schedule: null },
+  allDay: { ...baseEvent, schedule: { kind: "allDay", date: "2026-12-13" } },
+  period: { ...baseEvent, schedule: { kind: "period", start: "2026-12-26", end: "2027-01-05" } },
+  free: { ...baseEvent, fee: { kind: "free" } },
+  paidUnknown: { ...baseEvent, fee: { kind: "paid", amount: null } },
+  feeUnknown: { ...baseEvent, fee: null },
+  sparse: {
+    ...baseEvent,
+    schedule: null,
+    venue: null,
+    municipality: null,
+    category: null,
+    fee: null,
+    audiences: [],
+  },
+  longTitle: {
+    ...baseEvent,
+    title: "市制20周年記念 みんなでつくる冬のまちなかマルシェとクリスマスイルミネーション点灯式、ならびに地元高校吹奏楽部のミニコンサート",
+  },
+} satisfies Record<string, EventSummary>;
+
+export const eventByStatus: Record<EventStatus, EventSummary> = {
+  upcoming: events.base,
+  ongoing: events.ongoing,
+  ended: events.ended,
+  cancelled: events.cancelled,
+  rescheduled: events.rescheduled,
+  unknown: events.unknown,
 };

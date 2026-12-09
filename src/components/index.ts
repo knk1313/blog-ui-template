@@ -8,6 +8,7 @@ export * from "./Breadcrumb";
 export * from "./Button";
 export * from "./CodeBlock";
 export * from "./Dialog";
+export * from "./EventCard";
 export * from "./icons";
 export * from "./LikeButton";
 export * from "./LinkCard";

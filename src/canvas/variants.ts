@@ -6,6 +6,7 @@ import {
   BUTTON_VARIANTS,
   BYLINE_SIZES,
   DIALOG_SIZES,
+  EVENT_CARD_LAYOUTS,
   ICON_BUTTON_SIZES,
   ICON_BUTTON_VARIANTS,
   LIKE_BUTTON_SIZES,
@@ -33,6 +34,7 @@ export const VARIANTS: Record<string, Record<string, readonly string[]>> = {
   prose: { size: PROSE_SIZES },
   "article-actions": { variant: ARTICLE_ACTIONS_VARIANTS },
   "status-badge": { tone: STATUS_BADGE_TONES },
+  "event-card": { layout: EVENT_CARD_LAYOUTS },
 };
 
 export const OMITTED: ReadonlyArray<{ group: string; what: string; why: string }> = [
@@ -75,6 +77,11 @@ export const OMITTED: ReadonlyArray<{ group: string; what: string; why: string }
     group: "code-block",
     what: "構文の色分け",
     why: "部品が色分けの機能を持たないため。",
+  },
+  {
+    group: "event-card",
+    what: "headingLevel（2 / 3 / 4）",
+    why: "見出しの階層だけが変わり、見た目は同じため。",
   },
   {
     group: "article-page",

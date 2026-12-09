@@ -2,7 +2,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { SURFACE_ATTR } from "./controller";
 import { DialogDemo } from "./demos";
-import { articleMenuItems, articles, authors } from "./fixtures";
+import { getEventStatus } from "../components";
+import { LOCAL_NOW, articleMenuItems, articles, authors, eventByStatus } from "./fixtures";
 import { GroupView } from "./GroupView";
 import { GROUP_WIDTH } from "./layout";
 import { OMITTED } from "./variants";
@@ -62,6 +63,10 @@ describe("sample data and demos", () => {
       <DialogDemo key="b" title="b" description="d" withFooter />,
     ].map((node) => renderToStaticMarkup(node));
     expect(new Set(triggers).size).toBe(1);
+  });
+
+  it("shows each event status with sample data that really has that status at the fixed time", () => {
+    for (const [status, event] of Object.entries(eventByStatus)) expect(getEventStatus(event, LOCAL_NOW), status).toBe(status);
   });
 
   it("explains every omitted variant", () => {
