@@ -1,4 +1,5 @@
 import {
+  ADMIN_NAV_LAYOUTS,
   ALERT_TONES,
   ARTICLE_ACTIONS_VARIANTS,
   ARTICLE_CARD_LAYOUTS,
@@ -46,6 +47,7 @@ export const VARIANTS: Record<string, Record<string, readonly string[]>> = {
   "filter-panel": { layout: FILTER_PANEL_LAYOUTS },
   "provenance-badge": { source: PROVENANCES },
   alert: { tone: ALERT_TONES },
+  "admin-nav": { layout: ADMIN_NAV_LAYOUTS },
 };
 
 export const OMITTED: ReadonlyArray<{ group: string; what: string; why: string }> = [
@@ -123,6 +125,11 @@ export const OMITTED: ReadonlyArray<{ group: string; what: string; why: string }
     group: "article-page",
     what: "スクロールに追従する操作バー、マガジンへの収録、関連記事、コメント",
     why: "今回の追加の範囲外で、部品として作っていないため。",
+  },
+  {
+    group: "admin-nav / data-table",
+    what: "layout=auto のスマートフォン幅での見た目",
+    why: "auto はブラウザの画面の幅（640px 以下）で切り替わり、キャンバスの拡大や縮小では変わらないため。同じ見た目は、AdminNav は layout=horizontal、DataTable は layout=cards の例で見られる。",
   },
   {
     group: "local-pages",

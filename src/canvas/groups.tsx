@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import {
+  ADMIN_NAV_LAYOUTS,
   ALERT_TONES,
+  AdminNav,
   ARTICLE_ACTIONS_VARIANTS,
   Alert,
   ARTICLE_CARD_LAYOUTS,
@@ -80,6 +82,7 @@ import {
   authors,
   feedTabs,
   LOCAL_NOW,
+  adminNavItems,
   allAmenities,
   attribution,
   filterGroups,
@@ -1026,6 +1029,34 @@ export const GROUPS: readonly CanvasGroup[] = [
           },
         ],
         400,
+      ),
+    ],
+  },
+  {
+    id: "admin-nav",
+    title: "AdminNav",
+    comparisons: [
+      compare(
+        "layout",
+        "レイアウト（layout、current=review）",
+        "layout",
+        ADMIN_NAV_LAYOUTS,
+        (layout) => (
+          <div style={{ width: "100%", maxWidth: layout === "horizontal" ? 360 : 240 }}>
+            <AdminNav layout={layout} items={adminNavItems} current="review" />
+          </div>
+        ),
+        260,
+      ),
+      examples(
+        "current",
+        "今のページ（layout=vertical）",
+        [
+          { label: "current=review", render: () => <div style={{ width: 240 }}><AdminNav layout="vertical" items={adminNavItems} current="review" /></div> },
+          { label: "current=history", render: () => <div style={{ width: 240 }}><AdminNav layout="vertical" items={adminNavItems} current="history" /></div> },
+          { label: "current なし", render: () => <div style={{ width: 240 }}><AdminNav layout="vertical" items={adminNavItems} /></div> },
+        ],
+        260,
       ),
     ],
   },

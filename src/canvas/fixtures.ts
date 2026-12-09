@@ -1,4 +1,5 @@
 import type {
+  AdminNavItem,
   AmenityAvailability,
   Article,
   Author,
@@ -380,4 +381,13 @@ export const sortOptions = [
   { value: "date", label: "開催日が近い順" },
   { value: "new", label: "新着順" },
   { value: "popular", label: "人気順" },
+];
+
+export const adminNavItems: AdminNavItem[] = [
+  { id: "review", label: "確認待ち", href: "/settings/review", count: 42 },
+  { id: "events", label: "イベント", href: "/settings/events", count: 1280 },
+  { id: "places", label: "施設・スポット", href: "/settings/places" },
+  { id: "imports", label: "取り込み", href: "/settings/imports", count: 3 },
+  { id: "history", label: "変更の履歴", href: "/settings/history" },
+  { id: "settings", label: "設定", href: "/settings/preferences" },
 ];
