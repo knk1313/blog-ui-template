@@ -9,6 +9,8 @@ import {
   CodeBlock,
   LinkCard,
   PROSE_SIZES,
+  PROVENANCES,
+  ProvenanceBadge,
   Pagination,
   AMENITY_AVAILABILITIES,
   PLACE_CARD_LAYOUTS,
@@ -985,6 +987,11 @@ export const GROUPS: readonly CanvasGroup[] = [
     id: "article-page",
     title: "記事ページ（組み合わせ）",
     comparisons: [examples("page", "部品を組んだ記事ページ", [{ label: "記事ページ", render: () => <ArticlePageDemo /> }])],
+  },
+  {
+    id: "provenance-badge",
+    title: "ProvenanceBadge",
+    comparisons: [compare("source", "値の出どころ（source）", "source", PROVENANCES, (source) => <ProvenanceBadge source={source} />, 120)],
   },
   {
     id: "local-pages",

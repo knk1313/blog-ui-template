@@ -69,6 +69,7 @@ import { ArticleCard } from "./components";
 | `FilterPanel` | 一覧の絞り込み。`method="get"`のフォームなので、JavaScriptなしでも送信すると条件がURLのクエリになる。スマートフォンでは下から出るシートにする |
 | `SortSelect` | 一覧の並び替え。`method="get"`のフォームで、ほかのクエリパラメーターは隠しフィールドで保つ |
 | `Pagination` | ページ送り。前へ、次へ、ページ番号のリンクを出し、番号が多いと省略記号でまとめる |
+| `ProvenanceBadge` | 値の出どころ（AI、自動、オープンデータ、人、システム）を示す小さなバッジ。AIは点線の枠、人の確定は塗りつぶしで区別する |
 
 部品は1つにつき1つのファイル（例：`src/components/Tag.tsx`）にあり、`IconButton`だけは`Button.tsx`に同居している。各ファイルは、スタイルとサイズの種類を`TAG_SIZES`のような配列で書き出している。キャンバスとテストは、この配列を使って種類の載せ漏れを見つける。
 

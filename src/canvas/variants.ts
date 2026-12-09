@@ -15,6 +15,7 @@ import {
   MENU_PLACEMENTS,
   PLACE_CARD_LAYOUTS,
   PROSE_SIZES,
+  PROVENANCES,
   SEARCH_FIELD_SIZES,
   SOURCE_ATTRIBUTION_VARIANTS,
   STATUS_BADGE_TONES,
@@ -42,6 +43,7 @@ export const VARIANTS: Record<string, Record<string, readonly string[]>> = {
   "place-card": { layout: PLACE_CARD_LAYOUTS },
   "source-attribution": { variant: SOURCE_ATTRIBUTION_VARIANTS },
   "filter-panel": { layout: FILTER_PANEL_LAYOUTS },
+  "provenance-badge": { source: PROVENANCES },
 };
 
 export const OMITTED: ReadonlyArray<{ group: string; what: string; why: string }> = [
