@@ -1,0 +1,133 @@
+# Blog UI Template
+
+ブログの画面を組むためのReactの部品集である。部品の見た目と状態の違いは、`/canvas`のキャンバスで一覧できる。
+
+パッケージとしては配布していない。このリポジトリを複製し、テンプレートとして手を加えて使う。
+
+## 始め方
+
+Node.js 26.13.1で動作を確かめた。依存を入れて開発サーバーを起動する。
+
+```bash
+npm install
+npm run dev
+```
+
+表示されたURL（既定は`http://localhost:5173/`）を開くと、部品で組んだホーム画面が出る。部品の一覧は`http://localhost:5173/canvas`で開く。
+
+テストとビルドのコマンドは[AGENTS.md](AGENTS.md)の「Commands」にまとめてある。
+
+## 部品を使う
+
+部品は`src/components/index.ts`がまとめて書き出している。次の例は、`src/App.tsx`のような`src`直下のファイルで記事カードを1枚表示する。
+
+```tsx
+import { ArticleCard } from "./components";
+
+<ArticleCard
+  layout="horizontal"
+  article={{
+    id: "a1",
+    title: "朝の30分で文章を書く習慣",
+    href: "/n/a1",
+    author: { name: "山田 ことり" },
+    publishedAt: "2026-11-28T09:00:00+09:00",
+    likes: 128,
+  }}
+/>;
+```
+
+| 部品 | 役割 |
+| --- | --- |
+| `Button`、`IconButton` | 操作のボタン。`IconButton`はアイコンだけのボタン |
+| `Tag` | ハッシュタグ。リンク、切り替えボタン、表示だけの3通りで使う |
+| `Avatar` | 書き手の画像。画像がないときは名前の頭文字を出す |
+| `AuthorByline` | 書き手の名前と公開日 |
+| `LikeButton` | いいねのボタンと件数 |
+| `SearchField` | キーワード検索の入力欄 |
+| `ArticleCard` | 記事のカード。縦長、横長、一覧向けの3つのレイアウトがある |
+| `Tabs` | 「おすすめ」「新着」のような記事の並びを切り替えるタブ |
+| `Menu` | 記事の操作のメニュー。`document.body`に表示する |
+| `Dialog` | モーダルのダイアログ。`document.body`に表示する |
+
+部品は1つにつき1つのファイル（例：`src/components/Tag.tsx`）にあり、`IconButton`だけは`Button.tsx`に同居している。各ファイルは、スタイルとサイズの種類を`TAG_SIZES`のような配列で書き出している。キャンバスとテストは、この配列を使って種類の載せ漏れを見つける。
+
+各部品のファイルは、自分のCSSを読み込む。色のCSS変数を決める`src/styles/tokens.css`だけは、`src/main.tsx`が1回読み込む。別の入口から部品を使うときも、`tokens.css`を1回読み込む。
+
+### テーマ
+
+色は`src/styles/tokens.css`のCSS変数で決まる。`<html>`の`data-theme`属性が`dark`ならダークテーマになり、それ以外ならライトテーマになる。`src/theme.ts`の`setTheme`が、この属性を書き換える。
+
+```ts
+import { setTheme } from "./theme";
+
+setTheme("dark");
+```
+
+`Menu`と`Dialog`は`document.body`に表示される。`data-theme`は`<html>`にあるので、これらにもテーマが同じように効く。
+
+## キャンバスで部品を見る
+
+`/canvas`では、部品1つにつき1つの枠（グループ）があり、グループは左右2列に並ぶ。グループの中には、prop（部品に渡す引数）を1つだけ変えた例が並ぶ。例はそのまま操作でき、ボタンを押したり文字を入力したりできる。
+
+| 操作 | 結果 |
+| --- | --- |
+| 空いている場所をドラッグする | 表示を動かす |
+| ホイールを回す | 表示を動かす |
+| Ctrlを押しながらホイールを回す、またはピンチする | 拡大と縮小 |
+| 矢印キー（キャンバスにフォーカスがあるとき） | 表示を動かす |
+| `+`と`-` | 拡大と縮小 |
+| Shift+1 | 全体を表示する |
+| Shift+0 | 位置を元に戻す |
+
+右下のボタンでも、拡大、縮小、全体の表示、位置の初期化、テーマの切り替えができる。表示の位置と倍率はブラウザの`localStorage`に保存され、再読み込みしても残る。
+
+例の中のリンクを押しても、ページは移動しない。`#group-<グループのID>`の形のリンクだけは、そのIDのグループへ表示を動かす。
+
+### キャンバスに部品を足す
+
+部品のファイルを`src/components`に作り、`src/components/index.ts`から書き出してあるものとする。
+
+1. 部品のファイルで、種類の配列（例：`TAG_SIZES`）を書き出す
+2. `src/canvas/groups.tsx`の`GROUPS`に、部品のグループを足す。グループの`id`がグループのIDになる
+3. `src/canvas/variants.ts`の`VARIANTS`に、グループのIDと種類の配列を足す。載せない種類は、同じファイルの`OMITTED`に理由を添えて書く
+4. `src/canvas/layout.ts`の`COLUMNS`にある2つの列（左と右）のどちらかに、グループのIDを足す
+5. `npm test`を実行する。書き出した種類が1つ残らずキャンバスに載っていない場合や、グループがどの列にもない場合は失敗する
+
+## 技術スタック
+
+| 用途 | 使うもの |
+| --- | --- |
+| 画面 | React 19 |
+| 言語 | TypeScript 7 |
+| 開発サーバーとビルド | Vite 8 |
+| テスト | Vitest 5（Node.jsの上で動かし、DOMは使わない） |
+| スタイル | 素のCSSとCSS変数 |
+
+## ディレクトリ構成
+
+```text
+.
+├── index.html            入口のHTML
+├── public/
+│   └── samples/          見本の画像（キャンバスとホーム画面で使う）
+└── src/
+    ├── main.tsx          URLが /canvas ならキャンバス、それ以外ならホーム画面を出す
+    ├── App.tsx           部品で組んだホーム画面
+    ├── theme.ts          テーマの読み書き
+    ├── styles/
+    │   └── tokens.css    色、文字、角丸のCSS変数
+    ├── components/       部品と、そのCSS
+    └── canvas/           部品の一覧を出すキャンバス
+        ├── CanvasApp.tsx 画面と右下の操作ボタン
+        ├── controller.ts ドラッグ、ホイール、タッチ、キーの操作
+        ├── camera.ts     表示の位置と倍率の計算
+        ├── gestures.ts   入力を操作に変える判断
+        ├── storage.ts    表示の位置と倍率の保存
+        ├── groups.tsx    グループと例の定義
+        ├── fixtures.ts   例に使う見本のデータ
+        ├── layout.ts     グループを置く列
+        └── variants.ts   載せる種類と、載せない種類の理由
+```
+
+部品のふるまいの約束は、コードのコメントではなくテスト（`*.test.ts`、`*.test.tsx`）に書いてある。
