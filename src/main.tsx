@@ -6,6 +6,8 @@ import { ArticlePage } from "./ArticlePage";
 import { EventPage } from "./EventPage";
 import { EventsPage } from "./EventsPage";
 import { resolveRoute } from "./routes";
+import "@fontsource/noto-sans-jp/400.css";
+import "@fontsource/noto-sans-jp/700.css";
 import "./styles/tokens.css";
 
 const CanvasApp = lazy(() => import("./canvas/CanvasApp").then((m) => ({ default: m.CanvasApp })));

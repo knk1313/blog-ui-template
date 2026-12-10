@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import pkg from "../../package.json";
+import main from "../main.tsx?raw";
 import tokens from "./tokens.css?raw";
 
 const all = import.meta.glob<string>("../**/*.css", { query: "?raw", import: "default", eager: true });
@@ -36,9 +37,9 @@ describe("typography follows the rules of note.com", () => {
     expect(rootValue("--font-sans")).toBe('"Noto Sans JP", sans-serif');
   });
 
-  it("loads Noto Sans JP from the @fontsource package in the two weights the type scale uses, 400 and 700, before any other rule", () => {
-    expect(tokens.startsWith('@import "@fontsource/noto-sans-jp/400.css";\n@import "@fontsource/noto-sans-jp/700.css";\n')).toBe(true);
-    expect(tokens.match(/@import/g)).toHaveLength(2);
+  it("loads Noto Sans JP from the @fontsource package in the two weights the type scale uses, 400 and 700, imported from main.tsx just before tokens.css, since a CSS @import is inlined without passing the Vite plugin that centers the glyphs", () => {
+    expect(main).toContain('import "@fontsource/noto-sans-jp/400.css";\nimport "@fontsource/noto-sans-jp/700.css";\nimport "./styles/tokens.css";\n');
+    expect(tokens).not.toContain("@import");
     expect(pkg.dependencies["@fontsource/noto-sans-jp"]).toBeDefined();
   });
 

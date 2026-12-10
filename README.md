@@ -138,7 +138,7 @@ setTheme("dark");
 | 開発サーバーとビルド | Vite 8 |
 | テスト | Vitest 5（Node.jsの上で動かし、DOMは使わない） |
 | スタイル | 素のCSSとCSS変数 |
-| 書体 | Noto Sans JP（`@fontsource/noto-sans-jp`の400と700を`tokens.css`が読み込み、ページと一緒に配る） |
+| 書体 | Noto Sans JP（`@fontsource/noto-sans-jp`の400と700を`main.tsx`が読み込み、ページと一緒に配る。かなと漢字が行の縦の中央に来るよう、`vite.config.ts`のプラグインで上下の寸法を上書きする） |
 
 ## ディレクトリ構成
 
