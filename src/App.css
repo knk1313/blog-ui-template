@@ -64,6 +64,8 @@
 .app__section-head a {
   font-size: var(--text-sm);
   color: var(--color-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .app__section-head a:visited {
   color: var(--color-link-visited);
@@ -109,6 +111,8 @@
 }
 .app__empty a {
   color: var(--color-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .app__empty a:visited {
   color: var(--color-link-visited);
@@ -172,9 +176,11 @@
 }
 .app__edit {
   font-size: var(--text-sm);
-  color: var(--color-text-muted);
   white-space: nowrap;
+  color: var(--color-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
-.app__edit:hover {
-  color: var(--color-text);
+.app__edit:visited {
+  color: var(--color-link-visited);
 }
