@@ -6,12 +6,9 @@ import { ArticlePage } from "./ArticlePage";
 import { EventPage } from "./EventPage";
 import { EventsPage } from "./EventsPage";
 import { resolveRoute } from "./routes";
-import { initTheme } from "./theme";
 import "./styles/tokens.css";
 
 const CanvasApp = lazy(() => import("./canvas/CanvasApp").then((m) => ({ default: m.CanvasApp })));
-
-initTheme();
 
 const route = resolveRoute(window.location.pathname);
 const now = new Date().toISOString();

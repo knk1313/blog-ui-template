@@ -101,10 +101,10 @@ describe("every style sheet takes its type from the tokens", () => {
     expect(sheets.length).toBeGreaterThan(30);
   });
 
-  it("names a family only through --font-sans or --font-mono, so titles, the article body and every control share one sans face and only code differs", () => {
+  it("sets the sans face once on body and lets every component inherit it, dialogs and menus in body included, so a sheet names a face only for code", () => {
     for (const [file, css] of sheets) {
       for (const { selector, value } of declarations(css, "font-family")) {
-        expect(value, `${file} ${selector}`).toMatch(/^var\(--font-(sans|mono)\)$/);
+        expect(value, `${file} ${selector}`).toBe("var(--font-mono)");
       }
     }
   });
