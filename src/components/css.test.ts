@@ -80,6 +80,17 @@ describe("component style sheets", () => {
       expect(sheets["./ArticleCard.css"]).toMatch(/min-height: calc\(1em \* var\(--leading-normal\) \* var\(--bu-card-title-lines\) \+ 8px\);/);
     });
 
+    it("accepts that in the compact layouts, which have no side padding, the title box reaches 4px past the card's left and right edges, so a compact card needs 4px of room around it; where it has none, the ring itself would be cut by that edge anyway, and Safari lacks overflow-clip-margin, the one way to widen the clip without widening the box", () => {
+      for (const [file, card] of [
+        ["./ArticleCard.css", ".bu-card--compact"],
+        ["./EventCard.css", ".bu-event--compact"],
+        ["./PlaceCard.css", ".bu-place--compact"],
+      ] as const) {
+        expect(rule(sheets[file], card), file).toContain("padding: 12px 0;");
+        expect(sheets[file], file).not.toContain("overflow-clip-margin");
+      }
+    });
+
     it("accepts that the 4px under the second line uncovers the top of a third line, which shows nothing: at line-height 1.5 a line keeps 0.25em above its em box, at least 4px because every title is 16px or larger", () => {
       const tokens = import.meta.glob<string>("../styles/tokens.css", { query: "?raw", import: "default", eager: true })["../styles/tokens.css"];
       expect(tokens).toContain("--leading-normal: 1.5;");
