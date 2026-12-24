@@ -92,6 +92,10 @@ describe("blog admin demo pages", () => {
     expect(markup).toContain(`<span aria-hidden="true">${reviewEntries.length}</span>`);
   });
 
+  it("counts only the review queue as 要対応 beside the closed menu button, not the number of articles", () => {
+    expect(page({ page: "admin", view: "articles" })).toContain(`aria-label="メニューを開く（要対応 ${reviewEntries.length}件）"`);
+  });
+
   it("lists the home page articles with sort links that work without JavaScript and links to their edit pages", () => {
     const markup = page({ page: "admin", view: "articles" }, "?sort=likes&dir=desc");
     for (const article of sampleArticles) expect(markup).toContain(`href="/settings/articles/${article.id}">${article.title}</a>`);
