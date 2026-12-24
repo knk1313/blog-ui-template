@@ -282,7 +282,7 @@ function Missing({ title, back, backLabel }: { title: string; back: string; back
 export function AdminPage({ route, search }: { route: AdminRoute; search: string }) {
   const params = new URLSearchParams(search);
   const items: AdminNavItem[] = [
-    { id: "articles", label: "記事", href: adminPath(""), count: sampleArticles.length },
+    { id: "articles", label: "記事", href: adminPath(""), count: sampleArticles.length, inTotal: false },
     { id: "review", label: "確認待ち", href: adminPath("/review"), count: reviewEntries.length },
     { id: "history", label: "変更の履歴", href: adminPath("/history") },
   ];
