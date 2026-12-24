@@ -137,4 +137,11 @@ describe("home page", () => {
     expect(markup.match(/class="bu-event /g)?.length).toBe(4);
     expect(markup).toContain('href="/events"');
   });
+
+  it("says so when every sample event is over, instead of leaving the heading with nothing under it, and still links to the full list", () => {
+    const markup = html(<App now="2027-02-01T12:00:00+09:00" />);
+    expect(markup).not.toMatch(/class="bu-event /);
+    expect(markup).toContain("これから開かれるイベントはありません");
+    expect(markup).toContain('href="/events"');
+  });
 });

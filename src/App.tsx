@@ -6,6 +6,7 @@ import { SiteHeader } from "./SiteHeader";
 import "./App.css";
 
 export function App({ now }: { now: string }) {
+  const events = homeEvents(now);
   return (
     <div className="app">
       <SiteHeader />
@@ -33,11 +34,15 @@ export function App({ now }: { now: string }) {
             <h2 id="home-events">地域のイベント</h2>
             <a href={withBase("/events")}>すべて見る</a>
           </div>
-          <div className="app__event-grid">
-            {homeEvents(now).map((event) => (
-              <EventCard key={event.id} event={event} now={now} />
-            ))}
-          </div>
+          {events.length === 0 ? (
+            <p className="app__empty">これから開かれるイベントはありません。</p>
+          ) : (
+            <div className="app__event-grid">
+              {events.map((event) => (
+                <EventCard key={event.id} event={event} now={now} />
+              ))}
+            </div>
+          )}
         </section>
       </main>
     </div>
