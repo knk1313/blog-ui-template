@@ -152,6 +152,7 @@ setTheme("dark");
 └── src/
     ├── main.tsx          URLに合わせて、出す画面を選ぶ。現在時刻もここで一度だけ読む
     ├── routes.ts         URLと画面の対応
+    ├── pageTitle.ts      画面ごとのタブの名前。後ろに付くサイトの名前は、index.htmlの<title>から取る
     ├── App.tsx           部品で組んだホーム画面
     ├── ArticlePage.tsx   部品で組んだ記事ページ
     ├── SiteHeader.tsx    ホーム画面と記事ページに共通の上部
