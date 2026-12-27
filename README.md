@@ -154,6 +154,7 @@ setTheme("dark");
     ├── routes.ts         URLと画面の対応
     ├── App.tsx           部品で組んだホーム画面
     ├── ArticlePage.tsx   部品で組んだ記事ページ
+    ├── hashTarget.ts     URLの#で指した見出しへ、画面を描いてから移る
     ├── SiteHeader.tsx    ホーム画面と記事ページに共通の上部
     ├── sampleArticles.ts ホーム画面と記事ページで使う見本の記事
     ├── EventsPage.tsx    部品で組んだイベントの一覧ページ
