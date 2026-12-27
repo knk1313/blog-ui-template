@@ -13,6 +13,7 @@ import {
   type MenuItem,
   type TocItem,
 } from "./components";
+import { useHashTarget } from "./hashTarget";
 import { adminPath, withBase } from "./routes";
 import { authorBios, findArticle } from "./sampleArticles";
 import { SiteHeader } from "./SiteHeader";
@@ -96,6 +97,7 @@ export function ArticlePage({ id }: { id: string }) {
   const article = findArticle(id);
   const [liked, setLiked] = useState(false);
   const [bookmarked, setBookmarked] = useState(false);
+  useHashTarget();
 
   if (!article) {
     return (
