@@ -5,6 +5,7 @@ import { App } from "./App";
 import { ArticlePage } from "./ArticlePage";
 import { EventPage } from "./EventPage";
 import { EventsPage } from "./EventsPage";
+import { pageTitle } from "./pageTitle";
 import { resolveRoute } from "./routes";
 import "@fontsource/noto-sans-jp/400.css";
 import "@fontsource/noto-sans-jp/700.css";
@@ -14,6 +15,7 @@ const CanvasApp = lazy(() => import("./canvas/CanvasApp").then((m) => ({ default
 
 const route = resolveRoute(window.location.pathname);
 const now = new Date().toISOString();
+document.title = pageTitle(route, document.title);
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
