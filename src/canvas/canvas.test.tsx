@@ -3,8 +3,8 @@ import { describe, expect, it } from "vitest";
 import { SURFACE_ATTR } from "./controller";
 import { DialogDemo } from "./demos";
 import { PROVENANCES, getEventStatus, getFreshness } from "../components";
-import { reviewEntries } from "../sampleAdmin";
-import { sampleArticles } from "../sampleArticles";
+import { reviewEntries } from "./samples/sampleAdmin";
+import { sampleArticles } from "./samples/sampleArticles";
 import {
   LOCAL_NOW,
   adminArticleRows,

@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { ArticlePage } from "./ArticlePage";
 import { App } from "./App";
-import { sampleArticles } from "./sampleArticles";
+import { sampleArticles } from "./canvas/samples/sampleArticles";
 
 describe("sample articles", () => {
   it("link every home card to its own article page", () => {

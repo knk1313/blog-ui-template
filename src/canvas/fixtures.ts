@@ -17,8 +17,8 @@ import type {
 } from "../components";
 import { PLACE_AMENITIES } from "../components";
 import { adminPath, withBase } from "../routes";
-import { articleRevisions, reviewEntries } from "../sampleAdmin";
-import { sampleArticles } from "../sampleArticles";
+import { articleRevisions, reviewEntries } from "./samples/sampleAdmin";
+import { sampleArticles } from "./samples/sampleArticles";
 
 export const authors = {
   withAvatar: { name: "山田 ことり", avatar: withBase("/samples/avatar-1.svg") },

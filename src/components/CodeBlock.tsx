@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useState } from "react";
 import { cx } from "./cx";
 import "./CodeBlock.css";

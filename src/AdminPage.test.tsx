@@ -10,8 +10,8 @@ import {
   reviewEntries,
   sortedArticles,
   sortedReviewEntries,
-} from "./sampleAdmin";
-import { sampleArticles } from "./sampleArticles";
+} from "./canvas/samples/sampleAdmin";
+import { sampleArticles } from "./canvas/samples/sampleArticles";
 
 const html = (node: React.ReactElement) => renderToStaticMarkup(node);
 const page = (route: React.ComponentProps<typeof AdminPage>["route"], search = "") => html(<AdminPage route={route} search={search} />);

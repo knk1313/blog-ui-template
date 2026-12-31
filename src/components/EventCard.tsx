@@ -75,6 +75,20 @@ export function getEventStatus(event: Pick<EventSummary, "schedule" | "status">,
   return "ended";
 }
 
+const HELD_DAYS_UNKNOWN_FROM = 180;
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+export function heldDaysUnknown(schedule: EventSchedule | null): boolean {
+  if (schedule?.kind === "period" && schedule.daysUnknown) return true;
+  const range = schedule?.kind === "period" ? scheduleRange(schedule) : null;
+  return range !== null && (range.end - range.start) / DAY_MS >= HELD_DAYS_UNKNOWN_FROM;
+}
+
+export function eventBadge(event: Pick<EventSummary, "schedule" | "status">, now?: string): { label: string; tone: StatusBadgeTone } {
+  const status = getEventStatus(event, now);
+  return status === "ongoing" && heldDaysUnknown(event.schedule) ? { label: "期間中", tone: "neutral" } : EVENT_STATUS_BADGES[status];
+}
+
 const yen = new Intl.NumberFormat("ja-JP", { style: "currency", currency: "JPY" });
 
 export function formatEventFee(fee: EventFee | null): string {
@@ -111,7 +125,7 @@ function EventRow({ icon, label, value }: { icon: ReactNode; label: string; valu
 export function EventCard({ event, now, layout = "list", headingLevel = 3, footer, className }: EventCardProps) {
   const Heading = `h${headingLevel}` as const;
   const status = getEventStatus(event, now);
-  const badge = EVENT_STATUS_BADGES[status];
+  const badge = eventBadge(event, now);
   const compact = layout === "compact";
   const schedule = event.schedule ? formatEventSchedule(event.schedule) : null;
   const place = compact ? event.municipality || null : eventPlace(event.venue, event.municipality);
@@ -132,17 +146,16 @@ export function EventCard({ event, now, layout = "list", headingLevel = 3, foote
         <EventRow icon={<MapPinIcon size={15} />} label="場所" value={place} />
         {!compact && <EventRow icon={<YenIcon size={15} />} label="料金" value={fee} />}
       </dl>
-      {!compact && (
-        <div className="bu-event__audience-slot">
-          {audiences.length > 0 && (
-            <ul className="bu-event__audiences" aria-label="対象">
-              {audiences.map((audience) => (
-                <li key={audience}>{audience}</li>
-              ))}
-            </ul>
-          )}
-        </div>
-      )}
+      <div className="bu-event__audience-slot">
+        {compact && event.fee?.kind === "free" && <span className="bu-event__free">無料</span>}
+        {audiences.length > 0 && (
+          <ul className="bu-event__audiences" aria-label="対象">
+            {audiences.map((audience) => (
+              <li key={audience}>{audience}</li>
+            ))}
+          </ul>
+        )}
+      </div>
       {footer && <div className="bu-event__footer">{footer}</div>}
     </article>
   );
