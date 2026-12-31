@@ -36,6 +36,14 @@ describe("component style sheets", () => {
     }
   });
 
+  it("measures every height against the visible screen with dvh, never vh, since vh on a phone counts the area behind the address bar and pushes the foot of a dialog or a menu under it; no vh fallback is kept, as every browser the build targets knows dvh", () => {
+    const pages = import.meta.glob<string>("../*.css", { query: "?raw", import: "default", eager: true });
+    for (const [file, css] of Object.entries({ ...sheets, ...pages })) expect(css, file).not.toMatch(/\d(vh|svh|lvh)\b/);
+    expect(sheets["./Dialog.css"]).toContain("max-height: min(640px, calc(100dvh - 48px));");
+    expect(sheets["./Dialog.css"]).toContain("max-height: min(85dvh, calc(100dvh - 24px));");
+    expect(sheets["./NavDisclosure.css"]).toContain("max-height: calc(100dvh - 96px);");
+  });
+
   it("draws the focus ring of the selected pill tab in the page color, since focus always lands on that ink-filled tab and an indigo ring inside it would barely show", () => {
     const tabs = sheets["./Tabs.css"];
     expect(tabs).toMatch(/\.bu-tabs--pill \.bu-tabs__tab\[aria-selected="true"\]:focus-visible \{\s*outline-color: var\(--color-bg\);/);
