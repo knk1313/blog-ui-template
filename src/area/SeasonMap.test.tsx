@@ -114,4 +114,13 @@ describe("season map", () => {
   it("shows a place name as text even when it holds signs that HTML would read", () => {
     expect(pinHtml([{ ...first, name: "<b>A&B</b>" }], true, "sakura", false)).toContain("&#60;b&#62;A&#38;B&#60;/b&#62;");
   });
+
+  it("forgets the open card and starts again when the reader leaves the page and comes back, since the page is kept while hidden", () => {
+    const cleanup = source.slice(source.indexOf("return () => {\n      stopped = true;"));
+    for (const reset of ["setSelectedId(null);", "setBare(false);", 'setStatus("waiting");']) expect(cleanup).toContain(reset);
+  });
+
+  it("outranks the style sheet of Leaflet, which the build puts after ours", () => {
+    for (const name of ["app__season-pin", "app__season-canvas"]) expect(css).toContain(`.app__season-map .${name} {`);
+  });
 });
