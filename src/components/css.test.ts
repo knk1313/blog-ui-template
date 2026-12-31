@@ -44,6 +44,23 @@ describe("component style sheets", () => {
     expect(sheets["./NavDisclosure.css"]).toContain("max-height: calc(100dvh - 96px);");
   });
 
+  it("zooms the photo of a hovered article card only for readers who have not asked for less motion, so it stays still for the others", () => {
+    const card = sheets["./ArticleCard.css"];
+    const start = card.indexOf("@media (prefers-reduced-motion: no-preference) {");
+    expect(start).toBeGreaterThan(-1);
+    const motion = card.slice(start, card.indexOf("\n}", start));
+    expect(motion).toContain("transition: transform 0.3s;");
+    expect(motion).toContain("transform: scale(1.03);");
+    expect(card.replace(motion, "")).not.toMatch(/scale\(|transition: transform/);
+  });
+
+  it("keeps the short fades of color, border and shadow for every reader, since nothing moves across the screen; a transition of transform longer than the 0.05s press of a button has to sit behind prefers-reduced-motion", () => {
+    for (const [file, css] of Object.entries(sheets)) {
+      const always = css.replace(/@media \(prefers-reduced-motion: no-preference\) \{[\s\S]*?\n\}/g, "");
+      for (const [, duration] of always.matchAll(/transform (\d*\.?\d+)s/g)) expect(Number(duration), file).toBeLessThanOrEqual(0.05);
+    }
+  });
+
   it("draws the focus ring of the selected pill tab in the page color, since focus always lands on that ink-filled tab and an indigo ring inside it would barely show", () => {
     const tabs = sheets["./Tabs.css"];
     expect(tabs).toMatch(/\.bu-tabs--pill \.bu-tabs__tab\[aria-selected="true"\]:focus-visible \{\s*outline-color: var\(--color-bg\);/);
