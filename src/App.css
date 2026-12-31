@@ -62,6 +62,8 @@
   font-size: var(--text-lg);
 }
 .app__section-head a {
+  position: relative;
+  top: calc(var(--glyph-middle) * (1em - var(--text-lg)));
   font-size: var(--text-sm);
   color: var(--color-link);
   text-decoration: underline;
