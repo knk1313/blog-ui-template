@@ -57,6 +57,16 @@ describe("typography follows the rules of note.com", () => {
     expect(rootValue("--font-mono")).toBe('ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace');
   });
 
+  it("keeps every text at the size it asks for on a phone, where Safari on iOS otherwise enlarges only the wide blocks of text, for every page through the root element", () => {
+    const body = rule(tokens, "html");
+    expect(body).toContain("-webkit-text-size-adjust: 100%;");
+    expect(body).toContain(" text-size-adjust: 100%;");
+  });
+
+  it("leaves enlarging the page to the reader: 100% and never none, which older browsers also apply to zoom", () => {
+    for (const css of Object.values(all)) expect(css).not.toMatch(/text-size-adjust:\s*none/);
+  });
+
   it("offers the size scale of note.com in rem, so text grows with the reader's browser setting", () => {
     expect({
       xs: rootValue("--text-xs"),
