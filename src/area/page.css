@@ -51,9 +51,6 @@
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
-.app__section-head a:visited {
-  color: var(--color-link-visited);
-}
 .app__event-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
