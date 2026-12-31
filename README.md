@@ -4,6 +4,8 @@
 
 パッケージとしては配布していない。このリポジトリを複製し、テンプレートとして手を加えて使う。
 
+地域情報サイト（`tsukuba-info-index`と`yokohama-kawasaki-info-index`）の部品も、ここが持ち主である。`main`に入れた部品は、両サイトの取り込みのワークフローが6時間ごとにコピーする。コピーする範囲と、部品を直すときの決まりは[docs/area-parts.md](docs/area-parts.md)に書く。
+
 公開中の見本は<https://knk1313.github.io/blog-ui-template/>で開ける。部品の一覧は<https://knk1313.github.io/blog-ui-template/canvas>、イベントの一覧は<https://knk1313.github.io/blog-ui-template/events>、ブログの管理画面のデモは<https://knk1313.github.io/blog-ui-template/settings>にある。
 
 ![部品で組んだホーム画面。記事のカードと地域のイベントのカードが並ぶ](docs/images/home.png)
@@ -157,16 +159,16 @@ setTheme("dark");
     ├── ArticlePage.tsx   部品で組んだ記事ページ
     ├── hashTarget.ts     URLの#で指した見出しへ、画面を描いてから移る
     ├── SiteHeader.tsx    ホーム画面と記事ページに共通の上部
-    ├── sampleArticles.ts ホーム画面と記事ページで使う見本の記事
     ├── EventsPage.tsx    部品で組んだイベントの一覧ページ
     ├── EventPage.tsx     部品で組んだイベントの詳細ページ
     ├── sampleEvents.ts   見本のイベントと、URLのクエリから一覧を作る処理
     ├── AdminPage.tsx     部品で組んだブログの管理画面のデモ（/settings）
-    ├── sampleAdmin.ts    管理画面のデモの見本のデータ（ホーム画面の記事に合わせる）と、入力の確かめ方
     ├── theme.ts          テーマの読み書き
     ├── styles/
     │   └── tokens.css    色、文字、角丸のCSS変数
     ├── components/       部品と、そのCSS
+    ├── area/             地域情報サイトの部品（予定、地図、季節の絵、サイトの枠）と、そのCSS
+    ├── platform/         リンクのように、サイトごとに中身の違うもの
     └── canvas/           部品の一覧を出すキャンバス
         ├── CanvasApp.tsx 画面と右下の操作ボタン
         ├── controller.ts ドラッグ、ホイール、タッチ、キーの操作
@@ -175,6 +177,8 @@ setTheme("dark");
         ├── storage.ts    表示の位置と倍率の保存
         ├── groups.tsx    グループと例の定義
         ├── fixtures.ts   例に使う見本のデータ
+        ├── samples/      ホーム画面、記事ページ、管理画面のデモと共通の見本のデータ
+        ├── area*.tsx     地域情報サイトの部品のグループ
         ├── layout.ts     グループを置く列
         └── variants.ts   載せる種類と、載せない種類の理由
 ```
