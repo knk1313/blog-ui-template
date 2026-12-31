@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import {
+  AmenityTiles,
   ADMIN_NAV_LAYOUTS,
   ALERT_TONES,
   AdminNav,
@@ -35,6 +36,8 @@ import {
   BUTTON_SIZES,
   BUTTON_VARIANTS,
   BYLINE_SIZES,
+  BalloonIcon,
+  BookIcon,
   BookmarkIcon,
   Button,
   DIALOG_PLACEMENTS,
@@ -75,10 +78,15 @@ import {
   TAG_VARIANTS,
   Tabs,
   TriStateField,
+  ShortcutLinks,
   Tag,
   TrashIcon,
+  TreeIcon,
 } from "../components";
-import { ADMIN_AUTHORS, ARTICLE_SETTING_FIELDS } from "../sampleAdmin";
+import { AREA_FRAME_GROUPS } from "./areaFrame";
+import { AREA_MAP_GROUPS } from "./areaMaps";
+import { AREA_SCHEDULE_GROUPS } from "./areaSchedule";
+import { ADMIN_AUTHORS, ARTICLE_SETTING_FIELDS } from "./samples/sampleAdmin";
 import { adminPath } from "../routes";
 import { formatDate } from "../components/format";
 import { ArticlePageDemo, DialogDemo, LocalDetailPageDemo, LocalListPageDemo, OpenedDisclosure, TagToggleDemo } from "./demos";
@@ -243,6 +251,41 @@ export const GROUPS: readonly CanvasGroup[] = [
       examples("selected", "切り替えの状態", [
         { label: "selected=false", render: () => <TagToggleDemo label={TAG_TEXT} initial={false} /> },
         { label: "selected=true", render: () => <TagToggleDemo label={TAG_TEXT} initial /> },
+      ]),
+    ],
+  },
+  {
+    id: "shortcut-links",
+    title: "ShortcutLinks",
+    comparisons: [
+      examples("content", "中身", [
+        { label: "1本", render: () => <ShortcutLinks label="近道" links={[{ label: "公園", href: "#group-place-card" }]} /> },
+        {
+          label: "折り返す本数",
+          render: () => (
+            <ShortcutLinks
+              label="近道"
+              links={[
+                { label: "今週末の子供向けイベント", href: "#group-event-card" },
+                { label: "公園", href: "#group-place-card" },
+                { label: "図書館", href: "#group-entity-header" },
+              ]}
+            />
+          ),
+        },
+        {
+          label: "アイコンつき",
+          render: () => (
+            <ShortcutLinks
+              label="近道"
+              links={[
+                { label: "今週末の子供向けイベント", href: "#group-event-card", icon: <BalloonIcon size={24} /> },
+                { label: "公園", href: "#group-place-card", icon: <TreeIcon size={24} /> },
+                { label: "図書館", href: "#group-entity-header", icon: <BookIcon size={24} /> },
+              ]}
+            />
+          ),
+        },
       ]),
     ],
   },
@@ -862,6 +905,15 @@ export const GROUPS: readonly CanvasGroup[] = [
         })),
       },
       examples(
+        "amenity-tiles",
+        "詳細ページの設備（AmenityTiles）",
+        [
+          { label: "公共施設", render: () => <AmenityTiles amenities={places.facility.amenities} /> },
+          { label: "作業場所", render: () => <AmenityTiles amenities={places.workspace.amenities ?? []} /> },
+        ],
+        360,
+      ),
+      examples(
         "category",
         "場所の種類（layout=list）",
         [
@@ -1424,4 +1476,7 @@ export const GROUPS: readonly CanvasGroup[] = [
       examples("detail", "詳細ページ", [{ label: "イベントの詳細", render: () => <LocalDetailPageDemo /> }]),
     ],
   },
+  ...AREA_SCHEDULE_GROUPS,
+  ...AREA_MAP_GROUPS,
+  ...AREA_FRAME_GROUPS,
 ];

@@ -32,8 +32,8 @@ import {
   sortedReviewEntries,
   type ArticleAdmin,
   type ReviewEntry,
-} from "./sampleAdmin";
-import { sampleArticles } from "./sampleArticles";
+} from "./canvas/samples/sampleAdmin";
+import { sampleArticles } from "./canvas/samples/sampleArticles";
 import "./AdminPage.css";
 
 type AdminRoute = Extract<Route, { page: "admin" }>;

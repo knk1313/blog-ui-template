@@ -7,7 +7,7 @@ import {
   type ReviewItem,
   type Revision,
   type SortDirection,
-} from "./components";
+} from "../../components";
 import { sampleArticles } from "./sampleArticles";
 
 export const ADMIN_AUTHORS = [

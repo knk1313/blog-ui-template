@@ -1,3 +1,5 @@
+"use client";
+
 import { useState, type ReactNode } from "react";
 import type { Author } from "./AuthorByline";
 import { Avatar } from "./Avatar";

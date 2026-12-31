@@ -1,6 +1,6 @@
 import type { Route } from "./routes";
-import { articleTitle, findAdminArticle, findReviewEntry } from "./sampleAdmin";
-import { findArticle } from "./sampleArticles";
+import { articleTitle, findAdminArticle, findReviewEntry } from "./canvas/samples/sampleAdmin";
+import { findArticle } from "./canvas/samples/sampleArticles";
 import { findEvent } from "./sampleEvents";
 
 export function pageTitle(route: Route, siteName: string): string {

@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { EVENT_STATUSES, EventCard, formatEventFee, getEventStatus, type EventSummary } from ".";
+import { EVENT_STATUSES, EventCard, eventBadge, formatEventFee, getEventStatus, heldDaysUnknown, type EventSummary } from ".";
 import css from "./EventCard.css?raw";
 import { formatDateTime, formatEventSchedule } from "./format";
 
@@ -29,6 +29,10 @@ describe("formatEventSchedule", () => {
 
   it("repeats the year when a period crosses New Year", () => {
     expect(formatEventSchedule({ kind: "period", start: "2026-12-28", end: "2027-01-05" })).toBe("2026/12/28(月)〜2027/1/5(火)");
+  });
+
+  it("shows the hours of a period after its days, so a two-week exhibition tells when to go", () => {
+    expect(formatEventSchedule({ kind: "period", start: "2027-01-04", end: "2027-01-31", hours: { from: "09:00", to: "21:00" } })).toBe("2027/1/4(月)〜1/31(日) 09:00〜21:00");
   });
 
   it("shows only the end time when a timed event ends on the same day", () => {
@@ -116,6 +120,52 @@ describe("getEventStatus", () => {
   });
 });
 
+describe("a programme whose held days are not known", () => {
+  const span = (start: string, end: string) => ({ kind: "period", start, end }) as const;
+
+  it("is one span of 180 days or more, counting both its first and its last day", () => {
+    expect(heldDaysUnknown(span("2026-07-01", "2026-12-26"))).toBe(false);
+    expect(heldDaysUnknown(span("2026-07-01", "2026-12-27"))).toBe(true);
+  });
+
+  it("draws the line at 180 because the year programmes in the live data of 2026-12-27 last 238 to 365 days, while the longest event truly open every day lasts 91, so both sides have room", () => {
+    expect(heldDaysUnknown(span("2026-04-01", "2027-03-31"))).toBe(true);
+    expect(heldDaysUnknown(span("2026-05-02", "2027-03-20"))).toBe(true);
+    expect(heldDaysUnknown(span("2026-07-11", "2027-03-05"))).toBe(true);
+    expect(heldDaysUnknown(span("2026-11-28", "2027-02-26"))).toBe(false);
+  });
+
+  it("is judged by the length alone, and never for a single day or a date that is missing or unreadable", () => {
+    expect(heldDaysUnknown(event.schedule)).toBe(false);
+    expect(heldDaysUnknown({ kind: "allDay", date: "2026-12-12" })).toBe(false);
+    expect(heldDaysUnknown(null)).toBe(false);
+    expect(heldDaysUnknown(span("2026-04-01", "未定"))).toBe(false);
+  });
+
+  it("gets the quiet badge 期間中 instead of 開催中 while the span runs, since it may not be held today, on its first and last day too", () => {
+    const programme = { ...event, schedule: span("2026-04-01", "2027-03-31") };
+    for (const now of ["2026-04-01T00:00:00+09:00", "2026-12-27T12:00:00+09:00", "2027-03-31T23:59:00+09:00"]) {
+      expect(eventBadge(programme, now)).toEqual({ label: "期間中", tone: "neutral" });
+    }
+    const markup = html(<EventCard event={programme} now="2026-12-27T12:00:00+09:00" />);
+    expect(markup).toMatch(/bu-status--neutral[^>]*>期間中</);
+    expect(markup).not.toContain("開催中");
+  });
+
+  it("keeps the badges of every other event outside and inside its span, and says 中止 or 日程変更 first", () => {
+    const programme = { ...event, schedule: span("2026-04-01", "2027-03-31") };
+    expect(eventBadge(programme, "2026-03-31T12:00:00+09:00").label).toBe("開催前");
+    expect(eventBadge(programme, "2027-04-01T00:00:00+09:00").label).toBe("終了");
+    expect(eventBadge({ ...programme, status: "cancelled" }, "2026-12-27T12:00:00+09:00").label).toBe("中止");
+    expect(eventBadge({ ...programme, status: "rescheduled" }, "2026-12-27T12:00:00+09:00").label).toBe("日程変更");
+    expect(eventBadge({ ...event, schedule: span("2026-11-28", "2027-02-26") }, "2026-12-27T12:00:00+09:00")).toEqual({ label: "開催中", tone: "success" });
+  });
+
+  it("is still ongoing as a status, since 期間中 only words the badge and the product spec keeps six statuses", () => {
+    expect(getEventStatus({ schedule: span("2026-04-01", "2027-03-31") }, "2026-12-27T12:00:00+09:00")).toBe("ongoing");
+  });
+});
+
 describe("EventCard", () => {
   const NOW = "2026-12-09T12:00:00+09:00";
 
@@ -132,14 +182,27 @@ describe("EventCard", () => {
     expect(markup).toMatch(/<ul class="bu-event__audiences" aria-label="対象"><li>小学生以上<\/li><li>親子<\/li><\/ul>/);
   });
 
-  it("keeps only the status, title, date and municipality in the compact layout", () => {
+  it("keeps the status, title, date, municipality, 無料 and the audiences in the compact layout, so a parent can tell whether an event fits before opening it", () => {
     const markup = html(<EventCard event={event} now={NOW} layout="compact" />);
     expect(markup).toContain("2026/12/12(土) 18:00〜20:00");
     expect(markup).toContain(">浜松市<");
+    expect(markup).toContain(
+      '<div class="bu-event__audience-slot"><span class="bu-event__free">無料</span><ul class="bu-event__audiences" aria-label="対象"><li>小学生以上</li><li>親子</li></ul></div>',
+    );
     expect(markup).not.toContain("市民天文台");
-    expect(markup).not.toContain("無料");
-    expect(markup).not.toContain("bu-event__audiences");
     expect(markup).not.toContain("bu-event__category");
+  });
+
+  it("says nothing about the fee in the compact layout unless the event is free, since a paid note is too long for a chip and an unknown fee is never shown as 不明", () => {
+    for (const fee of [null, { kind: "paid", amount: 1500, note: "高校生以下無料" }] as const) {
+      const markup = html(<EventCard event={{ ...event, fee }} now={NOW} layout="compact" />);
+      expect(markup).not.toContain("bu-event__free");
+      expect(markup).not.toMatch(/無料|有料|不明/);
+    }
+  });
+
+  it("does not repeat 無料 as a chip in the list layout, which already has a fee row", () => {
+    expect(html(<EventCard event={event} now={NOW} />)).not.toContain("bu-event__free");
   });
 
   it("labels each meta line for screen readers, since the icons carry no text", () => {
@@ -251,8 +314,17 @@ describe("EventCard keeps the same size whatever the content", () => {
     }
   });
 
-  it("reserves the audience row in the list layout even when there are no audiences", () => {
-    expect(html(<EventCard event={sparse} />)).toContain('<div class="bu-event__audience-slot"></div>');
+  it("shortens an audience wider than the card with an ellipsis, without shrinking short ones that share the row", () => {
+    const chip = rule(".bu-event__audiences li");
+    for (const style of ["flex: none", "max-width: 100%", "overflow: hidden", "text-overflow: ellipsis"]) {
+      expect(chip).toContain(style);
+    }
+  });
+
+  it("reserves the audience row in both layouts even when there is nothing to put in it", () => {
+    for (const layout of ["list", "compact"] as const) {
+      expect(html(<EventCard event={sparse} layout={layout} />), layout).toContain('<div class="bu-event__audience-slot"></div>');
+    }
     expect(rule(".bu-event__audience-slot")).toContain("height: 24px");
     expect(rule(".bu-event__audiences")).toContain("flex-wrap: nowrap");
   });

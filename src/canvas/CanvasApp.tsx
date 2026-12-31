@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useRef, useState } from "react";
 import { getTheme, setTheme, type Theme } from "../theme";
 import { CanvasController } from "./controller";

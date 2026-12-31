@@ -1,3 +1,5 @@
+"use client";
+
 import { useRef, useState } from "react";
 import { cx } from "./cx";
 import { CloseIcon, SearchIcon } from "./icons";

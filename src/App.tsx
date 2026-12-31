@@ -1,6 +1,6 @@
 import { ArticleCard, EventCard, Tabs, Tag } from "./components";
 import { withBase } from "./routes";
-import { sampleArticles } from "./sampleArticles";
+import { sampleArticles } from "./canvas/samples/sampleArticles";
 import { homeEvents } from "./sampleEvents";
 import { SiteHeader } from "./SiteHeader";
 import "./App.css";

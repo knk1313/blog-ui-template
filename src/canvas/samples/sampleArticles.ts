@@ -1,5 +1,5 @@
-import type { Article, Author } from "./components";
-import { articlePath, withBase } from "./routes";
+import type { Article, Author } from "../../components";
+import { articlePath, withBase } from "../../routes";
 
 const kotori: Author = { name: "山田 ことり", avatar: withBase("/samples/avatar-1.svg") };
 const minato: Author = { name: "佐藤 みなと", avatar: withBase("/samples/avatar-2.svg") };

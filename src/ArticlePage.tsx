@@ -15,7 +15,7 @@ import {
 } from "./components";
 import { useHashTarget } from "./hashTarget";
 import { adminPath, withBase } from "./routes";
-import { authorBios, findArticle } from "./sampleArticles";
+import { authorBios, findArticle } from "./canvas/samples/sampleArticles";
 import { SiteHeader } from "./SiteHeader";
 import "./App.css";
 

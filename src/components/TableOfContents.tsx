@@ -1,3 +1,5 @@
+"use client";
+
 import { useId, useState } from "react";
 import { cx } from "./cx";
 import "./TableOfContents.css";

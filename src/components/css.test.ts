@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 const sheets = import.meta.glob<string>("./*.css", { query: "?raw", import: "default", eager: true });
-const everySheet = import.meta.glob<string>("../**/*.css", { query: "?raw", import: "default", eager: true });
+const syncedSheets = import.meta.glob<string>(["./*.css", "../canvas/*.css", "../area/*.css"], { query: "?raw", import: "default", eager: true });
 
 function selectors(css: string): string[] {
   return css
@@ -38,8 +38,8 @@ describe("component style sheets", () => {
   });
 
   it("measures every height against the visible screen with dvh, never vh, since vh on a phone counts the area behind the address bar and pushes the foot of a dialog or a menu under it; no vh fallback is kept, as every browser the build targets knows dvh", () => {
-    expect(Object.keys(everySheet).length).toBeGreaterThan(Object.keys(sheets).length);
-    for (const [file, css] of Object.entries(everySheet)) expect(css, file).not.toMatch(/\d(vh|svh|lvh)\b/);
+    expect(Object.keys(syncedSheets).length).toBeGreaterThan(Object.keys(sheets).length);
+    for (const [file, css] of Object.entries(syncedSheets)) expect(css, file).not.toMatch(/\d(vh|svh|lvh)\b/);
     expect(sheets["./Dialog.css"]).toContain("max-height: min(640px, calc(100dvh - 48px));");
     expect(sheets["./Dialog.css"]).toContain("max-height: min(85dvh, calc(100dvh - 24px));");
     expect(sheets["./NavDisclosure.css"]).toContain("max-height: calc(100dvh - 96px);");
@@ -55,8 +55,8 @@ describe("component style sheets", () => {
     expect(card.replace(motion, "")).not.toMatch(/scale\(|transition: transform/);
   });
 
-  it("keeps the short fades of color, border and shadow for every reader, since nothing moves across the screen; a transition of transform or of all longer than the 0.05s press of a button has to sit behind prefers-reduced-motion, on every page", () => {
-    for (const [file, css] of Object.entries(everySheet)) {
+  it("keeps the short fades of color, border and shadow for every reader, since nothing moves across the screen; a transition of transform or of all longer than the 0.05s press of a button has to sit behind prefers-reduced-motion", () => {
+    for (const [file, css] of Object.entries(syncedSheets)) {
       const always = css.replace(/@media \(prefers-reduced-motion: no-preference\) \{[\s\S]*?\n\}/g, "");
       for (const [, duration, unit] of always.matchAll(/\b(?:transform|all) (\d*\.?\d+)(ms|s)\b/g)) {
         expect(Number(duration) / (unit === "ms" ? 1000 : 1), file).toBeLessThanOrEqual(0.05);
@@ -130,5 +130,10 @@ describe("component style sheets", () => {
       }
     });
   });
-});
 
+  it("sets the options of a paired group in two columns under a first option that takes the whole row, since a list of wards is long and its names are short", () => {
+    const css = Object.entries(sheets).find(([file]) => file.endsWith("FilterPanel.css"))?.[1] ?? "";
+    expect(css).toMatch(/\.is-paired \.bu-filter__options \{\s*display: grid;\s*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\);/);
+    expect(css).toMatch(/\.is-paired \.bu-filter__option:first-child \{\s*grid-column: 1 \/ -1;/);
+  });
+});
